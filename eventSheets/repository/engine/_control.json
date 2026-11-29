@@ -6909,19 +6909,167 @@
 								},
 								{
 									"eventType": "comment",
+									"text": "РАЗРЕШЕНИЕ ЗАРЯДКИ ПРЫЖКА ПОВЕРХ POINT-ЗАРОСЛЕЙ\nставить эти блоки ПЕРВЫМИ внутри группы rbmDown (перед внешним блоком зарядки)\nchargeAllow перекрывает только пропускной пункт, выбор point для кликов и вида курсора не меняется",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "variable",
+									"name": "chargeAllow",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 159543120500114
+								},
+								{
+									"eventType": "comment",
+									"text": "сброс разрешения на каждом такте зажатой ПКМ",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "mouse-button-is-down",
+											"objectClass": "Mouse",
+											"sid": 856359351991729,
+											"parameters": {
+												"mouse-button": "right"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 761300237754098,
+											"parameters": {
+												"variable": "chargeAllow",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 320450648293945
+								},
+								{
+									"eventType": "comment",
+									"text": "штатный путь: курсор над map с флагом rbmDown",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aTools",
+											"sid": 515482636145976,
+											"parameters": {
+												"instance-variable": "pointOrMap",
+												"comparison": 0,
+												"value": "\"map\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 419483790117045,
+											"parameters": {
+												"variable": "chargeAllow",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 193596913872697
+								},
+								{
+									"eventType": "comment",
+									"text": "ПРИОРИТЕТ: курсор над point с флагом rbmDown (заросли) - заряд разрешён",
+									"background-color": [
+										0.33,
+										0.73,
+										0.48,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 344376686749054
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aTools",
+											"sid": 660459376012989,
+											"parameters": {
+												"instance-variable": "pointOrMap",
+												"comparison": 0,
+												"value": "\"point\""
+											}
+										},
+										{
+											"id": "pick-by-unique-id",
+											"objectClass": "point",
+											"sid": 686099840030379,
+											"parameters": {
+												"unique-id": "aTools.cursorUID"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "point",
+											"sid": 286553179439550,
+											"parameters": {
+												"instance-variable": "rbmDown"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 771250873088513,
+											"parameters": {
+												"variable": "chargeAllow",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 719374306800320
+								},
+								{
+									"eventType": "comment",
 									"text": ""
 								},
 								{
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "compare-eventvar",
+											"id": "compare-boolean-eventvar",
 											"objectClass": "System",
-											"sid": 481189654774410,
+											"sid": 294150045654865,
 											"parameters": {
-												"variable": "hero",
-												"comparison": 1,
-												"value": "\"cyclops\""
+												"variable": "chargeAllow"
 											}
 										},
 										{
@@ -6948,6 +7096,7 @@
 											"id": "compare-instance-variable",
 											"objectClass": "aTools",
 											"sid": 572882880759401,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "pointOrMap",
 												"comparison": 0,
@@ -6958,6 +7107,7 @@
 											"id": "compare-instance-variable",
 											"objectClass": "aTools",
 											"sid": 415981856138297,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "mapType",
 												"comparison": 1,
@@ -7001,6 +7151,16 @@
 													"sid": 249878070872600,
 													"parameters": {
 														"instance-variable": "rbmDown"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "map",
+													"sid": 115530313804118,
+													"parameters": {
+														"instance-variable": "mType",
+														"comparison": 1,
+														"value": "\"portToMe\""
 													}
 												}
 											],
