@@ -3720,7 +3720,8 @@
 											}
 										}
 									],
-									"sid": 306654145280826
+									"sid": 306654145280826,
+									"disabled": true
 								},
 								{
 									"eventType": "comment",
@@ -3764,7 +3765,149 @@
 											}
 										}
 									],
-									"sid": 330936808945655
+									"sid": 330936808945655,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "Исправление выталкивания: unlerp(100,0,d) уходил в минус при d>100 и разворачивал вектор — дорога/ловушка 'втягивала' юнита. Обёрнут в clamp(...,0,1).",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "ath",
+											"sid": 795623484181758,
+											"parameters": {
+												"instance-variable": "pushOcto"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ath",
+											"sid": 878350474929578,
+											"parameters": {
+												"object": "octoPoint"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "ath",
+											"sid": 204784014554501,
+											"parameters": {
+												"instance-variable": "pushBlock"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "ath",
+											"sid": 703188722720290,
+											"parameters": {
+												"x": "Self.X + (Self.pushOut * 2 * clamp(unlerp(100, 0, distance(octoPoint.X, octoPoint.Y, Self.X, Self.Y)), 0, 1) * octoPoint.pushCoeff) * cos(angle(octoPoint.X, octoPoint.Y, Self.X, Self.Y)) * dt",
+												"y": "Self.Y + (Self.pushOut * 2 * clamp(unlerp(100, 0, distance(octoPoint.X, octoPoint.Y, Self.X, Self.Y)), 0, 1) * octoPoint.pushCoeff) * sin(angle(octoPoint.X, octoPoint.Y, Self.X, Self.Y)) * dt"
+											}
+										}
+									],
+									"sid": 557743022327764
+								},
+								{
+									"eventType": "comment",
+									"text": "Выталкивание из vegaRoad с clamp. Если после теста ловушка всё ещё заползает глубже желаемого, уменьшить опорное значение 100 до ~85 (полуширина vegaRoad) — сила станет нарастать резче к центру.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ath",
+											"sid": 735585667827181,
+											"parameters": {
+												"object": "vegaRoad"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "ath",
+											"sid": 858264729529043,
+											"parameters": {
+												"instance-variable": "pushBlock"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "ath",
+											"sid": 223049382840767,
+											"parameters": {
+												"x": "Self.X + (Self.pushOut * 2 * clamp(unlerp(100, 0, distance(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)), 0, 1) * vegaRoad.pushCoeff) * cos(angle(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * dt",
+												"y": "Self.Y + (Self.pushOut * 2 * clamp(unlerp(100, 0, distance(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)), 0, 1) * vegaRoad.pushCoeff) * sin(angle(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * dt"
+											}
+										}
+									],
+									"sid": 479038612533841,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "Исправленный pushOut из vegaRoad: эталон 85 (полуширина дороги) вместо 100 + clamp, чтобы сила включалась с самого касания и не уходила в минус.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "ath",
+											"sid": 586716779293745,
+											"parameters": {
+												"object": "vegaRoad"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "ath",
+											"sid": 416159596792700,
+											"parameters": {
+												"instance-variable": "pushBlock"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "ath",
+											"sid": 598501552327808,
+											"parameters": {
+												"x": "Self.X + (Self.pushOut * 2 * clamp(unlerp(85, 0, distance(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)), 0, 1) * vegaRoad.pushCoeff) * cos(angle(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * dt",
+												"y": "Self.Y + (Self.pushOut * 2 * clamp(unlerp(85, 0, distance(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)), 0, 1) * vegaRoad.pushCoeff) * sin(angle(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * dt"
+											}
+										}
+									],
+									"sid": 624312070132389
 								},
 								{
 									"eventType": "comment",
