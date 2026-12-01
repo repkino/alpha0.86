@@ -856,6 +856,297 @@
 											"sid": 571400713835252
 										},
 										{
+											"eventType": "comment",
+											"text": "Вариант A (body-aware): если центральный луч до цели чист, но корпус ловушки фактически наехал на vegaRoad — синтезируем mainUID по факту перекрытия, чтобы штатный обход сработал. Вставляется в scanPathAth (_pfmth.json) как блок с 'else' сразу ПОСЛЕ блока 'ray-intersected → запись mainUID/hitDist'.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 419400234526983
+												},
+												{
+													"id": "is-overlapping-another-object",
+													"objectClass": "ath",
+													"sid": 483392061338685,
+													"parameters": {
+														"object": "vegaRoad"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 308771415930465,
+													"parameters": {
+														"variable": "mainUID",
+														"value": "vegaRoad.UID"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 957564861304920,
+													"parameters": {
+														"variable": "hitDist",
+														"value": "distance(startX, startY, vegaRoad.X, vegaRoad.Y)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 423904070304339,
+													"parameters": {
+														"variable": "lRayAng",
+														"value": "targetAng"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 469535119945587,
+													"parameters": {
+														"variable": "rRayAng",
+														"value": "targetAng"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 807825350804544,
+													"parameters": {
+														"variable": "lDist",
+														"value": "hitDist"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 370383343574852,
+													"parameters": {
+														"variable": "rDist",
+														"value": "hitDist"
+													}
+												}
+											],
+											"sid": 174189845120251
+										},
+										{
+											"eventType": "comment",
+											"text": "Вариант B (multi-ray): когда центральный луч чист, проверяем смещённые лучи по краям корпуса (±baseRadius). Если любой задел vegaRoad — синтезируем mainUID. Вставляется в scanPathAth как 'else'-ветка после 'ray-intersected → запись mainUID' (вместо Варианта A).",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 999001698317495
+												}
+											],
+											"actions": [
+												{
+													"id": "cast-ray",
+													"objectClass": "ath",
+													"sid": 908830854678523,
+													"behaviorType": "losPfmt",
+													"parameters": {
+														"from-x": "float(tokenat(Functions.getPos(startX, startY, targetAng + 90, ath.baseRadius), 0, \";\"))",
+														"from-y": "float(tokenat(Functions.getPos(startX, startY, targetAng + 90, ath.baseRadius), 1, \";\"))",
+														"to-x": "float(tokenat(Functions.getPos(targetX, targetY, targetAng + 90, ath.baseRadius), 0, \";\"))",
+														"to-y": "float(tokenat(Functions.getPos(targetX, targetY, targetAng + 90, ath.baseRadius), 1, \";\"))",
+														"use-collision-cells": true
+													}
+												}
+											],
+											"sid": 835097930384281,
+											"disabled": true,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "ray-intersected",
+															"objectClass": "ath",
+															"sid": 688406338280044,
+															"behaviorType": "losPfmt"
+														}
+													],
+													"actions": [
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 966882119275902,
+															"parameters": {
+																"variable": "mainUID",
+																"value": "ath.losPfmt.HitUID"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 335938770174409,
+															"parameters": {
+																"variable": "hitDist",
+																"value": "ath.losPfmt.HitDistance"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 617992853433530,
+															"parameters": {
+																"variable": "lRayAng",
+																"value": "targetAng"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 589215283533213,
+															"parameters": {
+																"variable": "rRayAng",
+																"value": "targetAng"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 675770185087823,
+															"parameters": {
+																"variable": "lDist",
+																"value": "ath.losPfmt.HitDistance"
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 399800520510874,
+															"parameters": {
+																"variable": "rDist",
+																"value": "ath.losPfmt.HitDistance"
+															}
+														}
+													],
+													"sid": 883636573139407,
+													"disabled": true
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "else",
+															"objectClass": "System",
+															"sid": 832003765921777
+														}
+													],
+													"actions": [
+														{
+															"id": "cast-ray",
+															"objectClass": "ath",
+															"sid": 228191460138315,
+															"behaviorType": "losPfmt",
+															"parameters": {
+																"from-x": "float(tokenat(Functions.getPos(startX, startY, targetAng - 90, ath.baseRadius), 0, \";\"))",
+																"from-y": "float(tokenat(Functions.getPos(startX, startY, targetAng - 90, ath.baseRadius), 1, \";\"))",
+																"to-x": "float(tokenat(Functions.getPos(targetX, targetY, targetAng - 90, ath.baseRadius), 0, \";\"))",
+																"to-y": "float(tokenat(Functions.getPos(targetX, targetY, targetAng - 90, ath.baseRadius), 1, \";\"))",
+																"use-collision-cells": true
+															}
+														}
+													],
+													"sid": 929358672954440,
+													"disabled": true,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "ray-intersected",
+																	"objectClass": "ath",
+																	"sid": 357982287057623,
+																	"behaviorType": "losPfmt"
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 819038044052965,
+																	"parameters": {
+																		"variable": "mainUID",
+																		"value": "ath.losPfmt.HitUID"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 106666919153498,
+																	"parameters": {
+																		"variable": "hitDist",
+																		"value": "ath.losPfmt.HitDistance"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 523502045312485,
+																	"parameters": {
+																		"variable": "lRayAng",
+																		"value": "targetAng"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 511705587818449,
+																	"parameters": {
+																		"variable": "rRayAng",
+																		"value": "targetAng"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 856686489806866,
+																	"parameters": {
+																		"variable": "lDist",
+																		"value": "ath.losPfmt.HitDistance"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 711201875735940,
+																	"parameters": {
+																		"variable": "rDist",
+																		"value": "ath.losPfmt.HitDistance"
+																	}
+																}
+															],
+															"sid": 970782816632802,
+															"disabled": true
+														}
+													]
+												}
+											]
+										},
+										{
 											"eventType": "block",
 											"conditions": [
 												{
@@ -3672,104 +3963,6 @@
 							"children": [
 								{
 									"eventType": "comment",
-									"text": "Выталкивание из юнитов, в том числе одной ловушки из другой. Чем ближе к центру, тем сильнее (unlerp от 100 до 0).",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "ath",
-											"sid": 927386095751705,
-											"parameters": {
-												"instance-variable": "pushOcto"
-											}
-										},
-										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "ath",
-											"sid": 257265984748379,
-											"parameters": {
-												"object": "octoPoint"
-											}
-										},
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "ath",
-											"sid": 263933229064375,
-											"parameters": {
-												"instance-variable": "pushBlock"
-											},
-											"isInverted": true
-										}
-									],
-									"actions": [
-										{
-											"id": "set-position",
-											"objectClass": "ath",
-											"sid": 406796230860788,
-											"parameters": {
-												"x": "Self.X + (Self.pushOut * 2 * unlerp(100, 0, distance(octoPoint.X, octoPoint.Y, Self.X, Self.Y)) * octoPoint.pushCoeff) * cos(angle(octoPoint.X, octoPoint.Y, Self.X, Self.Y)) * dt",
-												"y": "Self.Y + (Self.pushOut * 2 * unlerp(100, 0, distance(octoPoint.X, octoPoint.Y, Self.X, Self.Y)) * octoPoint.pushCoeff) * sin(angle(octoPoint.X, octoPoint.Y, Self.X, Self.Y)) * dt"
-											}
-										}
-									],
-									"sid": 306654145280826,
-									"disabled": true
-								},
-								{
-									"eventType": "comment",
-									"text": "Выталкивание из vegaRoad. Чем ближе к центру, тем сильнее (unlerp от 100 до 0).",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "ath",
-											"sid": 784145276498268,
-											"parameters": {
-												"object": "vegaRoad"
-											}
-										},
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "ath",
-											"sid": 775198760867955,
-											"parameters": {
-												"instance-variable": "pushBlock"
-											},
-											"isInverted": true
-										}
-									],
-									"actions": [
-										{
-											"id": "set-position",
-											"objectClass": "ath",
-											"sid": 453926866246505,
-											"parameters": {
-												"x": "Self.X + (Self.pushOut * 2 * unlerp(100, 0, distance(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * vegaRoad.pushCoeff) * cos(angle(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * dt",
-												"y": "Self.Y + (Self.pushOut * 2 * unlerp(100, 0, distance(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * vegaRoad.pushCoeff) * sin(angle(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * dt"
-											}
-										}
-									],
-									"sid": 330936808945655,
-									"disabled": true
-								},
-								{
-									"eventType": "comment",
 									"text": "Исправление выталкивания: unlerp(100,0,d) уходил в минус при d>100 и разворачивал вектор — дорога/ловушка 'втягивала' юнита. Обёрнут в clamp(...,0,1).",
 									"background-color": [
 										0.49,
@@ -3819,51 +4012,6 @@
 										}
 									],
 									"sid": 557743022327764
-								},
-								{
-									"eventType": "comment",
-									"text": "Выталкивание из vegaRoad с clamp. Если после теста ловушка всё ещё заползает глубже желаемого, уменьшить опорное значение 100 до ~85 (полуширина vegaRoad) — сила станет нарастать резче к центру.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-overlapping-another-object",
-											"objectClass": "ath",
-											"sid": 735585667827181,
-											"parameters": {
-												"object": "vegaRoad"
-											}
-										},
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "ath",
-											"sid": 858264729529043,
-											"parameters": {
-												"instance-variable": "pushBlock"
-											},
-											"isInverted": true
-										}
-									],
-									"actions": [
-										{
-											"id": "set-position",
-											"objectClass": "ath",
-											"sid": 223049382840767,
-											"parameters": {
-												"x": "Self.X + (Self.pushOut * 2 * clamp(unlerp(100, 0, distance(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)), 0, 1) * vegaRoad.pushCoeff) * cos(angle(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * dt",
-												"y": "Self.Y + (Self.pushOut * 2 * clamp(unlerp(100, 0, distance(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)), 0, 1) * vegaRoad.pushCoeff) * sin(angle(vegaRoad.X, vegaRoad.Y, Self.X, Self.Y)) * dt"
-											}
-										}
-									],
-									"sid": 479038612533841,
-									"disabled": true
 								},
 								{
 									"eventType": "comment",
