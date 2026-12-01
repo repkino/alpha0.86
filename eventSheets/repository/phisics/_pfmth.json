@@ -1936,6 +1936,10 @@
 																	"sid": 274231325273789
 																},
 																{
+																	"eventType": "comment",
+																	"text": "старый"
+																},
+																{
 																	"eventType": "block",
 																	"conditions": [
 																		{
@@ -1990,6 +1994,7 @@
 																		}
 																	],
 																	"sid": 917588100163315,
+																	"disabled": true,
 																	"children": [
 																		{
 																			"eventType": "block",
@@ -2034,7 +2039,8 @@
 																					}
 																				}
 																			],
-																			"sid": 286721089463091
+																			"sid": 286721089463091,
+																			"disabled": true
 																		},
 																		{
 																			"eventType": "block",
@@ -2074,9 +2080,590 @@
 																					}
 																				}
 																			],
-																			"sid": 458810071400482
+																			"sid": 458810071400482,
+																			"disabled": true
 																		}
 																	]
+																},
+																{
+																	"eventType": "comment",
+																	"text": "против часовой"
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 573595656968812,
+																			"parameters": {
+																				"variable": "lState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		},
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 595443549060837,
+																			"parameters": {
+																				"variable": "rState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"type": "comment",
+																			"text": "Обе стороны свободны. Вес поворота поднят с 2 до 20, чтобы ловушка не меняла сторону обхода на каждом пересчёте (анти-маятник).",
+																			"background-color": [
+																				0.49,
+																				0.7,
+																				0.38,
+																				1
+																			]
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 791389076624359,
+																			"parameters": {
+																				"variable": "costL",
+																				"value": "lDist + distance(startX + cos(lRayAng - scanStep) * lDist, startY + sin(lRayAng - scanStep) * lDist, targetX, targetY) + abs(anglediff(travelAng, lRayAng - scanStep)) * 20"
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 784462257381196,
+																			"parameters": {
+																				"variable": "costR",
+																				"value": "rDist + distance(startX + cos(rRayAng + scanStep) * rDist, startY + sin(rRayAng + scanStep) * rDist, targetX, targetY) + abs(anglediff(travelAng, rRayAng + scanStep)) * 20"
+																			}
+																		}
+																	],
+																	"sid": 281668535450763,
+																	"disabled": true,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-two-values",
+																					"objectClass": "System",
+																					"sid": 529329098418019,
+																					"parameters": {
+																						"first-value": "costL",
+																						"comparison": 2,
+																						"second-value": "costR"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 301927360500477,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "lRayAng - scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 851624480406779,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "lDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 141381199272578,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "-1"
+																					}
+																				}
+																			],
+																			"sid": 888985978819353
+																		},
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "else",
+																					"objectClass": "System",
+																					"sid": 991073913068348
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 442636095634456,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "rRayAng + scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 486101018536300,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "rDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 985225662810658,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "1"
+																					}
+																				}
+																			],
+																			"sid": 268491132584745
+																		},
+																		{
+																			"eventType": "comment",
+																			"text": "Анти-маятник: в симметричной ситуации (обе стороны свободны, Бит за дорогой по прямой) выбор стороны привязываем к чётности UID ловушки, а не к distance/travelAng. Чётный UID — лево, нечётный — право. Это устраняет джиттер перевыбора стороны при каждом пересчёте scanPathAth.",
+																			"background-color": [
+																				0.49,
+																				0.7,
+																				0.38,
+																				1
+																			]
+																		},
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-two-values",
+																					"objectClass": "System",
+																					"sid": 372623166559754,
+																					"parameters": {
+																						"first-value": "ath.UID % 2",
+																						"comparison": 0,
+																						"second-value": "0"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 208030350419648,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "lRayAng - scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 237405218666226,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "lDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 352745265926676,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "-1"
+																					}
+																				}
+																			],
+																			"sid": 232048820962912,
+																			"disabled": true
+																		},
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "else",
+																					"objectClass": "System",
+																					"sid": 112246140751453
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 269364579943365,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "rRayAng + scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 508112554876802,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "rDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 222170100238072,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "1"
+																					}
+																				}
+																			],
+																			"sid": 940379025182940,
+																			"disabled": true
+																		}
+																	]
+																},
+																{
+																	"eventType": "comment",
+																	"text": "Финальный анти-маятник: при равных сторонах (обе свободны) направление обхода задаём детерминированно по чётности UID ловушки. Не зависит от travelAng/distance, поэтому не флипает между вызовами scanPathAth.",
+																	"background-color": [
+																		0.49,
+																		0.7,
+																		0.38,
+																		1
+																	]
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 974039080601379,
+																			"parameters": {
+																				"variable": "lState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		},
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 105415257095323,
+																			"parameters": {
+																				"variable": "rState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"actions": [],
+																	"sid": 642817940181299,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-two-values",
+																					"objectClass": "System",
+																					"sid": 141263589468845,
+																					"parameters": {
+																						"first-value": "ath.UID % 2",
+																						"comparison": 0,
+																						"second-value": "0"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 104387354538523,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "lRayAng - scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 438650192264079,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "lDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 143535770676527,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "-1"
+																					}
+																				}
+																			],
+																			"sid": 455422004893989
+																		},
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "else",
+																					"objectClass": "System",
+																					"sid": 291132535846208
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 484926575917527,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "rRayAng + scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 496285931088348,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "rDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 872726167397361,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "1"
+																					}
+																				}
+																			],
+																			"sid": 216116962674698
+																		}
+																	]
+																},
+																{
+																	"eventType": "comment",
+																	"text": "Выбор стороны обхода: гибрид. Если стороны различаются заметно (|costL-costR|>25) — идём короче. Если почти равны (Бит за дорогой по прямой) — замораживаем выбор по чётности UID, чтобы не было маятника.",
+																	"background-color": [
+																		0.49,
+																		0.7,
+																		0.38,
+																		1
+																	]
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 403408902944087,
+																			"parameters": {
+																				"variable": "lState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		},
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 598303111179535,
+																			"parameters": {
+																				"variable": "rState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 894300540304687,
+																			"parameters": {
+																				"variable": "costL",
+																				"value": "lDist + distance(startX + cos(lRayAng - scanStep) * lDist, startY + sin(lRayAng - scanStep) * lDist, targetX, targetY) + abs(anglediff(travelAng, lRayAng - scanStep)) * 8"
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 970988762887866,
+																			"parameters": {
+																				"variable": "costR",
+																				"value": "rDist + distance(startX + cos(rRayAng + scanStep) * rDist, startY + sin(rRayAng + scanStep) * rDist, targetX, targetY) + abs(anglediff(travelAng, rRayAng + scanStep)) * 8"
+																			}
+																		}
+																	],
+																	"sid": 871170589749374,
+																	"disabled": true,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-two-values",
+																					"objectClass": "System",
+																					"sid": 694832318534301,
+																					"parameters": {
+																						"first-value": "abs(costL - costR)",
+																						"comparison": 4,
+																						"second-value": "11"
+																					}
+																				}
+																			],
+																			"actions": [],
+																			"sid": 581096225893300,
+																			"disabled": true,
+																			"children": [
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "compare-two-values",
+																							"objectClass": "System",
+																							"sid": 339607301137062,
+																							"parameters": {
+																								"first-value": "costL",
+																								"comparison": 2,
+																								"second-value": "costR"
+																							}
+																						}
+																					],
+																					"actions": [
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 741125486789558,
+																							"parameters": {
+																								"variable": "finalAng",
+																								"value": "lRayAng - scanStep"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 419609306769606,
+																							"parameters": {
+																								"variable": "finalDist",
+																								"value": "lDist"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 309463948607577,
+																							"parameters": {
+																								"variable": "pushDir",
+																								"value": "-1"
+																							}
+																						}
+																					],
+																					"sid": 620740706484126,
+																					"disabled": true
+																				},
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "else",
+																							"objectClass": "System",
+																							"sid": 187602877305913
+																						}
+																					],
+																					"actions": [
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 414023338823633,
+																							"parameters": {
+																								"variable": "finalAng",
+																								"value": "rRayAng + scanStep"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 751621549886499,
+																							"parameters": {
+																								"variable": "finalDist",
+																								"value": "rDist"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 733245856159468,
+																							"parameters": {
+																								"variable": "pushDir",
+																								"value": "1"
+																							}
+																						}
+																					],
+																					"sid": 480613394743885,
+																					"disabled": true
+																				}
+																			]
+																		},
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "else",
+																					"objectClass": "System",
+																					"sid": 798374463510169
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 299328617970071,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "ath.UID % 2 = 0 ? lRayAng - scanStep : rRayAng + scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 298172257243677,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "ath.UID % 2 = 0 ? lDist : rDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 306809283050141,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "ath.UID % 2 = 0 ? -1 : 1"
+																					}
+																				}
+																			],
+																			"sid": 306227289997639,
+																			"disabled": true
+																		}
+																	]
+																},
+																{
+																	"eventType": "comment",
+																	"text": ""
 																},
 																{
 																	"eventType": "block",
