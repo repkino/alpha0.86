@@ -1402,7 +1402,7 @@
 								},
 								{
 									"eventType": "comment",
-									"text": "=== STRATEGY: sideGuard (заглушка) ===\nГраница nSet.thornSide + nSet.stalkerXY. Атака при пересечении границы в сторону терний, приоритет дальше пересекшему. Кулдаун уменьшается с близостью цели к границе.",
+									"text": "=== STRATEGY: sideGuard ===\nСторона nSet.thornSide (right/left/top/bottom), граница stalker.sideGuardXY. Цель, перешедшая границу в сторону терний, отбрасывается за неё (tag \"sideGuard\"). Приоритет — кто дальше пересёк границу. Кулдаун уменьшается с близостью цели к границе.",
 									"background-color": [
 										0.67,
 										0.98,
@@ -1416,7 +1416,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 777407117100218,
+											"sid": 661683475539125,
 											"parameters": {
 												"instance-variable": "strategy",
 												"comparison": 0,
@@ -1425,11 +1425,128 @@
 										}
 									],
 									"actions": [],
-									"sid": 800486309514081
+									"sid": 539593589669928,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Считаем глубину пересечения границы для каждой цели сталкера",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 933684061272954,
+													"parameters": {
+														"object": "base"
+													}
+												},
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "base",
+													"sid": 908570708999058,
+													"parameters": {
+														"instance-variable": "stalkerTarget"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "base",
+													"sid": 691755232152815,
+													"parameters": {
+														"instance-variable": "ind",
+														"value": "nSet.thornSide=\"right\" ? base.X - stalker.sideGuardXY : nSet.thornSide=\"left\" ? stalker.sideGuardXY - base.X : nSet.thornSide=\"bottom\" ? base.Y - stalker.sideGuardXY : stalker.sideGuardXY - base.Y"
+													}
+												}
+											],
+											"sid": 174133505569767
+										},
+										{
+											"eventType": "comment",
+											"text": "Цель пересекла границу в сторону терний",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "base",
+													"sid": 523902838311181,
+													"parameters": {
+														"instance-variable": "stalkerTarget"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "base",
+													"sid": 860932568688331,
+													"parameters": {
+														"instance-variable": "ind",
+														"comparison": 4,
+														"value": "0"
+													}
+												},
+												{
+													"id": "pick-highestlowest",
+													"objectClass": "base",
+													"sid": 961273654428201,
+													"parameters": {
+														"which": "highest",
+														"instance-variable": "ind"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "stalker",
+													"sid": 751587444212339,
+													"parameters": {
+														"instance-variable": "attack",
+														"value": "true"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 967100110191937,
+													"parameters": {
+														"instance-variable": "tag",
+														"value": "\"sideGuard\""
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 213377789740682,
+													"parameters": {
+														"instance-variable": "cd",
+														"value": "clamp(round(1200/max(1,base.ind)),4,30)"
+													}
+												}
+											],
+											"sid": 501486994262147
+										}
+									]
 								},
 								{
 									"eventType": "comment",
-									"text": "=== STRATEGY: pointGuard (заглушка) ===\nОхрана точки guardPointUID в радиусе pointRange. Выталкивание от точки, приоритет ближайшему к точке.",
+									"text": "=== STRATEGY: pointGuard ===\nОхрана точки stalker.guardPointUID в радиусе stalker.pointRange. Цель внутри радиуса отбрасывается от точки (tag \"pointGuard\"). Приоритет — кто ближе к точке.",
 									"background-color": [
 										0.67,
 										0.98,
@@ -1443,20 +1560,145 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 605527446137849,
+											"sid": 143226308081954,
 											"parameters": {
 												"instance-variable": "strategy",
 												"comparison": 0,
 												"value": "\"pointGuard\""
 											}
+										},
+										{
+											"id": "pick-by-unique-id",
+											"objectClass": "point",
+											"sid": 297454027915853,
+											"parameters": {
+												"unique-id": "stalker.guardPointUID"
+											}
 										}
 									],
 									"actions": [],
-									"sid": 939735740897820
+									"sid": 559022893165768,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Считаем изо-дистанцию от каждой цели до охраняемой точки",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 478575843287547,
+													"parameters": {
+														"object": "base"
+													}
+												},
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "base",
+													"sid": 140493011786500,
+													"parameters": {
+														"instance-variable": "stalkerTarget"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "base",
+													"sid": 513257069696642,
+													"parameters": {
+														"instance-variable": "ind",
+														"value": "Functions.getIsoDist(base.X,base.Y,point.X,point.Y)"
+													}
+												}
+											],
+											"sid": 209812864095604
+										},
+										{
+											"eventType": "comment",
+											"text": "Ближайшая к точке цель в радиусе pointRange",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "base",
+													"sid": 622069364697428,
+													"parameters": {
+														"instance-variable": "stalkerTarget"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "base",
+													"sid": 464076629557157,
+													"parameters": {
+														"instance-variable": "ind",
+														"comparison": 3,
+														"value": "stalker.pointRange"
+													}
+												},
+												{
+													"id": "pick-highestlowest",
+													"objectClass": "base",
+													"sid": 487639884206097,
+													"parameters": {
+														"which": "lowest",
+														"instance-variable": "ind"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "stalker",
+													"sid": 962216708830436,
+													"parameters": {
+														"instance-variable": "attack",
+														"value": "true"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 741882581404517,
+													"parameters": {
+														"instance-variable": "tag",
+														"value": "\"pointGuard\""
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 797417968855719,
+													"parameters": {
+														"instance-variable": "cd",
+														"value": "clamp(round(2000/max(1,base.ind)),4,40)"
+													}
+												}
+											],
+											"sid": 543097183672002
+										}
+									]
 								},
 								{
 									"eventType": "comment",
-									"text": "=== STRATEGY: mapGuard (заглушка) ===\nЗащита полянки: атака целей, оверлапящих map/element с stalkerGuard > 0. Приоритет большему stalkerGuard, затем ближайшему к сталкеру. guardMapUID блокирует смену цели до зачистки.",
+									"text": "=== STRATEGY: mapGuard (выбор полянки) ===\nКогда guardMapUID<=0 (выбор разрешён): ищем полянку element со stalkerGuard>0, оверлапленную целью. Приоритет — больший stalkerGuard, затем ближайшая к сталкеру. Если ни одна не оверлаплена — берём ближайшую к герою (для всплытия и осмотра). Результат пишем в guardMapUID.",
 									"background-color": [
 										0.67,
 										0.98,
@@ -1470,20 +1712,158 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 586469197941123,
+											"sid": 389373836715881,
 											"parameters": {
 												"instance-variable": "strategy",
 												"comparison": 0,
 												"value": "\"mapGuard\""
 											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "stalker",
+											"sid": 320059322488931,
+											"parameters": {
+												"instance-variable": "guardMapUID",
+												"comparison": 3,
+												"value": "0"
+											}
 										}
 									],
 									"actions": [],
-									"sid": 995023289321825
+									"sid": 982118278252509,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Полянка оверлаплена целью: приоритет stalkerGuard, затем ближайшая к сталкеру",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "element",
+													"sid": 982647977745832,
+													"parameters": {
+														"instance-variable": "stalkerGuard",
+														"comparison": 4,
+														"value": "0"
+													}
+												},
+												{
+													"id": "is-overlapping-another-object",
+													"objectClass": "element",
+													"sid": 957598365872258,
+													"parameters": {
+														"object": "base"
+													}
+												},
+												{
+													"id": "pick-highestlowest",
+													"objectClass": "element",
+													"sid": 798338225731368,
+													"parameters": {
+														"which": "highest",
+														"instance-variable": "stalkerGuard"
+													}
+												},
+												{
+													"id": "pick-nearestfurthest",
+													"objectClass": "element",
+													"sid": 125291796896435,
+													"parameters": {
+														"which": "nearest",
+														"x": "stalker.X",
+														"y": "stalker.Y"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 758714668122924,
+													"parameters": {
+														"instance-variable": "guardMapUID",
+														"value": "element.UID"
+													}
+												}
+											],
+											"sid": 623441345096532
+										},
+										{
+											"eventType": "comment",
+											"text": "Полянка не оверлаплена: выбираем ближайшую к герою (для всплытия и осмотра)",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 368430211889847
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "base",
+													"sid": 215465823640556,
+													"parameters": {
+														"instance-variable": "name",
+														"comparison": 0,
+														"value": "hero"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "element",
+													"sid": 728501989015708,
+													"parameters": {
+														"instance-variable": "stalkerGuard",
+														"comparison": 4,
+														"value": "0"
+													}
+												},
+												{
+													"id": "pick-nearestfurthest",
+													"objectClass": "element",
+													"sid": 119909860540880,
+													"parameters": {
+														"which": "nearest",
+														"x": "base.X",
+														"y": "base.Y"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 105968622530859,
+													"parameters": {
+														"instance-variable": "guardMapUID",
+														"value": "element.UID"
+													}
+												}
+											],
+											"sid": 472943269977428
+										}
+									]
 								},
 								{
 									"eventType": "comment",
-									"text": "=== STRATEGY: hunter / kamikaze (заглушки) ===\nРваный ритм (hunter 50% шанс пропуска атаки, kamikaze без рандома и кулдаун вдвое). Приоритет цели по меньшей энергии. kamikaze смотрит только \"rotate\", без \"snakeEyes\".",
+									"text": "=== STRATEGY: mapGuard (атака/зачистка) ===\nguardMapUID>0: если цель оверлапит охраняемую полянку — атака (tag \"mapGuard\"). Иначе полянка зачищена — сбрасываем guardMapUID=-1, выбор разрешён.",
 									"background-color": [
 										0.67,
 										0.98,
@@ -1497,17 +1877,274 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 495961016646267,
+											"sid": 805629663884277,
 											"parameters": {
 												"instance-variable": "strategy",
 												"comparison": 0,
-												"value": "\"hunter\""
+												"value": "\"mapGuard\""
 											}
 										},
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 107284184538842,
+											"sid": 579949479347152,
+											"parameters": {
+												"instance-variable": "guardMapUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 433976912888347,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "element",
+													"sid": 439202808499063,
+													"parameters": {
+														"unique-id": "stalker.guardMapUID"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 122107665673610,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "base",
+															"sid": 949951088778274,
+															"parameters": {
+																"instance-variable": "stalkerTarget"
+															}
+														},
+														{
+															"id": "is-overlapping-another-object",
+															"objectClass": "base",
+															"sid": 990305340242027,
+															"parameters": {
+																"object": "element"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "stalker",
+															"sid": 353534627406163,
+															"parameters": {
+																"instance-variable": "attack",
+																"value": "true"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "stalker",
+															"sid": 496530657411029,
+															"parameters": {
+																"instance-variable": "tag",
+																"value": "\"mapGuard\""
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "stalker",
+															"sid": 777384996983668,
+															"parameters": {
+																"instance-variable": "cd",
+																"value": "clamp(round(1500/max(1,stalker.uTargDist)),4,30)"
+															}
+														}
+													],
+													"sid": 193348019135227
+												},
+												{
+													"eventType": "comment",
+													"text": "Полянка зачищена — снимаем блокировку выбора",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "else",
+															"objectClass": "System",
+															"sid": 108344862776121
+														}
+													],
+													"actions": [
+														{
+															"id": "set-instvar-value",
+															"objectClass": "stalker",
+															"sid": 546733313471785,
+															"parameters": {
+																"instance-variable": "guardMapUID",
+																"value": "-1"
+															}
+														}
+													],
+													"sid": 589024892157624
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "=== STRATEGY: hunter ===\nАтакует движущуюся цель. Приоритет — меньший запас энергии (basis.energoLvl). Рваный ритм: на каждом пульсе 50% шанс отложить атаку (idle). Тело отброса переиспользует tag \"respawn\" (выброс в сторону mResp).",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "stalker",
+											"sid": 101768820591843,
+											"parameters": {
+												"instance-variable": "strategy",
+												"comparison": 0,
+												"value": "\"hunter\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 147567245260955,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Выбор цели с наименьшей энергией",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "base",
+													"sid": 191459739370023,
+													"parameters": {
+														"instance-variable": "stalkerTarget"
+													}
+												},
+												{
+													"id": "pick-highestlowest",
+													"objectClass": "base",
+													"sid": 722362203652798,
+													"parameters": {
+														"which": "lowest",
+														"instance-variable": "energoLvl"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 880055293903630,
+											"children": [
+												{
+													"eventType": "comment",
+													"text": "Движущаяся цель + рваный ритм 50%",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "base",
+															"sid": 113334201624301,
+															"parameters": {
+																"instance-variable": "move"
+															}
+														},
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 320924794324189,
+															"parameters": {
+																"first-value": "random(1,100)",
+																"comparison": 2,
+																"second-value": "50"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "stalker",
+															"sid": 915774675273439,
+															"parameters": {
+																"instance-variable": "attack",
+																"value": "true"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "stalker",
+															"sid": 394901690073761,
+															"parameters": {
+																"instance-variable": "tag",
+																"value": "\"respawn\""
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "stalker",
+															"sid": 401804777160343,
+															"parameters": {
+																"instance-variable": "cd",
+																"value": "clamp(round(1800/max(1,stalker.uTargDist)),4,32)"
+															}
+														}
+													],
+													"sid": 525205964864343
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "=== STRATEGY: kamikaze ===\nАгрессивный hunter: без рандома, атакует и стоячих и идущих, кулдаун вдвое меньше. Приоритет — меньший запас энергии (basis.energoLvl). Тело отброса — tag \"respawn\".",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "stalker",
+											"sid": 157993792179788,
 											"parameters": {
 												"instance-variable": "strategy",
 												"comparison": 0,
@@ -1516,8 +2153,89 @@
 										}
 									],
 									"actions": [],
-									"sid": 305746975080351,
-									"isOrBlock": true
+									"sid": 895831754186102,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Выбор цели с наименьшей энергией",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "base",
+													"sid": 950988333836979,
+													"parameters": {
+														"instance-variable": "stalkerTarget"
+													}
+												},
+												{
+													"id": "pick-highestlowest",
+													"objectClass": "base",
+													"sid": 113855350629283,
+													"parameters": {
+														"which": "lowest",
+														"instance-variable": "energoLvl"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 380871496664364,
+											"children": [
+												{
+													"eventType": "comment",
+													"text": "Атака без паузы — стоячая или движущаяся цель",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "stalker",
+															"sid": 136463235191223,
+															"parameters": {
+																"instance-variable": "attack",
+																"value": "true"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "stalker",
+															"sid": 356950188762003,
+															"parameters": {
+																"instance-variable": "tag",
+																"value": "\"respawn\""
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "stalker",
+															"sid": 479251346670627,
+															"parameters": {
+																"instance-variable": "cd",
+																"value": "clamp(round(900/max(1,stalker.uTargDist)),2,16)"
+															}
+														}
+													],
+													"sid": 974525338577153
+												}
+											]
+										}
+									]
 								}
 							]
 						}
