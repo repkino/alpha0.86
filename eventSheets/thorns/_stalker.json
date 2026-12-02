@@ -2,6 +2,10 @@
 	"name": "_stalker",
 	"events": [
 		{
+			"eventType": "comment",
+			"text": "ТЗ по развитию механики сталкера\n\nДо этого сталкер атаковал только героя. Теперь я ввел циклопа и он тоже является целью сталкера. Бит и циклоп - приоритетные цели.\nТакже нужно добавить сталкеру универсальную цель помимо героя - базу с булевой stalkerTarget.\nЕсли у цели есть jumpAbil - отбрасываем прыжком и наносим ущерб энергии цели. Если прыжка нет, посылаем цели сигнал о разрушении.\n\nДобавил переменную base.stalkerTargUID. В ранней версии сеттинга я исходил из положения, что на локации может быть только один сталкер.\nВ основном так и будет, но нужно учитывать возможность добавления ещё нескольких, в пределах пяти. \n\nУ сталкера должны быть стратегии - выбора цели и поведения сталкера. Добавил переменные stalker.strategy stalker.pointRange stalker.sideGuardX и nSet.stalkerStrategy.\nnSet.stalkerStrategy присваивает стратегию при добавлении сталкера, у тех кто на локации изначально собственная стратегия.\nСтратегии будем выполнять через пульс.\n\n1. sideGuard - сторона определяется через nSet.thornSide - right left top bottom. Обычно right. Когда герой или циклоп переходят границу stalker.sideGuardXY в сторону терний, сталкер начинает преследовать их и выкидывать в сторону границы. Приоритет выбора цели - тот кто дальше пересек границу. Надо добавить параметр паузы - кулдаун между атаками и уменьшать его, деля на расстояние от героя до защищаемой границы локации.\n\n2. pointGuard - охрана точки в пределах радиуса stalker.pointRange, в изометрической проекции, с выталкиванием в сторону от точки, приоритет у тех, кто ближе к точке. Кулдаун пропорционален расстоянию от героя до точки.\n\n3. mapGuard - защита полянки. Атака тех, кто оверлапит члена семьи map (element) выбранного из пула map.stalkerGuard>0, если оверлапят больше одного, приоритет у map с большим map.stalkerGuard, если одинаковый, то у ближайшего к сталкеру. Выбранный map можно записать в guardMapUID. Пока сталкер очищает этот map, выбора другого не происходит, после очистки ставим guardMapUID=-1, выбор разрешен. Также, зачистив map, сталкер всплывает в её геометрическом центре и оглядывается. В этот момент происходит выбор. Если ни один map не пересечен, сталкер выбирает тот, который ближе к герою и всплывает в его центре чтобы оглядеться. Оглядывается - это анимация \"rotate\", затем \"snakeEyes\".\n\n4. respawn - атака отбрасывания происходит, если герой или законная цель отдалились от объекта mResp на дистанцию stalker.pointRange - отбрасывание в сторону mResp. Приоритет у того, кто дальше отдалился. Кулдаун обратно-пропорционален расстоянию от героя до респауна.\n\n5. hunter - сталкер придерживается логики стратегии respawn, но с более выраженным ИИ. Это должен быть отдельный узел для hanter и kamikaze. В начале сталкер всплывает в противополжной стороне от Бита и mResp (с некторым рандомом) и оглядывается, демонстрируя угрозу, на безопасном расстоянии (игрок его видит, но за время атаки Бита сталкер успеет погрузиться). Если Бит не двигается, сталкер скрывается, но не атакует. Циклопа можно атаковать и стоячего, но на расстоянии от Бита, чтобы не попасть под близкий выстрел (проверка опасности выбранных снарядов). При движении, он атакует Бита или циклопа, приоритет у того, у кого меньше энергии. Также он использует рваный ритм для атак, на каждый пульс бросая рандом с 50% шансом отложить атаку (idle). После остановки персонажей, может снова всплыть и оглядеться. Также, если циклоп и Бит разделились (по дистанции между циклопом и Битом регистрируется статус), сталкер начинает атаковать одного из них по совокупности признаков (для сталкера опасна только стрельба Бита, снаряды с физическим/электрическим воздействем. ball и snowball игнорируются), - с целью полностью отнять энергию или разделить их ещё больше, а потом отнимать энергию. Разделение союзников происходит всегда с выбором того, кто ближе к mResp. Атакуя одинокого циклопа, сталкер подбрасывает его вертикально вверх, и невысоко, чтобы при приземлении сразу атаковать снова и сделать как можно больше атак. Разделяя, в некоторой степени меняет угол к горизонту и силу удара, чтобы отбросить дальше.\n\n6. kamikaze - это hunter, но более агрессивный. Без рандома на шанс атаки. Выглядывающий на близком расстоянии - только \"rotate\", без \"snakeEyes\". Атакующий и стоящих и идущих. Не заботящийся об оружии Бита, т.е. не сдерживаясь в атаке любого из них. Кулдаун меньше вдвое.\n\nУ Бита есть режим скрытия aMico.BitHide, когда он прячется в грибах, клубах дыма и т.п. Сталкер игнорирует его в этом режиме. Кроме guardMap. \nПри ударе сталкера нужно проверять оверлап временных грибов и уничтожать те, которые находятся в изометрическом радиусе от центра сталкера (половина ширины сталкера).\n\nКроме кулдауна, нужно добавить параметр подземной скорости сталкера. Это таймер stalkerMove, за который ему нужно преодолеть дистанцию. Устанавливается в начале движения, без коррекции на последующее изменение дистанции. Начнем со скорости, равной секунде за 500 пикселов. Кулдаун и подземная скорость не суммируются."
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -20,7 +24,10 @@
 					"parameters": [
 						"Mouse.X",
 						"Mouse.Y",
-						"\"respawn\""
+						"\"respawn\"",
+						"\"sideGuard\"",
+						"2000",
+						"2000"
 					]
 				}
 			],
@@ -111,6 +118,27 @@
 					"initialValue": "zero",
 					"comment": "",
 					"sid": 173336446472860
+				},
+				{
+					"name": "strategy",
+					"type": "string",
+					"initialValue": "zero",
+					"comment": "",
+					"sid": 546178275891701
+				},
+				{
+					"name": "pointRange",
+					"type": "number",
+					"initialValue": "2000",
+					"comment": "",
+					"sid": 364119262941623
+				},
+				{
+					"name": "xy",
+					"type": "number",
+					"initialValue": "2000",
+					"comment": "",
+					"sid": 762496155480104
 				}
 			],
 			"eventType": "function-block",
@@ -134,20 +162,20 @@
 						{
 							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 987068953045135,
+							"sid": 502227584175859,
 							"parameters": {
-								"first-value": "typeTag",
+								"first-value": "strategy",
 								"comparison": 0,
 								"second-value": "\"zero\""
 							}
 						},
 						{
 							"id": "compare-instance-variable",
-							"objectClass": "ati",
-							"sid": 436649658156240,
+							"objectClass": "nSet",
+							"sid": 331197054776695,
 							"parameters": {
-								"instance-variable": "stalkerGeneralTag",
-								"comparison": 1,
+								"instance-variable": "stalkerStrategy",
+								"comparison": 0,
 								"value": "\"zero\""
 							}
 						}
@@ -156,14 +184,14 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 337775988379424,
+							"sid": 887306791977280,
 							"parameters": {
-								"variable": "typeTag",
+								"variable": "strategy",
 								"value": "\"respawn\""
 							}
 						}
 					],
-					"sid": 818267012970614
+					"sid": 354048668000161
 				},
 				{
 					"eventType": "block",
@@ -171,14 +199,14 @@
 						{
 							"id": "else",
 							"objectClass": "System",
-							"sid": 164315459819397
+							"sid": 636540551640385
 						},
 						{
 							"id": "compare-two-values",
 							"objectClass": "System",
-							"sid": 190766339132777,
+							"sid": 930779261721111,
 							"parameters": {
-								"first-value": "typeTag",
+								"first-value": "strategy",
 								"comparison": 0,
 								"second-value": "\"zero\""
 							}
@@ -188,14 +216,14 @@
 						{
 							"id": "set-eventvar-value",
 							"objectClass": "System",
-							"sid": 408997485592844,
+							"sid": 451601705693490,
 							"parameters": {
-								"variable": "typeTag",
-								"value": "ati.stalkerGeneralTag"
+								"variable": "strategy",
+								"value": "nSet.stalkerStrategy"
 							}
 						}
 					],
-					"sid": 678664206968872
+					"sid": 130024964294925
 				},
 				{
 					"eventType": "block",
@@ -253,6 +281,33 @@
 							"parameters": {
 								"instance-variable": "status",
 								"value": "\"up\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "stalker",
+							"sid": 220550205939067,
+							"parameters": {
+								"instance-variable": "strategy",
+								"value": "strategy"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "stalker",
+							"sid": 832974032083467,
+							"parameters": {
+								"instance-variable": "pointRange",
+								"value": "pointRange"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "stalker",
+							"sid": 699131795226832,
+							"parameters": {
+								"instance-variable": "sideGuardXY",
+								"value": "xy"
 							}
 						},
 						{
@@ -1695,6 +1750,10 @@
 									]
 								},
 								{
+									"eventType": "comment",
+									"text": "герой вне радиуса"
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
@@ -2395,7 +2454,7 @@
 				},
 				{
 					"eventType": "comment",
-					"text": "",
+					"text": "анимация атаки окончена",
 					"text-color": [
 						1,
 						1,
@@ -2567,6 +2626,22 @@
 							"sid": 865706220808205
 						},
 						{
+							"eventType": "comment",
+							"text": "цель есть",
+							"text-color": [
+								1,
+								1,
+								1,
+								1
+							],
+							"background-color": [
+								0.5019607843137255,
+								0.47058823529411764,
+								0.592156862745098,
+								1
+							]
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -2667,6 +2742,22 @@
 									],
 									"sid": 838968784015133
 								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "цели нет",
+							"text-color": [
+								1,
+								1,
+								1,
+								1
+							],
+							"background-color": [
+								0.5019607843137255,
+								0.47058823529411764,
+								0.592156862745098,
+								1
 							]
 						},
 						{
@@ -2775,49 +2866,11 @@
 									],
 									"actions": [
 										{
-											"type": "comment",
-											"text": "добавить реакцию движения глаз?"
-										},
-										{
 											"id": "set-animation",
 											"objectClass": "stalker",
-											"sid": 677712623271434,
+											"sid": 957368613079179,
 											"parameters": {
-												"animation": "\"down\"",
-												"from": "beginning"
-											}
-										},
-										{
-											"id": "wait",
-											"objectClass": "System",
-											"sid": 794182443089479,
-											"parameters": {
-												"seconds": "0",
-												"use-timescale": false
-											}
-										},
-										{
-											"id": "wait",
-											"objectClass": "System",
-											"sid": 338617304991161,
-											"parameters": {
-												"seconds": "0",
-												"use-timescale": false
-											}
-										},
-										{
-											"id": "set-animation-speed",
-											"objectClass": "stalker",
-											"sid": 199014533220448,
-											"parameters": {
-												"speed": "8"
-											}
-										},
-										{
-											"id": "start-animation",
-											"objectClass": "stalker",
-											"sid": 830168443821328,
-											"parameters": {
+												"animation": "\"snakeEyes\"",
 												"from": "beginning"
 											}
 										}
@@ -2847,6 +2900,120 @@
 								}
 							],
 							"sid": 648920892506940
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "",
+					"text-color": [
+						1,
+						1,
+						1,
+						1
+					],
+					"background-color": [
+						0.5019607843137255,
+						0.47058823529411764,
+						0.592156862745098,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "stalker",
+							"sid": 490203540851026,
+							"parameters": {
+								"animation": "\"snakeEyes\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 949735262530217,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "stalker",
+									"sid": 902230815424180,
+									"parameters": {
+										"instance-variable": "closeAth"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "stalker",
+									"sid": 261598851561753,
+									"parameters": {
+										"animation": "\"down\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 384885083418136
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 591413394302851
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "stalker",
+									"sid": 124116263165224,
+									"parameters": {
+										"animation": "\"down\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 387229141695492,
+									"parameters": {
+										"seconds": "0",
+										"use-timescale": false
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 225391612892489,
+									"parameters": {
+										"seconds": "0",
+										"use-timescale": false
+									}
+								},
+								{
+									"id": "set-animation-speed",
+									"objectClass": "stalker",
+									"sid": 577345520689941,
+									"parameters": {
+										"speed": "8"
+									}
+								},
+								{
+									"id": "start-animation",
+									"objectClass": "stalker",
+									"sid": 819598115032979,
+									"parameters": {
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 652997524628064
 						}
 					]
 				},
@@ -4336,6 +4503,16 @@
 											}
 										},
 										{
+											"id": "compare-instance-variable",
+											"objectClass": "element",
+											"sid": 549900664776809,
+											"parameters": {
+												"instance-variable": "stalkerGuard",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
 											"id": "has-tags",
 											"objectClass": "element",
 											"sid": 263626789818645,
@@ -4351,77 +4528,95 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "pick-nearestfurthest",
+													"id": "pick-highestlowest",
 													"objectClass": "element",
-													"sid": 942177838685411,
+													"sid": 151153400672667,
 													"parameters": {
-														"which": "nearest",
-														"x": "stalker.X",
-														"y": "stalker.Y"
+														"which": "highest",
+														"instance-variable": "stalkerGuard"
 													}
 												}
 											],
 											"actions": [],
-											"sid": 196644046095154,
+											"sid": 299616794608738,
 											"children": [
 												{
 													"eventType": "block",
 													"conditions": [
 														{
-															"id": "is-overlapping-another-object",
-															"objectClass": "stalker",
-															"sid": 829180929851761,
+															"id": "pick-nearestfurthest",
+															"objectClass": "element",
+															"sid": 460647960406080,
 															"parameters": {
-																"object": "element"
+																"which": "nearest",
+																"x": "stalker.X",
+																"y": "stalker.Y"
 															}
-														}
-													],
-													"actions": [
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 444711633500435,
-															"parameters": {
-																"variable": "ang",
-																"value": "round(angle(element.X,element.Y,stalker.X,stalker.Y)-360*floor(angle(element.X,element.Y,stalker.X,stalker.Y)/360))"
-															}
-														},
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 476367155456457,
-															"parameters": {
-																"variable": "xx",
-																"value": "stalker.X+cos(ang)*stalker.distKick"
-															}
-														},
-														{
-															"id": "set-eventvar-value",
-															"objectClass": "System",
-															"sid": 615869978754750,
-															"parameters": {
-																"variable": "yy",
-																"value": "stalker.Y+sin(ang)*(stalker.distKick/2)"
-															}
-														}
-													],
-													"sid": 408242495478724
-												},
-												{
-													"eventType": "comment",
-													"text": "механика защиты полянок, сталкер вне полянки"
-												},
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "else",
-															"objectClass": "System",
-															"sid": 508077338413289
 														}
 													],
 													"actions": [],
-													"sid": 568887477489754
+													"sid": 319608514638973,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-overlapping-another-object",
+																	"objectClass": "stalker",
+																	"sid": 744612509814140,
+																	"parameters": {
+																		"object": "element"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 189011718326508,
+																	"parameters": {
+																		"variable": "ang",
+																		"value": "round(angle(element.X,element.Y,stalker.X,stalker.Y)-360*floor(angle(element.X,element.Y,stalker.X,stalker.Y)/360))"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 574457916578561,
+																	"parameters": {
+																		"variable": "xx",
+																		"value": "stalker.X+cos(ang)*stalker.distKick"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 668973485495581,
+																	"parameters": {
+																		"variable": "yy",
+																		"value": "stalker.Y+sin(ang)*(stalker.distKick/2)"
+																	}
+																}
+															],
+															"sid": 253236764978039
+														},
+														{
+															"eventType": "comment",
+															"text": "механика защиты полянок, сталкер вне полянки"
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "else",
+																	"objectClass": "System",
+																	"sid": 631244378100541
+																}
+															],
+															"actions": [],
+															"sid": 132144588495518
+														}
+													]
 												}
 											]
 										}
