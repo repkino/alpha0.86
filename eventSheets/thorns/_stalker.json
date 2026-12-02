@@ -2002,7 +2002,7 @@
 								},
 								{
 									"eventType": "comment",
-									"text": "=== STRATEGY: hunter ===\nАтакует движущуюся цель. Приоритет — меньший запас энергии (basis.energoLvl). Рваный ритм: на каждом пульсе 50% шанс отложить атаку (idle). Тело отброса переиспользует tag \"respawn\" (выброс в сторону mResp).",
+									"text": "=== STRATEGY: hunter ===\nВызывает общий выбор цели hunter/kamikaze. Рваный ритм — ПОСЛЕ атаки.",
 									"background-color": [
 										0.67,
 										0.98,
@@ -2016,7 +2016,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 101768820591843,
+											"sid": 248491654238688,
 											"parameters": {
 												"instance-variable": "strategy",
 												"comparison": 0,
@@ -2024,113 +2024,21 @@
 											}
 										}
 									],
-									"actions": [],
-									"sid": 147567245260955,
-									"children": [
+									"actions": [
 										{
-											"eventType": "comment",
-											"text": "Выбор цели с наименьшей энергией",
-											"background-color": [
-												0.49,
-												0.7,
-												0.38,
-												1
-											]
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "base",
-													"sid": 191459739370023,
-													"parameters": {
-														"instance-variable": "stalkerTarget"
-													}
-												},
-												{
-													"id": "pick-highestlowest",
-													"objectClass": "base",
-													"sid": 722362203652798,
-													"parameters": {
-														"which": "lowest",
-														"instance-variable": "energoLvl"
-													}
-												}
-											],
-											"actions": [],
-											"sid": 880055293903630,
-											"children": [
-												{
-													"eventType": "comment",
-													"text": "Движущаяся цель + рваный ритм 50%",
-													"background-color": [
-														0.49,
-														0.7,
-														0.38,
-														1
-													]
-												},
-												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "is-boolean-instance-variable-set",
-															"objectClass": "base",
-															"sid": 113334201624301,
-															"parameters": {
-																"instance-variable": "move"
-															}
-														},
-														{
-															"id": "compare-two-values",
-															"objectClass": "System",
-															"sid": 320924794324189,
-															"parameters": {
-																"first-value": "random(1,100)",
-																"comparison": 2,
-																"second-value": "50"
-															}
-														}
-													],
-													"actions": [
-														{
-															"id": "set-boolean-instvar",
-															"objectClass": "stalker",
-															"sid": 915774675273439,
-															"parameters": {
-																"instance-variable": "attack",
-																"value": "true"
-															}
-														},
-														{
-															"id": "set-instvar-value",
-															"objectClass": "stalker",
-															"sid": 394901690073761,
-															"parameters": {
-																"instance-variable": "tag",
-																"value": "\"respawn\""
-															}
-														},
-														{
-															"id": "set-instvar-value",
-															"objectClass": "stalker",
-															"sid": 401804777160343,
-															"parameters": {
-																"instance-variable": "cd",
-																"value": "clamp(round(1800/max(1,stalker.uTargDist)),4,32)"
-															}
-														}
-													],
-													"sid": 525205964864343
-												}
+											"callFunction": "stalkerHunt",
+											"sid": 580229892862848,
+											"parameters": [
+												"uid",
+												"\"hunter\""
 											]
 										}
-									]
+									],
+									"sid": 183763999885514
 								},
 								{
 									"eventType": "comment",
-									"text": "=== STRATEGY: kamikaze ===\nАгрессивный hunter: без рандома, атакует и стоячих и идущих, кулдаун вдвое меньше. Приоритет — меньший запас энергии (basis.energoLvl). Тело отброса — tag \"respawn\".",
+									"text": "=== STRATEGY: kamikaze ===\nАгрессивный hunter: без рваного ритма и кулдаун вдвое меньше.",
 									"background-color": [
 										0.67,
 										0.98,
@@ -2144,7 +2052,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 157993792179788,
+											"sid": 201412701469448,
 											"parameters": {
 												"instance-variable": "strategy",
 												"comparison": 0,
@@ -2152,92 +2060,1272 @@
 											}
 										}
 									],
-									"actions": [],
-									"sid": 895831754186102,
-									"children": [
+									"actions": [
 										{
-											"eventType": "comment",
-											"text": "Выбор цели с наименьшей энергией",
-											"background-color": [
-												0.49,
-												0.7,
-												0.38,
-												1
-											]
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "base",
-													"sid": 950988333836979,
-													"parameters": {
-														"instance-variable": "stalkerTarget"
-													}
-												},
-												{
-													"id": "pick-highestlowest",
-													"objectClass": "base",
-													"sid": 113855350629283,
-													"parameters": {
-														"which": "lowest",
-														"instance-variable": "energoLvl"
-													}
-												}
-											],
-											"actions": [],
-											"sid": 380871496664364,
-											"children": [
-												{
-													"eventType": "comment",
-													"text": "Атака без паузы — стоячая или движущаяся цель",
-													"background-color": [
-														0.49,
-														0.7,
-														0.38,
-														1
-													]
-												},
-												{
-													"eventType": "block",
-													"conditions": [],
-													"actions": [
-														{
-															"id": "set-boolean-instvar",
-															"objectClass": "stalker",
-															"sid": 136463235191223,
-															"parameters": {
-																"instance-variable": "attack",
-																"value": "true"
-															}
-														},
-														{
-															"id": "set-instvar-value",
-															"objectClass": "stalker",
-															"sid": 356950188762003,
-															"parameters": {
-																"instance-variable": "tag",
-																"value": "\"respawn\""
-															}
-														},
-														{
-															"id": "set-instvar-value",
-															"objectClass": "stalker",
-															"sid": 479251346670627,
-															"parameters": {
-																"instance-variable": "cd",
-																"value": "clamp(round(900/max(1,stalker.uTargDist)),2,16)"
-															}
-														}
-													],
-													"sid": 974525338577153
-												}
+											"callFunction": "stalkerHunt",
+											"sid": 126897970075553,
+											"parameters": [
+												"uid",
+												"\"kamikaze\""
 											]
 										}
-									]
+									],
+									"sid": 816322637536979
 								}
 							]
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Выбор цели сталкера для стратегий hunter/kamikaze. Участвуют только Бит и циклоп. Энергия: aBit.energo (Бит) и aSco.energo (циклоп). <300 — ветка истощения (tag \"energy\"), иначе — отбрасывание (tag \"respawn\"). Рваный ритм hunter вынесен в блок ПОСЛЕ успешной атаки.",
+					"background-color": [
+						0.67,
+						0.98,
+						0.79,
+						1
+					]
+				},
+				{
+					"functionName": "stalkerHunt",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "uid",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 500108665667812
+						},
+						{
+							"name": "mode",
+							"type": "string",
+							"initialValue": "hunter",
+							"comment": "",
+							"sid": 172091517448605
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [
+						{
+							"id": "pick-by-unique-id",
+							"objectClass": "stalker",
+							"sid": 872428387553282,
+							"parameters": {
+								"unique-id": "uid"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 420492619943265,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "bitE",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 114320615006814
+						},
+						{
+							"eventType": "variable",
+							"name": "cycE",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 713298603836750
+						},
+						{
+							"eventType": "variable",
+							"name": "sepD",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 368273070856966
+						},
+						{
+							"eventType": "variable",
+							"name": "bitRD",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 720291030340491
+						},
+						{
+							"eventType": "variable",
+							"name": "cycRD",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 802452710566132
+						},
+						{
+							"eventType": "variable",
+							"name": "heroX",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 302660753808366
+						},
+						{
+							"eventType": "variable",
+							"name": "heroY",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 888280736119086
+						},
+						{
+							"eventType": "variable",
+							"name": "cycX",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 928782327889854
+						},
+						{
+							"eventType": "variable",
+							"name": "cycY",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 383786064681769
+						},
+						{
+							"eventType": "variable",
+							"name": "respX",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 918333517214025
+						},
+						{
+							"eventType": "variable",
+							"name": "respY",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 114492675525740
+						},
+						{
+							"eventType": "variable",
+							"name": "heroUID",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 226380603348563
+						},
+						{
+							"eventType": "variable",
+							"name": "cycUID",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 224027530548384
+						},
+						{
+							"eventType": "variable",
+							"name": "targUID",
+							"type": "number",
+							"initialValue": "-1",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 977490666611146
+						},
+						{
+							"eventType": "variable",
+							"name": "cdVal",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 203963953488016
+						},
+						{
+							"eventType": "variable",
+							"name": "high300",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 438980258329859
+						},
+						{
+							"eventType": "variable",
+							"name": "atkTag",
+							"type": "string",
+							"initialValue": "zero",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 505802631461215
+						},
+						{
+							"eventType": "comment",
+							"text": "Инициализация и чтение энергии",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 418340837415735,
+									"parameters": {
+										"variable": "bitE",
+										"value": "aBit.energo"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 475789234977577,
+									"parameters": {
+										"variable": "cycE",
+										"value": "aSco.energo"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 729747980247012,
+									"parameters": {
+										"variable": "targUID",
+										"value": "-1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 886744035585422,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"zero\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 852811561005032,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 795744551060672,
+									"parameters": {
+										"variable": "high300",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 682649106982842
+						},
+						{
+							"eventType": "comment",
+							"text": "Фиксируем базу героя",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 961092520372576,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"hero\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 144975190802310,
+									"parameters": {
+										"variable": "heroX",
+										"value": "base.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 302603613316052,
+									"parameters": {
+										"variable": "heroY",
+										"value": "base.Y"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 455271980314929,
+									"parameters": {
+										"variable": "heroUID",
+										"value": "base.UID"
+									}
+								}
+							],
+							"sid": 680607496510502
+						},
+						{
+							"eventType": "comment",
+							"text": "Фиксируем базу циклопа",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 198824414613594,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 504348476267969,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 981840914634744,
+									"parameters": {
+										"variable": "cycX",
+										"value": "base.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 436002625949643,
+									"parameters": {
+										"variable": "cycY",
+										"value": "base.Y"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 460597536549832,
+									"parameters": {
+										"variable": "cycUID",
+										"value": "base.UID"
+									}
+								}
+							],
+							"sid": 931689296348829
+						},
+						{
+							"eventType": "comment",
+							"text": "Опорный респаун: ближайший открытый mResp к герою",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "mResp",
+									"sid": 646934765491955,
+									"parameters": {
+										"instance-variable": "open"
+									}
+								},
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "mResp",
+									"sid": 370998729510500,
+									"parameters": {
+										"which": "nearest",
+										"x": "heroX",
+										"y": "heroY"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 657483062184255,
+									"parameters": {
+										"variable": "respX",
+										"value": "mResp.X"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 718230113672551,
+									"parameters": {
+										"variable": "respY",
+										"value": "mResp.Y"
+									}
+								}
+							],
+							"sid": 591290388228299
+						},
+						{
+							"eventType": "comment",
+							"text": "Считаем дистанции: разделение и удаление от респауна",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 820133442852872,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 162093412160298,
+									"parameters": {
+										"variable": "sepD",
+										"value": "Functions.getIsoDist(heroX,heroY,cycX,cycY)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 363841509228141,
+									"parameters": {
+										"variable": "bitRD",
+										"value": "Functions.getIsoDist(heroX,heroY,respX,respY)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 380173381331759,
+									"parameters": {
+										"variable": "cycRD",
+										"value": "Functions.getIsoDist(cycX,cycY,respX,respY)"
+									}
+								}
+							],
+							"sid": 542227872257012
+						},
+						{
+							"eventType": "comment",
+							"text": "Флаг: оба выше 300",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 278226925924151,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 494847671897870,
+									"parameters": {
+										"variable": "bitE",
+										"comparison": 4,
+										"value": "300"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 218150508582039,
+									"parameters": {
+										"variable": "cycE",
+										"comparison": 4,
+										"value": "300"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 671248086827276,
+									"parameters": {
+										"variable": "high300",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 215826248289172
+						},
+						{
+							"eventType": "comment",
+							"text": "РЕШЕНИЯ (взаимоисключающие)",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 270320292588454,
+									"parameters": {
+										"instance-variable": "cyclops"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 455369659767467,
+									"parameters": {
+										"variable": "bitE",
+										"comparison": 2,
+										"value": "300"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 346337601979176,
+									"parameters": {
+										"variable": "targUID",
+										"value": "heroUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 164591137896369,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"energy\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 295054187487759,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? 6 : 3"
+									}
+								}
+							],
+							"sid": 229255187298276
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 727027318111026,
+									"parameters": {
+										"instance-variable": "cyclops"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 621717336876620,
+									"parameters": {
+										"variable": "bitE",
+										"comparison": 5,
+										"value": "300"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 217768317743021,
+									"parameters": {
+										"variable": "targUID",
+										"value": "heroUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 463100450755145,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"respawn\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 888939125154775,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? clamp(round(1800/max(1,stalker.uTargDist)),6,40) : clamp(round(900/max(1,stalker.uTargDist)),3,20)"
+									}
+								}
+							],
+							"sid": 171448285869206
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 949376203193683,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 650360146652920,
+									"parameters": {
+										"variable": "high300",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 718271043393518,
+									"parameters": {
+										"first-value": "sepD",
+										"comparison": 4,
+										"second-value": "aSco.cycGuardDist"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 469638649234071,
+									"parameters": {
+										"variable": "targUID",
+										"value": "cycUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 229295214119152,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"respawn\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 902563522576501,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? clamp(round(1800/max(1,stalker.uTargDist)),6,40) : clamp(round(900/max(1,stalker.uTargDist)),3,20)"
+									}
+								}
+							],
+							"sid": 488081675382204
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 305279217735215,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 746441741802242,
+									"parameters": {
+										"variable": "high300",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 461783340563734,
+									"parameters": {
+										"first-value": "sepD",
+										"comparison": 3,
+										"second-value": "aSco.cycGuardDist"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 340179016364189,
+									"parameters": {
+										"first-value": "bitRD",
+										"comparison": 5,
+										"second-value": "cycRD"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 170884849932221,
+									"parameters": {
+										"variable": "targUID",
+										"value": "heroUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 613201998499940,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"respawn\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 771115856580160,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? clamp(round(1800/max(1,stalker.uTargDist)),6,40) : clamp(round(900/max(1,stalker.uTargDist)),3,20)"
+									}
+								}
+							],
+							"sid": 154859319578283
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 666836623540835,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 855463277272166,
+									"parameters": {
+										"variable": "high300",
+										"comparison": 0,
+										"value": "1"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 253011396335146,
+									"parameters": {
+										"first-value": "sepD",
+										"comparison": 3,
+										"second-value": "aSco.cycGuardDist"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 986198447620039,
+									"parameters": {
+										"first-value": "bitRD",
+										"comparison": 2,
+										"second-value": "cycRD"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 872395219348535,
+									"parameters": {
+										"variable": "targUID",
+										"value": "cycUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 608487441028159,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"respawn\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 960172267095789,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? clamp(round(1800/max(1,stalker.uTargDist)),6,40) : clamp(round(900/max(1,stalker.uTargDist)),3,20)"
+									}
+								}
+							],
+							"sid": 587427877832866
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 982922254442185,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 528705597121195,
+									"parameters": {
+										"variable": "high300",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 916087718014727,
+									"parameters": {
+										"first-value": "sepD",
+										"comparison": 3,
+										"second-value": "aSco.cycGuardDist"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 460156062226502,
+									"parameters": {
+										"first-value": "bitRD",
+										"comparison": 3,
+										"second-value": "cycRD"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 438566903893818,
+									"parameters": {
+										"variable": "targUID",
+										"value": "heroUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 128828316600660,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"respawn\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 593931324857922,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? clamp(round(1800/max(1,stalker.uTargDist)),6,40) : clamp(round(900/max(1,stalker.uTargDist)),3,20)"
+									}
+								}
+							],
+							"sid": 439139130053629
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 133961797023061,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 678434163445377,
+									"parameters": {
+										"variable": "high300",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 711638068557507,
+									"parameters": {
+										"first-value": "sepD",
+										"comparison": 3,
+										"second-value": "aSco.cycGuardDist"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 323570396089691,
+									"parameters": {
+										"first-value": "bitRD",
+										"comparison": 4,
+										"second-value": "cycRD"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 647452085831438,
+									"parameters": {
+										"variable": "targUID",
+										"value": "cycUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 244275217835703,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"respawn\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 862925000986108,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? clamp(round(1800/max(1,stalker.uTargDist)),6,40) : clamp(round(900/max(1,stalker.uTargDist)),3,20)"
+									}
+								}
+							],
+							"sid": 834052209807421
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 190005764576184,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 211993938183300,
+									"parameters": {
+										"variable": "high300",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 513668732262458,
+									"parameters": {
+										"first-value": "sepD",
+										"comparison": 4,
+										"second-value": "aSco.cycGuardDist"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 652360402540466,
+									"parameters": {
+										"first-value": "bitE",
+										"comparison": 3,
+										"second-value": "cycE"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 510669144514138,
+									"parameters": {
+										"variable": "targUID",
+										"value": "heroUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 439470139379264,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"energy\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 539193414039812,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? 6 : 3"
+									}
+								}
+							],
+							"sid": 993901141237771
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 518588564912074,
+									"parameters": {
+										"instance-variable": "cyclops"
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 134400125103100,
+									"parameters": {
+										"variable": "high300",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 370343735273431,
+									"parameters": {
+										"first-value": "sepD",
+										"comparison": 4,
+										"second-value": "aSco.cycGuardDist"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 865332014510623,
+									"parameters": {
+										"first-value": "bitE",
+										"comparison": 4,
+										"second-value": "cycE"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 853084387135416,
+									"parameters": {
+										"variable": "targUID",
+										"value": "cycUID"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 368003361231297,
+									"parameters": {
+										"variable": "atkTag",
+										"value": "\"energy\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 383197755203276,
+									"parameters": {
+										"variable": "cdVal",
+										"value": "mode=\"hunter\" ? 6 : 3"
+									}
+								}
+							],
+							"sid": 315307042827403
+						},
+						{
+							"eventType": "comment",
+							"text": "Применяем решение, если цель выбрана",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 611994625464666,
+									"parameters": {
+										"variable": "targUID",
+										"comparison": 4,
+										"value": "-1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 310965923537477,
+									"parameters": {
+										"instance-variable": "firstSeenUID",
+										"value": "targUID"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "stalker",
+									"sid": 545910931562834,
+									"parameters": {
+										"instance-variable": "attack",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 585096031121892,
+									"parameters": {
+										"instance-variable": "tag",
+										"value": "atkTag"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 723227246469475,
+									"parameters": {
+										"instance-variable": "cd",
+										"value": "cdVal"
+									}
+								}
+							],
+							"sid": 320586490130771
 						}
 					]
 				},
@@ -4405,6 +5493,53 @@
 								}
 							],
 							"sid": 865706220808205
+						},
+						{
+							"eventType": "comment",
+							"text": "Рваный ритм hunter: рандом ПОСЛЕ успешной атаки. При неудаче шанса увеличиваем кулдаун (idle).",
+							"background-color": [
+								0.67,
+								0.98,
+								0.79,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "stalker",
+									"sid": 824878942123106,
+									"parameters": {
+										"instance-variable": "strategy",
+										"comparison": 0,
+										"value": "\"hunter\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 178353589005625,
+									"parameters": {
+										"first-value": "random(1,100)",
+										"comparison": 4,
+										"second-value": "50"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 921746304543511,
+									"parameters": {
+										"instance-variable": "cd",
+										"value": "stalker.cd + 3"
+									}
+								}
+							],
+							"sid": 808929242320056
 						},
 						{
 							"eventType": "comment",
