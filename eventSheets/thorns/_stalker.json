@@ -325,9 +325,27 @@
 							}
 						},
 						{
+							"id": "set-instvar-value",
+							"objectClass": "stalker",
+							"sid": 160244406828163,
+							"parameters": {
+								"instance-variable": "status",
+								"value": "\"rise\""
+							}
+						},
+						{
 							"id": "set-boolean-instvar",
 							"objectClass": "stalker",
-							"sid": 323864183915954,
+							"sid": 686416770927472,
+							"parameters": {
+								"instance-variable": "ground",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "stalker",
+							"sid": 845311996271529,
 							"parameters": {
 								"instance-variable": "zEnable",
 								"value": "true"
@@ -984,6 +1002,79 @@
 							],
 							"sid": 304848313046517,
 							"children": [
+								{
+									"eventType": "comment",
+									"text": "Сталкер дошёл под землёй до цели — всплытие. Без этого перехода under не замыкается на rise",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "stalker",
+											"sid": 524838916693484,
+											"parameters": {
+												"instance-variable": "status",
+												"comparison": 0,
+												"value": "\"under\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "stalker",
+											"sid": 719173266215310,
+											"parameters": {
+												"instance-variable": "firstSeenUID",
+												"comparison": 4,
+												"value": "-1"
+											}
+										},
+										{
+											"id": "pick-by-unique-id",
+											"objectClass": "base",
+											"sid": 916315478314417,
+											"parameters": {
+												"unique-id": "stalker.firstSeenUID"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 933076186439738,
+											"parameters": {
+												"first-value": "Functions.getIsoDist(stalker.X,stalker.Y,base.X,base.Y)",
+												"comparison": 2,
+												"second-value": "60"
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "stalkerSetState",
+											"sid": 731428956452038,
+											"parameters": [
+												"stalker.UID",
+												"\"rise\""
+											]
+										},
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 181088865335475,
+											"parameters": {
+												"variable": "zSort",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 325145460521783
+								},
 								{
 									"eventType": "comment",
 									"text": "цель есть",
@@ -4769,6 +4860,22 @@
 					"sid": 489509561047759
 				},
 				{
+					"eventType": "comment",
+					"text": "старт атаки",
+					"text-color": [
+						1,
+						1,
+						1,
+						1
+					],
+					"background-color": [
+						0.796078431372549,
+						0.3215686274509804,
+						0.3215686274509804,
+						1
+					]
+				},
+				{
 					"aceType": "action",
 					"aceName": "startAttack",
 					"objectClass": "stalker",
@@ -5235,6 +5342,7 @@
 										{
 											"callFunction": "stalkerPuls",
 											"sid": 875291580766306,
+											"disabled": true,
 											"parameters": [
 												"0"
 											]
@@ -6005,6 +6113,15 @@
 															"sid": 344425126821166,
 															"parameters": {
 																"tag": "\"stalkerHit\""
+															}
+														},
+														{
+															"id": "set-eventvar-value",
+															"objectClass": "System",
+															"sid": 184811168647685,
+															"parameters": {
+																"variable": "sUID",
+																"value": "-1"
 															}
 														}
 													],
@@ -7274,10 +7391,19 @@
 									"id": "set-animation",
 									"objectClass": "stalker",
 									"sid": 556048878598414,
+									"disabled": true,
 									"parameters": {
 										"animation": "\"down\"",
 										"from": "beginning"
 									}
+								},
+								{
+									"callFunction": "stalkerSetState",
+									"sid": 597198129658186,
+									"parameters": [
+										"stalker.UID",
+										"\"dive\""
+									]
 								}
 							],
 							"sid": 997802943478011
@@ -7610,28 +7736,28 @@
 									]
 								},
 								{
+									"eventType": "comment",
+									"text": "Цель недоступна (захват, грибы, hi, inTrap) — выходим из down через rise, чтобы не зависнуть",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 650358832124406
+											"sid": 532275991252105
 										}
 									],
 									"actions": [
 										{
-											"type": "comment",
-											"text": "Цель недоступна (зона, захват, грибы, невидимость) — всплываем и осматриваемся, чтобы не зависнуть в down",
-											"background-color": [
-												0.49,
-												0.7,
-												0.38,
-												1
-											]
-										},
-										{
 											"callFunction": "stalkerSetState",
-											"sid": 944172636425462,
+											"sid": 174945054821846,
 											"parameters": [
 												"stalker.UID",
 												"\"rise\""
@@ -7640,7 +7766,7 @@
 										{
 											"id": "set-boolean-instvar",
 											"objectClass": "stalker",
-											"sid": 618262531811897,
+											"sid": 440860642799728,
 											"parameters": {
 												"instance-variable": "goToAttack",
 												"value": "false"
@@ -7649,14 +7775,14 @@
 										{
 											"id": "set-boolean-eventvar",
 											"objectClass": "System",
-											"sid": 540428288808945,
+											"sid": 864763188736702,
 											"parameters": {
 												"variable": "zSort",
 												"value": "true"
 											}
 										}
 									],
-									"sid": 639521804022720
+									"sid": 184750045534303
 								}
 							]
 						},
