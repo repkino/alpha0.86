@@ -723,6 +723,15 @@
 											"isInverted": true
 										},
 										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 374878141434624,
+											"parameters": {
+												"instance-variable": "inTrap"
+											},
+											"isInverted": true
+										},
+										{
 											"id": "is-overlapping-another-object",
 											"objectClass": "base",
 											"sid": 220130248130484,
@@ -794,6 +803,15 @@
 											"sid": 777476636815667,
 											"parameters": {
 												"instance-variable": "intersept"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 883253987244264,
+											"parameters": {
+												"instance-variable": "inTrap"
 											},
 											"isInverted": true
 										},
@@ -947,26 +965,6 @@
 							}
 						},
 						{
-							"id": "is-animation-playing",
-							"objectClass": "stalker",
-							"sid": 116200293077071,
-							"disabled": true,
-							"parameters": {
-								"animation": "\"zero\""
-							},
-							"isInverted": true
-						},
-						{
-							"id": "is-boolean-instance-variable-set",
-							"objectClass": "stalker",
-							"sid": 431277758434370,
-							"disabled": true,
-							"parameters": {
-								"instance-variable": "move"
-							},
-							"isInverted": true
-						},
-						{
 							"id": "is-boolean-instance-variable-set",
 							"objectClass": "stalker",
 							"sid": 646674810661284,
@@ -980,22 +978,258 @@
 					"sid": 451160378709229,
 					"children": [
 						{
+							"eventType": "comment",
+							"text": "Пульс-диспетчер: единственная точка проверки. Не гейтится статусом — ветвится внутри по status. Каждая ветка делает исчерпывающую проверку своего состояния. rise/dive ходят через триггеры анимации, hunt/strike — оверлеи; у них пульс молчит.",
+							"background-color": [
+								0.67,
+								0.98,
+								0.79,
+								1
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "UNDER — подземный ход. Сталкер слеп: цели не сканируем, firstSeenUID не трогаем. Только геометрия прибытия к точке нырка goX/goY (её пишет smt).",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "stalker",
-									"sid": 583243220683535,
+									"sid": 318897992396349,
 									"parameters": {
 										"instance-variable": "status",
 										"comparison": 0,
 										"value": "\"under\""
 									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "stalkerSetState",
+									"sid": 765691580578080,
+									"parameters": [
+										"stalker.UID",
+										"\"rise\""
+									]
+								},
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 687448498036640,
+									"parameters": {
+										"variable": "zSort",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 146308805686794
+						},
+						{
+							"eventType": "comment",
+							"text": "UNDER — не прибыл: преследование сохранённой цели или патруль. Цель (firstSeenUID) уже посчитана сканом на поверхности; в линейных стратегиях под землёй сталкер слеп, но держит последнюю известную цель.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 864326221811854
 								},
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "stalker",
-									"sid": 680966903751830,
+									"sid": 480959107390993,
+									"parameters": {
+										"instance-variable": "status",
+										"comparison": 0,
+										"value": "\"under\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 184559559584146,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "stalker",
+											"sid": 934237522891776,
+											"parameters": {
+												"instance-variable": "firstSeenUID",
+												"comparison": 4,
+												"value": "-1"
+											}
+										},
+										{
+											"id": "pick-by-unique-id",
+											"objectClass": "base",
+											"sid": 598239910248222,
+											"parameters": {
+												"unique-id": "stalker.firstSeenUID"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 617779587451362,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 565674399455402,
+													"parameters": {
+														"first-value": "Functions.getIsoDist(stalker.X,stalker.Y,stalker.goX,stalker.goY)",
+														"comparison": 2,
+														"second-value": "60"
+													}
+												}
+											],
+											"actions": [
+												{
+													"customAction": "startAttack",
+													"objectClass": "stalker",
+													"sid": 487064317265958
+												}
+											],
+											"sid": 247565140915726
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 830726960656537
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 768047802346725,
+													"parameters": {
+														"instance-variable": "speed",
+														"value": "2000"
+													}
+												},
+												{
+													"callFunction": "smt",
+													"sid": 207132372789726,
+													"parameters": [
+														"stalker.UID",
+														"clamp(base.X,30,LayoutWidth-30)",
+														"clamp(base.Y,30,LayoutWidth-30)"
+													]
+												}
+											],
+											"sid": 680515898881429
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 175537666971562
+										}
+									],
+									"actions": [],
+									"sid": 527735291697016,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "stalker",
+													"sid": 252771653414699,
+													"parameters": {
+														"instance-variable": "closeAth"
+													}
+												}
+											],
+											"actions": [
+												{
+													"customAction": "stalkerPatrul",
+													"objectClass": "ats",
+													"sid": 876160059838339,
+													"parameters": [
+														"stalker.UID",
+														true
+													]
+												}
+											],
+											"sid": 392132861819962
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 853558651236403
+												}
+											],
+											"actions": [
+												{
+													"customAction": "stalkerPatrul",
+													"objectClass": "ats",
+													"sid": 278584046480454,
+													"parameters": [
+														"stalker.UID",
+														false
+													]
+												}
+											],
+											"sid": 988856652399175
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "WATCH — поверхность. Скан цели, расчёт closeAth и LOS, затем решатель.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 571738225227040
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "stalker",
+									"sid": 508586730187862,
 									"parameters": {
 										"instance-variable": "status",
 										"comparison": 0,
@@ -1006,79 +1240,14 @@
 							"actions": [
 								{
 									"callFunction": "stalkerTargetScan",
-									"sid": 279583457603701,
+									"sid": 689543539574624,
 									"parameters": [
 										"uid"
 									]
 								}
 							],
-							"sid": 304848313046517,
+							"sid": 293541172100844,
 							"children": [
-								{
-									"eventType": "comment",
-									"text": "Сталкер дошёл под землёй до точки нырка — всплывает по goX/goY (их пишет smt), а не по живому Биту. Бит мог уйти от точки — сталкер всё равно выныривает и оглядывается.",
-									"background-color": [
-										0.67,
-										0.98,
-										0.79,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "stalker",
-											"sid": 350257496450831,
-											"parameters": {
-												"instance-variable": "status",
-												"comparison": 0,
-												"value": "\"under\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "stalker",
-											"sid": 693923400655813,
-											"parameters": {
-												"instance-variable": "firstSeenUID",
-												"comparison": 4,
-												"value": "-1"
-											}
-										},
-										{
-											"id": "compare-two-values",
-											"objectClass": "System",
-											"sid": 343761220688858,
-											"parameters": {
-												"first-value": "Functions.getIsoDist(stalker.X,stalker.Y,stalker.goX,stalker.goY)",
-												"comparison": 2,
-												"second-value": "60"
-											}
-										}
-									],
-									"actions": [
-										{
-											"callFunction": "stalkerSetState",
-											"sid": 870653833612331,
-											"parameters": [
-												"stalker.UID",
-												"\"rise\""
-											]
-										},
-										{
-											"id": "set-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 920834166695794,
-											"parameters": {
-												"variable": "zSort",
-												"value": "true"
-											}
-										}
-									],
-									"sid": 727644483144390
-								},
 								{
 									"eventType": "comment",
 									"text": "цель есть",
@@ -1095,7 +1264,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 928570984304172,
+											"sid": 324426150808956,
 											"parameters": {
 												"instance-variable": "firstSeenUID",
 												"comparison": 4,
@@ -1105,14 +1274,14 @@
 										{
 											"id": "pick-by-unique-id",
 											"objectClass": "base",
-											"sid": 257464279851024,
+											"sid": 108663939364692,
 											"parameters": {
 												"unique-id": "stalker.firstSeenUID"
 											}
 										}
 									],
 									"actions": [],
-									"sid": 579449830789013,
+									"sid": 726985114348824,
 									"children": [
 										{
 											"eventType": "comment",
@@ -1130,7 +1299,7 @@
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "stalker",
-													"sid": 942294368828284,
+													"sid": 592766465546579,
 													"parameters": {
 														"instance-variable": "uTargDist",
 														"comparison": 3,
@@ -1142,14 +1311,14 @@
 												{
 													"id": "set-boolean-instvar",
 													"objectClass": "stalker",
-													"sid": 550091761958610,
+													"sid": 598560163295961,
 													"parameters": {
 														"instance-variable": "closeAth",
 														"value": "true"
 													}
 												}
 											],
-											"sid": 285567876740783,
+											"sid": 768001712350770,
 											"children": [
 												{
 													"eventType": "comment",
@@ -1167,7 +1336,7 @@
 														{
 															"id": "has-los-to-object",
 															"objectClass": "stalker",
-															"sid": 282633686881383,
+															"sid": 878527460555322,
 															"behaviorType": "los",
 															"parameters": {
 																"object": "base",
@@ -1176,7 +1345,7 @@
 														}
 													],
 													"actions": [],
-													"sid": 669177256295006,
+													"sid": 744467346771509,
 													"children": [
 														{
 															"eventType": "block",
@@ -1184,7 +1353,7 @@
 																{
 																	"id": "is-boolean-instance-variable-set",
 																	"objectClass": "stalker",
-																	"sid": 954625708977247,
+																	"sid": 504709646769944,
 																	"parameters": {
 																		"instance-variable": "losTarg"
 																	},
@@ -1195,14 +1364,14 @@
 																{
 																	"id": "set-boolean-instvar",
 																	"objectClass": "stalker",
-																	"sid": 814339011393501,
+																	"sid": 804590365438571,
 																	"parameters": {
 																		"instance-variable": "losTarg",
 																		"value": "true"
 																	}
 																}
 															],
-															"sid": 370394653881153
+															"sid": 519204576048002
 														}
 													]
 												},
@@ -1222,12 +1391,12 @@
 														{
 															"id": "else",
 															"objectClass": "System",
-															"sid": 391460934995028
+															"sid": 787229520689095
 														},
 														{
 															"id": "is-boolean-instance-variable-set",
 															"objectClass": "stalker",
-															"sid": 688630264625056,
+															"sid": 726520828234841,
 															"parameters": {
 																"instance-variable": "losTarg"
 															}
@@ -1237,14 +1406,14 @@
 														{
 															"id": "set-boolean-instvar",
 															"objectClass": "stalker",
-															"sid": 822271910663427,
+															"sid": 899683289030432,
 															"parameters": {
 																"instance-variable": "losTarg",
 																"value": "false"
 															}
 														}
 													],
-													"sid": 436027511668636
+													"sid": 445474312718837
 												}
 											]
 										},
@@ -1264,14 +1433,14 @@
 												{
 													"id": "else",
 													"objectClass": "System",
-													"sid": 417516140714139
+													"sid": 383834536734896
 												}
 											],
 											"actions": [
 												{
 													"id": "set-boolean-instvar",
 													"objectClass": "stalker",
-													"sid": 788719397812664,
+													"sid": 421339722330140,
 													"parameters": {
 														"instance-variable": "losTarg",
 														"value": "false"
@@ -1280,14 +1449,14 @@
 												{
 													"id": "set-boolean-instvar",
 													"objectClass": "stalker",
-													"sid": 478138948059181,
+													"sid": 870562248857649,
 													"parameters": {
 														"instance-variable": "closeAth",
 														"value": "false"
 													}
 												}
 											],
-											"sid": 569432848843378
+											"sid": 191319383899846
 										}
 									]
 								},
@@ -1307,14 +1476,14 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 427141913642383
+											"sid": 937325125501921
 										}
 									],
 									"actions": [
 										{
 											"id": "set-boolean-instvar",
 											"objectClass": "stalker",
-											"sid": 238217019594572,
+											"sid": 260624691823247,
 											"parameters": {
 												"instance-variable": "losTarg",
 												"value": "false"
@@ -1323,7 +1492,7 @@
 										{
 											"id": "set-boolean-instvar",
 											"objectClass": "stalker",
-											"sid": 761492383748216,
+											"sid": 911710298869687,
 											"parameters": {
 												"instance-variable": "closeAth",
 												"value": "false"
@@ -1332,14 +1501,14 @@
 										{
 											"id": "set-boolean-instvar",
 											"objectClass": "stalker",
-											"sid": 978937415491556,
+											"sid": 169571438071193,
 											"parameters": {
 												"instance-variable": "goToAttack",
 												"value": "false"
 											}
 										}
 									],
-									"sid": 289650305760987
+									"sid": 692491546332850
 								},
 								{
 									"eventType": "comment",
@@ -1357,16 +1526,15 @@
 									"actions": [
 										{
 											"callFunction": "stalkerDecide",
-											"sid": 928803951148331,
+											"sid": 899661016782237,
 											"parameters": [
 												"stalker.UID"
 											]
 										}
 									],
-									"sid": 856263276239766
+									"sid": 111146395506897
 								}
-							],
-							"isOrBlock": true
+							]
 						}
 					]
 				},
@@ -7589,12 +7757,22 @@
 					]
 				},
 				{
+					"eventType": "comment",
+					"text": "Погружение завершено (down): фиксируем ямку, уходим в under и сразу пульс. Проверки героя из тела триггера удалены — преследование/патруль решает пульс по данным последнего скана (firstSeenUID).",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
 							"id": "on-animation-finished",
 							"objectClass": "stalker",
-							"sid": 116178661068275,
+							"sid": 555821531507336,
 							"parameters": {
 								"animation": "\"down\""
 							}
@@ -7602,7 +7780,7 @@
 						{
 							"id": "pick-nearestfurthest",
 							"objectClass": "stalkerHole",
-							"sid": 829400660372588,
+							"sid": 371855856643690,
 							"parameters": {
 								"which": "furthest",
 								"x": "stalker.X",
@@ -7612,7 +7790,7 @@
 						{
 							"id": "is-boolean-instance-variable-set",
 							"objectClass": "stalker",
-							"sid": 552374693770461,
+							"sid": 984288950874173,
 							"parameters": {
 								"instance-variable": "attack"
 							},
@@ -7621,7 +7799,7 @@
 						{
 							"id": "compare-instance-variable",
 							"objectClass": "stalker",
-							"sid": 674776053865395,
+							"sid": 494610615065902,
 							"parameters": {
 								"instance-variable": "status",
 								"comparison": 0,
@@ -7633,7 +7811,7 @@
 						{
 							"id": "set-position-to-another-object",
 							"objectClass": "stalkerHole",
-							"sid": 156079894107371,
+							"sid": 347230095287354,
 							"parameters": {
 								"object": "stalker",
 								"image-point-optional": "0"
@@ -7642,374 +7820,29 @@
 						{
 							"id": "set-animation",
 							"objectClass": "stalkerHole",
-							"sid": 408210071552308,
+							"sid": 194992375714936,
 							"parameters": {
 								"animation": "\"close\"",
 								"from": "beginning"
 							}
 						},
 						{
-							"type": "comment",
-							"text": "down «погрузился»: гасим только stalkerMove, уходим в under, пульс не убиваем",
-							"background-color": [
-								0.49,
-								0.7,
-								0.38,
-								1
-							]
-						},
-						{
 							"callFunction": "stalkerSetState",
-							"sid": 936855822243652,
+							"sid": 608018972681208,
 							"parameters": [
 								"stalker.UID",
 								"\"under\""
 							]
 						},
 						{
-							"id": "start-timer",
-							"objectClass": "stalker",
-							"sid": 556280093756435,
-							"disabled": true,
-							"behaviorType": "Timer",
-							"parameters": {
-								"duration": "0.2",
-								"type": "regular",
-								"tag": "\"pulsStalker\""
-							}
-						},
-						{
-							"id": "set-collisions-enabled",
-							"objectClass": "stalker",
-							"sid": 980552930774407,
-							"disabled": true,
-							"parameters": {
-								"collisions": "disabled"
-							}
+							"callFunction": "stalkerPuls",
+							"sid": 197146099250907,
+							"parameters": [
+								"stalker.UID"
+							]
 						}
 					],
-					"sid": 479097791893002,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "stalker",
-									"sid": 631000379299358,
-									"parameters": {
-										"instance-variable": "firstSeenUID",
-										"comparison": 4,
-										"value": "-1"
-									}
-								},
-								{
-									"id": "pick-by-unique-id",
-									"objectClass": "base",
-									"sid": 385595753011987,
-									"parameters": {
-										"unique-id": "stalker.firstSeenUID"
-									}
-								}
-							],
-							"actions": [],
-							"sid": 157431055687139,
-							"children": [
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "base",
-											"sid": 740156337542510,
-											"parameters": {
-												"instance-variable": "name",
-												"comparison": 0,
-												"value": "hero"
-											}
-										}
-									],
-									"actions": [],
-									"sid": 958876155756147,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "stalker",
-													"sid": 443307375675673,
-													"parameters": {
-														"instance-variable": "losTarg"
-													}
-												},
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "base",
-													"sid": 138716667553725,
-													"parameters": {
-														"instance-variable": "serpentTarget"
-													}
-												},
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "base",
-													"sid": 999166677495800,
-													"parameters": {
-														"instance-variable": "respawn"
-													},
-													"isInverted": true
-												},
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "base",
-													"sid": 646337300383821,
-													"parameters": {
-														"instance-variable": "intersept"
-													},
-													"isInverted": true
-												},
-												{
-													"id": "is-outside-layout",
-													"objectClass": "base",
-													"sid": 637203812902718,
-													"isInverted": true
-												},
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "base",
-													"sid": 841997335173959,
-													"parameters": {
-														"instance-variable": "serpGetMeUID",
-														"comparison": 3,
-														"value": "0"
-													}
-												},
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "base",
-													"sid": 240275645948909,
-													"parameters": {
-														"instance-variable": "hi",
-														"comparison": 3,
-														"value": "30"
-													}
-												},
-												{
-													"id": "compare-eventvar",
-													"objectClass": "System",
-													"sid": 212195292790119,
-													"parameters": {
-														"variable": "interseptor",
-														"comparison": 0,
-														"value": "\"zero\""
-													}
-												},
-												{
-													"id": "compare-boolean-eventvar",
-													"objectClass": "System",
-													"sid": 599021622721604,
-													"parameters": {
-														"variable": "respawn"
-													},
-													"isInverted": true
-												},
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "aMico",
-													"sid": 988964651826356,
-													"parameters": {
-														"instance-variable": "BitHide"
-													},
-													"isInverted": true
-												},
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "base",
-													"sid": 563218468313825,
-													"parameters": {
-														"instance-variable": "inTrap"
-													},
-													"isInverted": true
-												},
-												{
-													"id": "is-overlapping-another-object",
-													"objectClass": "base",
-													"sid": 489367410143128,
-													"parameters": {
-														"object": "zoneStopTh"
-													},
-													"isInverted": true
-												}
-											],
-											"actions": [
-												{
-													"id": "set-instvar-value",
-													"objectClass": "stalker",
-													"sid": 828041595718254,
-													"parameters": {
-														"instance-variable": "speed",
-														"value": "2000"
-													}
-												},
-												{
-													"callFunction": "smt",
-													"sid": 682390841546914,
-													"parameters": [
-														"stalker.UID",
-														"clamp(base.X,30,LayoutWidth-30)",
-														"clamp(base.Y,30,LayoutWidth-30)"
-													]
-												}
-											],
-											"sid": 125172639234649
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "else",
-													"objectClass": "System",
-													"sid": 354904358640949
-												},
-												{
-													"id": "is-overlapping-another-object",
-													"objectClass": "base",
-													"sid": 772071758727012,
-													"parameters": {
-														"object": "zoneStopTh"
-													},
-													"isInverted": true
-												}
-											],
-											"actions": [
-												{
-													"customAction": "stalkerPatrul",
-													"objectClass": "ats",
-													"sid": 612837694811028,
-													"parameters": [
-														"stalker.UID",
-														false
-													]
-												}
-											],
-											"sid": 964535575086912
-										}
-									]
-								},
-								{
-									"eventType": "comment",
-									"text": "Цель недоступна (захват, грибы, hi, inTrap) — выходим из down через rise, чтобы не зависнуть",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "else",
-											"objectClass": "System",
-											"sid": 532275991252105
-										}
-									],
-									"actions": [
-										{
-											"callFunction": "stalkerSetState",
-											"sid": 174945054821846,
-											"parameters": [
-												"stalker.UID",
-												"\"rise\""
-											]
-										},
-										{
-											"id": "set-boolean-instvar",
-											"objectClass": "stalker",
-											"sid": 440860642799728,
-											"parameters": {
-												"instance-variable": "goToAttack",
-												"value": "false"
-											}
-										},
-										{
-											"id": "set-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 864763188736702,
-											"parameters": {
-												"variable": "zSort",
-												"value": "true"
-											}
-										}
-									],
-									"sid": 184750045534303
-								}
-							]
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "else",
-									"objectClass": "System",
-									"sid": 241161457943183
-								}
-							],
-							"actions": [],
-							"sid": 124226210750495,
-							"children": [
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "stalker",
-											"sid": 167829659778564,
-											"parameters": {
-												"instance-variable": "closeAth"
-											}
-										}
-									],
-									"actions": [
-										{
-											"customAction": "stalkerPatrul",
-											"objectClass": "ats",
-											"sid": 516456185209549,
-											"parameters": [
-												"stalker.UID",
-												true
-											]
-										}
-									],
-									"sid": 582767620313877
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "else",
-											"objectClass": "System",
-											"sid": 493796317778248
-										}
-									],
-									"actions": [
-										{
-											"customAction": "stalkerPatrul",
-											"objectClass": "ats",
-											"sid": 839048370913507,
-											"parameters": [
-												"stalker.UID",
-												false
-											]
-										}
-									],
-									"sid": 212286235887627
-								}
-							]
-						}
-					]
+					"sid": 543384926552277
 				},
 				{
 					"eventType": "comment",
