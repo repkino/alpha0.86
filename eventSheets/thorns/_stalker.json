@@ -24,20 +24,20 @@
 			"actions": [
 				{
 					"callFunction": "addStalker",
-					"sid": 380358169066966,
-					"disabled": true,
+					"sid": 822800796721663,
 					"parameters": [
 						"Mouse.X",
 						"Mouse.Y",
-						"\"respawn\"",
+						"\"sideGuard\"",
 						"\"sideGuard\"",
 						"2000",
-						"2000"
+						"300"
 					]
 				},
 				{
 					"callFunction": "addStalker",
-					"sid": 183810086202365,
+					"sid": 892553111927538,
+					"disabled": true,
 					"parameters": [
 						"Mouse.X",
 						"Mouse.Y",
@@ -1543,54 +1543,6 @@
 										}
 									],
 									"sid": 618610813028756
-								},
-								{
-									"eventType": "comment",
-									"text": "хмм..."
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "stalker",
-											"sid": 986990559587484,
-											"parameters": {
-												"instance-variable": "firstSeenUID",
-												"comparison": 4,
-												"value": "-1"
-											}
-										},
-										{
-											"id": "pick-by-unique-id",
-											"objectClass": "base",
-											"sid": 476054290876474,
-											"parameters": {
-												"unique-id": "stalker.firstSeenUID"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "stalker",
-											"sid": 708489652583904,
-											"parameters": {
-												"instance-variable": "goX",
-												"value": "base.X"
-											}
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "stalker",
-											"sid": 719273124036118,
-											"parameters": {
-												"instance-variable": "goY",
-												"value": "base.Y"
-											}
-										}
-									],
-									"sid": 940258019257353
 								}
 							]
 						}
@@ -8064,6 +8016,24 @@
 							}
 						},
 						{
+							"id": "set-instvar-value",
+							"objectClass": "stalker",
+							"sid": 115157141614025,
+							"parameters": {
+								"instance-variable": "goX",
+								"value": "-9999"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "stalker",
+							"sid": 932897774810719,
+							"parameters": {
+								"instance-variable": "goY",
+								"value": "-9999"
+							}
+						},
+						{
 							"callFunction": "stalkerSetState",
 							"sid": 608018972681208,
 							"parameters": [
@@ -9064,7 +9034,181 @@
 											}
 										}
 									],
-									"sid": 336422715182230
+									"sid": 336422715182230,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "sideGuard: отбрасывание Бита в противоположную от стороны терний. Все ветки с clamp, чтобы Бит не улетал за край макета.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "stalker",
+											"sid": 446783708367968,
+											"parameters": {
+												"instance-variable": "tag",
+												"comparison": 0,
+												"value": "\"sideGuard\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 542347432625354,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 472565833426776,
+													"parameters": {
+														"instance-variable": "thornSide",
+														"comparison": 0,
+														"value": "\"right\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 295768317430057,
+													"parameters": {
+														"variable": "xx",
+														"value": "clamp(stalker.X-stalker.distKick+random(20,-20),40,LayoutWidth-40)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 839200102382080,
+													"parameters": {
+														"variable": "yy",
+														"value": "clamp(stalker.Y+random(20,-20),40,LayoutHeight-40)"
+													}
+												}
+											],
+											"sid": 889550138896924
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 862134548390857,
+													"parameters": {
+														"instance-variable": "thornSide",
+														"comparison": 0,
+														"value": "\"left\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 119386668815000,
+													"parameters": {
+														"variable": "xx",
+														"value": "clamp(stalker.X+stalker.distKick+random(20,-20),40,LayoutWidth-40)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 962047354602240,
+													"parameters": {
+														"variable": "yy",
+														"value": "clamp(stalker.Y+random(20,-20),40,LayoutHeight-40)"
+													}
+												}
+											],
+											"sid": 471179191047960
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 540123058397948,
+													"parameters": {
+														"instance-variable": "thornSide",
+														"comparison": 0,
+														"value": "\"bottom\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 127665742656616,
+													"parameters": {
+														"variable": "xx",
+														"value": "clamp(stalker.X+random(20,-20),40,LayoutWidth-40)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 950754752424720,
+													"parameters": {
+														"variable": "yy",
+														"value": "clamp(stalker.Y-stalker.distKick*0.5+random(20,-20),40,LayoutHeight-40)"
+													}
+												}
+											],
+											"sid": 792366607889449
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 894660532500172,
+													"parameters": {
+														"instance-variable": "thornSide",
+														"comparison": 0,
+														"value": "\"top\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 435057214206955,
+													"parameters": {
+														"variable": "xx",
+														"value": "clamp(stalker.X+random(20,-20),40,LayoutWidth-40)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 768559277750631,
+													"parameters": {
+														"variable": "yy",
+														"value": "clamp(stalker.Y+stalker.distKick*0.5+random(20,-20),40,LayoutHeight-40)"
+													}
+												}
+											],
+											"sid": 802385213317319
+										}
+									]
 								},
 								{
 									"eventType": "comment",
