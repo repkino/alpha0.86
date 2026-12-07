@@ -5003,6 +5003,7 @@
 						}
 					],
 					"sid": 489509561047759,
+					"disabled": true,
 					"children": [
 						{
 							"eventType": "block",
@@ -5032,9 +5033,63 @@
 							],
 							"actions": [],
 							"sid": 722988608287901,
+							"disabled": true,
 							"isOrBlock": true
 						}
 					]
+				},
+				{
+					"eventType": "comment",
+					"text": "остановка — явный переход under → rise по сигналу прибытия, без зависимости от допуска goX/goY",
+					"background-color": [
+						0.67,
+						0.98,
+						0.79,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-instance-signal",
+							"objectClass": "stalker",
+							"sid": 920768613921577,
+							"parameters": {
+								"tag": "\"stop\"&stalker.UID"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "stalker",
+							"sid": 661148378307943,
+							"parameters": {
+								"instance-variable": "status",
+								"comparison": 0,
+								"value": "\"under\""
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "stalker",
+							"sid": 383661215837286,
+							"parameters": {
+								"instance-variable": "attack"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "stalkerSetState",
+							"sid": 712208796839641,
+							"parameters": [
+								"stalker.UID",
+								"\"rise\""
+							]
+						}
+					],
+					"sid": 666888592843193
 				},
 				{
 					"eventType": "comment",
@@ -6681,7 +6736,7 @@
 				},
 				{
 					"eventType": "comment",
-					"text": "вылезание-погружение",
+					"text": "вылезание",
 					"text-color": [
 						1,
 						1,
@@ -7129,7 +7184,7 @@
 						{
 							"id": "on-animation-finished",
 							"objectClass": "stalker",
-							"sid": 881672487081912,
+							"sid": 759281706309477,
 							"parameters": {
 								"animation": "\"up\""
 							}
@@ -7137,22 +7192,32 @@
 						{
 							"id": "is-boolean-instance-variable-set",
 							"objectClass": "stalker",
-							"sid": 314217343341597,
+							"sid": 431689795469558,
 							"parameters": {
 								"instance-variable": "onU"
 							}
 						}
 					],
 					"actions": [],
-					"sid": 618755867736234,
+					"sid": 474058201748698,
 					"children": [
+						{
+							"eventType": "comment",
+							"text": "Удар (strike): своя up-анимация доиграла — включаем кадры атаки",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
 						{
 							"eventType": "block",
 							"conditions": [
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "stalker",
-									"sid": 675627160541366,
+									"sid": 381858228570222,
 									"parameters": {
 										"instance-variable": "attack"
 									}
@@ -7162,7 +7227,7 @@
 								{
 									"id": "set-animation",
 									"objectClass": "stalker",
-									"sid": 996680261671361,
+									"sid": 780487599148162,
 									"parameters": {
 										"animation": "\"attack\"",
 										"from": "beginning"
@@ -7171,7 +7236,7 @@
 								{
 									"id": "wait",
 									"objectClass": "System",
-									"sid": 760782691189471,
+									"sid": 373983565602587,
 									"parameters": {
 										"seconds": "0",
 										"use-timescale": false
@@ -7180,7 +7245,7 @@
 								{
 									"id": "wait",
 									"objectClass": "System",
-									"sid": 654346764416256,
+									"sid": 905846487679538,
 									"parameters": {
 										"seconds": "0",
 										"use-timescale": false
@@ -7189,7 +7254,7 @@
 								{
 									"id": "set-animation",
 									"objectClass": "stalker",
-									"sid": 117131241500999,
+									"sid": 330210675291211,
 									"parameters": {
 										"animation": "\"attack\"",
 										"from": "current-frame"
@@ -7198,7 +7263,7 @@
 								{
 									"id": "set-animation-speed",
 									"objectClass": "stalker",
-									"sid": 502617699190343,
+									"sid": 330795682027613,
 									"parameters": {
 										"speed": "30"
 									}
@@ -7206,7 +7271,7 @@
 								{
 									"id": "set-animation-frame",
 									"objectClass": "stalker",
-									"sid": 856709208585835,
+									"sid": 300420238351542,
 									"parameters": {
 										"frame-number": "1"
 									}
@@ -7214,52 +7279,126 @@
 								{
 									"id": "start-animation",
 									"objectClass": "stalker",
-									"sid": 560302421847709,
+									"sid": 503476535317057,
 									"parameters": {
 										"from": "current-frame"
 									}
 								}
 							],
-							"sid": 662139996295541
+							"sid": 137497511972911
+						},
+						{
+							"eventType": "comment",
+							"text": "Всплытие: сразу watch + пульс в этом же тике, без промежуточной rotate",
+							"background-color": [
+								0.67,
+								0.98,
+								0.79,
+								1
+							]
 						},
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "else",
-									"objectClass": "System",
-									"sid": 441684114079683
-								},
-								{
-									"id": "compare-instance-variable",
+									"id": "is-boolean-instance-variable-set",
 									"objectClass": "stalker",
-									"sid": 686424819850929,
-									"disabled": true,
+									"sid": 111115814423250,
 									"parameters": {
-										"instance-variable": "status",
-										"comparison": 0,
-										"value": "\"rise\""
-									}
+										"instance-variable": "attack"
+									},
+									"isInverted": true
 								}
 							],
-							"actions": [
+							"actions": [],
+							"sid": 619494206275966,
+							"children": [
 								{
-									"callFunction": "stalkerPuls",
-									"sid": 316433805491317,
-									"parameters": [
-										"stalker.UID"
+									"eventType": "comment",
+									"text": "лёгкий вход в watch: пишем только статус, анимацию не запускаем",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
 									]
 								},
 								{
-									"callFunction": "stalkerSetState",
-									"sid": 102993276141143,
-									"parameters": [
-										"stalker.UID",
-										"\"watch\""
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "stalker",
+											"sid": 448058817950138,
+											"parameters": {
+												"instance-variable": "status",
+												"value": "\"watch\""
+											}
+										}
+									],
+									"sid": 389476276749124
+								},
+								{
+									"eventType": "comment",
+									"text": "скан цели, решение стратегии и удар — в одном тике с окончанием up",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
 									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"callFunction": "stalkerPuls",
+											"sid": 690778042547175,
+											"parameters": [
+												"stalker.UID"
+											]
+										}
+									],
+									"sid": 356480285969908
+								},
+								{
+									"eventType": "comment",
+									"text": "удар не начался — оглядываемся (rotate)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "stalker",
+											"sid": 440003119432881,
+											"parameters": {
+												"instance-variable": "attack"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "stalkerSetState",
+											"sid": 945416807770928,
+											"parameters": [
+												"stalker.UID",
+												"\"watch\""
+											]
+										}
+									],
+									"sid": 608567494532809
 								}
-							],
-							"sid": 872161612176510
+							]
 						}
 					]
 				},
