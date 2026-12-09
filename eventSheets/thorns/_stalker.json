@@ -7341,12 +7341,22 @@
 					]
 				},
 				{
+					"eventType": "comment",
+					"text": "сигналы когда Бит становится недоступен — ЗАМЕНА детей блока целиком (триггеры On signal оставить). Два исхода: Бита забрал другой перехватчик — полный сброс хода и тик решения; Бита взял сам сталкер — только сброс цели, удар не трогаем.",
+					"background-color": [
+						0.67,
+						0.98,
+						0.79,
+						1
+					]
+				},
+				{
 					"eventType": "block",
 					"conditions": [
 						{
 							"id": "on-signal",
 							"objectClass": "System",
-							"sid": 633792686311914,
+							"sid": 295055500889115,
 							"parameters": {
 								"tag": "\"startResp\""
 							}
@@ -7354,7 +7364,7 @@
 						{
 							"id": "on-signal",
 							"objectClass": "System",
-							"sid": 250689439366941,
+							"sid": 285879034421157,
 							"parameters": {
 								"tag": "\"SerBit\""
 							}
@@ -7362,7 +7372,7 @@
 						{
 							"id": "on-signal",
 							"objectClass": "System",
-							"sid": 637532094295926,
+							"sid": 657981304896048,
 							"parameters": {
 								"tag": "\"iffyBit\""
 							}
@@ -7370,7 +7380,7 @@
 						{
 							"id": "on-signal",
 							"objectClass": "System",
-							"sid": 861336685968179,
+							"sid": 804022397003372,
 							"parameters": {
 								"tag": "\"puffBit\""
 							}
@@ -7378,7 +7388,7 @@
 						{
 							"id": "on-signal",
 							"objectClass": "System",
-							"sid": 165315538177580,
+							"sid": 647617152169064,
 							"parameters": {
 								"tag": "\"inkBit\""
 							}
@@ -7386,22 +7396,32 @@
 						{
 							"id": "on-signal",
 							"objectClass": "System",
-							"sid": 369123406233885,
+							"sid": 982111936754219,
 							"parameters": {
 								"tag": "\"ufoBit\""
 							}
 						}
 					],
 					"actions": [],
-					"sid": 465381655457360,
+					"sid": 238062569148582,
 					"children": [
+						{
+							"eventType": "comment",
+							"text": "A. Бита забрал другой перехватчик: бросаем ход к устаревшей точке и сразу отдаём тик решателю",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
 						{
 							"eventType": "block",
 							"conditions": [
 								{
 									"id": "compare-eventvar",
 									"objectClass": "System",
-									"sid": 271516881352175,
+									"sid": 957651052145437,
 									"parameters": {
 										"variable": "interseptor",
 										"comparison": 1,
@@ -7410,7 +7430,7 @@
 								}
 							],
 							"actions": [],
-							"sid": 615385817982049,
+							"sid": 365975942033716,
 							"children": [
 								{
 									"eventType": "block",
@@ -7418,7 +7438,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "stalker",
-											"sid": 749427692036505,
+											"sid": 713492943422147,
 											"parameters": {
 												"instance-variable": "status",
 												"comparison": 0,
@@ -7428,22 +7448,59 @@
 									],
 									"actions": [
 										{
+											"type": "comment",
+											"text": "Под землёй: гасим ход, обнуляем точку нырка (иначе следующий маршрут не запустится) и превращаем тик в прибытие.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
 											"callFunction": "stopThorns",
-											"sid": 584014148373379,
+											"sid": 475515322318397,
 											"parameters": [
 												"stalker.UID",
 												false
 											]
 										},
 										{
+											"id": "set-instvar-value",
+											"objectClass": "stalker",
+											"sid": 586310328102319,
+											"parameters": {
+												"instance-variable": "goX",
+												"value": "-9999"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "stalker",
+											"sid": 566874013470753,
+											"parameters": {
+												"instance-variable": "goY",
+												"value": "-9999"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "stalker",
+											"sid": 438958711641617,
+											"parameters": {
+												"instance-variable": "status",
+												"value": "\"check\""
+											}
+										},
+										{
 											"callFunction": "stalkerPuls",
-											"sid": 301362059189769,
+											"sid": 298577306937174,
 											"parameters": [
 												"stalker.UID"
 											]
 										}
 									],
-									"sid": 790006249916719
+									"sid": 345084952133130
 								},
 								{
 									"eventType": "block",
@@ -7451,21 +7508,138 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 975562488396855
+											"sid": 616103000509496
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "stalker",
+											"sid": 170662313032871,
+											"parameters": {
+												"instance-variable": "attack"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
 										{
+											"type": "comment",
+											"text": "На поверхности и удара нет: гасим ход, сбрасываем найденную цель и даём решателю тик check — найдёт циклопа, пойдёт на него; не найдёт, уйдёт под землю.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"callFunction": "stopThorns",
+											"sid": 439656441225944,
+											"parameters": [
+												"stalker.UID",
+												false
+											]
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "stalker",
+											"sid": 924789876116072,
+											"parameters": {
+												"instance-variable": "firstSeenUID",
+												"value": "-1"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "stalker",
+											"sid": 433331022813341,
+											"parameters": {
+												"instance-variable": "status",
+												"value": "\"check\""
+											}
+										},
+										{
 											"callFunction": "stalkerPuls",
-											"sid": 639732142451564,
+											"sid": 766901527903106,
 											"parameters": [
 												"stalker.UID"
 											]
 										}
 									],
-									"sid": 313472286100514
+									"sid": 400068885622610
 								}
 							]
+						},
+						{
+							"eventType": "comment",
+							"text": "B. Бита поймал сам сталкер: удар доигрываем (attack=true — блок не срабатывает), гасим только цель, чтобы после респауна он не бежал за исчезнувшим Битом",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 805282744090531,
+									"parameters": {
+										"variable": "interseptor",
+										"comparison": 0,
+										"value": "\"stalker\""
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "stalker",
+									"sid": 735109713562671,
+									"parameters": {
+										"instance-variable": "attack"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "stopThorns",
+									"sid": 123025615919500,
+									"parameters": [
+										"stalker.UID",
+										false
+									]
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 685145786028922,
+									"parameters": {
+										"instance-variable": "firstSeenUID",
+										"value": "-1"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 534162328272605,
+									"parameters": {
+										"instance-variable": "goX",
+										"value": "-9999"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 170278385636819,
+									"parameters": {
+										"instance-variable": "goY",
+										"value": "-9999"
+									}
+								}
+							],
+							"sid": 442071206901151
 						}
 					],
 					"isOrBlock": true
