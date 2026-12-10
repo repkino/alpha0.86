@@ -14,6 +14,10 @@
 			"text": " tag \n tag \"octo\" бросает цель на случайную близкую ловушку octo, это устаревшая стратегия которую надо сделать приоритетным модом.\nНужно интегрировать этот tag со стратегиями, кроме mapGuard - делать выбор ловушки вместо стандартного алгоритма стратегии, если вблизи есть ловушки. Если нет - переходить к выбору координат стратегией.\n\nТакже я вижу, что сталкер, ставя конечные координаты атаки, игнорирует запретные зоны zoneStop и зоны безопасности Бита zoneStopTh. \nИгра, правда, сама выталкивает Бита из запретной зоны, но попадание на зону безопасности просто делает Бита невидимым для сталкера.\nЯ добавил спрайт stalkerPoint, нужно ставить его в xx yy и вызывать (возвращаемую?) функцию проверки оверлапа с зонами, в случае перекрытия - перемещать от центра препятствия на 50, пока оверлап не прекратится. У zoneStop приоритет. \nЭто сделано.\n"
 		},
 		{
+			"eventType": "comment",
+			"text": "Добавлен статус look. После того как у сталкера исчезли основные цели, он всплывает и озадачено осматривается по сторонам (если на поверхности то сразу, если rotate, то после неё). Анимация SnakeEyes. Её может прервать только собственное окончание и появление основных целей."
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -7377,6 +7381,7 @@
 					],
 					"actions": [],
 					"sid": 949735262530217,
+					"disabled": true,
 					"children": [
 						{
 							"eventType": "block",
@@ -7420,7 +7425,8 @@
 									]
 								}
 							],
-							"sid": 495295765438028
+							"sid": 495295765438028,
+							"disabled": true
 						},
 						{
 							"eventType": "block",
@@ -7443,6 +7449,7 @@
 							],
 							"actions": [],
 							"sid": 367913313634718,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "block",
@@ -7476,7 +7483,8 @@
 											]
 										}
 									],
-									"sid": 929580546492901
+									"sid": 929580546492901,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -7541,9 +7549,137 @@
 											}
 										}
 									],
-									"sid": 637757271690029
+									"sid": 637757271690029,
+									"disabled": true
 								}
 							]
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "look — удержание. ЗАМЕНА блока «анимация оглядывания окончена» (ветка status=look) целиком. Раньше: snakeEyes → status=check → пульс → решатель → dive → under → патруль, из-за чего look жил полцикла. Теперь look снимается только когда скан нашёл основную цель; иначе snakeEyes играется снова.",
+					"background-color": [
+						0.67,
+						0.98,
+						0.79,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "stalker",
+							"sid": 683884859293007,
+							"parameters": {
+								"animation": "\"snakeEyes\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "stalker",
+							"sid": 271383701735879,
+							"parameters": {
+								"instance-variable": "status",
+								"comparison": 0,
+								"value": "\"look\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 901875269678394,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "Основная цель (Бит/циклоп) объявилась — снимаем look и отдаём тик решателю: дальше стратегия решит преследование.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "stalker",
+									"sid": 136191455365982,
+									"parameters": {
+										"instance-variable": "mainTarg"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 975217800282297,
+									"parameters": {
+										"instance-variable": "status",
+										"value": "\"check\""
+									}
+								},
+								{
+									"callFunction": "stalkerPuls",
+									"sid": 217361650154095,
+									"parameters": [
+										"stalker.UID"
+									]
+								}
+							],
+							"sid": 928837379555645
+						},
+						{
+							"eventType": "comment",
+							"text": "Цели нет — продолжаем оглядываться. look не снимается: dive/under/патруль в этом статусе недостижимы.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 376848920699307
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "stalker",
+									"sid": 893278543344195,
+									"parameters": {
+										"animation": "\"snakeEyes\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation-speed",
+									"objectClass": "stalker",
+									"sid": 650419073918728,
+									"parameters": {
+										"speed": "12"
+									}
+								},
+								{
+									"id": "start-animation",
+									"objectClass": "stalker",
+									"sid": 764995801283300,
+									"parameters": {
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 999205663339341
 						}
 					]
 				},
@@ -8002,16 +8138,7 @@
 							}
 						}
 					],
-					"actions": [
-						{
-							"id": "append-text",
-							"objectClass": "help",
-							"sid": 462887651938913,
-							"parameters": {
-								"text": "\"сигнал\""
-							}
-						}
-					],
+					"actions": [],
 					"sid": 238062569148582,
 					"children": [
 						{
@@ -8056,6 +8183,14 @@
 										}
 									],
 									"actions": [
+										{
+											"id": "append-text",
+											"objectClass": "help",
+											"sid": 150917500132735,
+											"parameters": {
+												"text": "\"Under\""
+											}
+										},
 										{
 											"type": "comment",
 											"text": "Под землёй: гасим ход, обнуляем точку нырка (иначе следующий маршрут не запустится) и превращаем тик в прибытие.",
@@ -8111,11 +8246,27 @@
 											}
 										},
 										{
+											"id": "append-text",
+											"objectClass": "help",
+											"sid": 125836183732729,
+											"parameters": {
+												"text": "\"S:\"&stalker.status&\" R:\"&stalker.lookReq&\" M:\"&stalker.mainTarg&\" I:\"&interseptor&newline"
+											}
+										},
+										{
 											"callFunction": "stalkerPuls",
 											"sid": 298577306937174,
 											"parameters": [
 												"stalker.UID"
 											]
+										},
+										{
+											"id": "append-text",
+											"objectClass": "help",
+											"sid": 917901215972858,
+											"parameters": {
+												"text": "\"S:\"&stalker.status&\" R:\"&stalker.lookReq&\" M:\"&stalker.mainTarg&\" I:\"&interseptor&newline"
+											}
 										}
 									],
 									"sid": 345084952133130
@@ -8139,6 +8290,14 @@
 										}
 									],
 									"actions": [
+										{
+											"id": "append-text",
+											"objectClass": "help",
+											"sid": 534343504028042,
+											"parameters": {
+												"text": "\"Else\""
+											}
+										},
 										{
 											"type": "comment",
 											"text": "На поверхности и удара нет: гасим ход, сбрасываем найденную цель и даём решателю тик check — найдёт циклопа, пойдёт на него; не найдёт, уйдёт под землю.",
@@ -8185,11 +8344,27 @@
 											}
 										},
 										{
+											"id": "append-text",
+											"objectClass": "help",
+											"sid": 833241410624592,
+											"parameters": {
+												"text": "\"S:\"&stalker.status&\" R:\"&stalker.lookReq&\" M:\"&stalker.mainTarg&\" I:\"&interseptor&newline"
+											}
+										},
+										{
 											"callFunction": "stalkerPuls",
 											"sid": 766901527903106,
 											"parameters": [
 												"stalker.UID"
 											]
+										},
+										{
+											"id": "append-text",
+											"objectClass": "help",
+											"sid": 739328067449763,
+											"parameters": {
+												"text": "\"S:\"&stalker.status&\" R:\"&stalker.lookReq&\" M:\"&stalker.mainTarg&\" I:\"&interseptor&newline"
+											}
 										}
 									],
 									"sid": 400068885622610
@@ -8264,6 +8439,41 @@
 										"instance-variable": "goY",
 										"value": "-9999"
 									}
+								},
+								{
+									"type": "comment",
+									"text": "ветка B: сталкер тоже потерял цель — ведём себя как в ветке A: флаг look, тик решения",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "stalker",
+									"sid": 351586908592118,
+									"parameters": {
+										"instance-variable": "lookReq",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "stalker",
+									"sid": 656040276760943,
+									"parameters": {
+										"instance-variable": "status",
+										"value": "\"check\""
+									}
+								},
+								{
+									"callFunction": "stalkerPuls",
+									"sid": 793460415408441,
+									"parameters": [
+										"stalker.UID"
+									]
 								}
 							],
 							"sid": 442071206901151
