@@ -3789,6 +3789,7 @@
 												}
 											],
 											"sid": 534583046219000,
+											"disabled": true,
 											"children": [
 												{
 													"eventType": "comment",
@@ -3848,7 +3849,8 @@
 															}
 														}
 													],
-													"sid": 475930569784968
+													"sid": 475930569784968,
+													"disabled": true
 												},
 												{
 													"eventType": "comment",
@@ -3880,7 +3882,212 @@
 															}
 														}
 													],
-													"sid": 682118859116486
+													"sid": 682118859116486,
+													"disabled": true
+												}
+											]
+										},
+										{
+											"eventType": "comment",
+											"text": "LOOK — вход. ЗАМЕНА блока «LOOK — вход» целиком. Условие входа переведено с одноразового lookReq на факт пустого скана (firstSeenUID == -1): look входит, когда сталкер не видит ни одной доступной цели, независимо от причины (BitHide, zoneStopTh/safeBit, респаун, перехват). Не срабатывает только если цель найдена или статус уже look. Анимацию не перезапускаем: с поверхности доигрывает down/rotate/up, из-под земли — всплытие up.",
+											"background-color": [
+												0.67,
+												0.98,
+												0.79,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "stalker",
+													"sid": 451832636154155,
+													"parameters": {
+														"instance-variable": "firstSeenUID",
+														"comparison": 0,
+														"value": "-1"
+													}
+												},
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "stalker",
+													"sid": 716393961292185,
+													"parameters": {
+														"instance-variable": "attack"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "stalker",
+													"sid": 192093105426464,
+													"parameters": {
+														"instance-variable": "status",
+														"comparison": 1,
+														"value": "\"look\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "stalker",
+													"sid": 535835558979951,
+													"parameters": {
+														"instance-variable": "lookReq",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 613257417138127,
+													"parameters": {
+														"instance-variable": "status",
+														"value": "\"look\""
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "stalker",
+													"sid": 416053421462688,
+													"parameters": {
+														"instance-variable": "zEnable",
+														"value": "true"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "stalker",
+													"sid": 869831162216348,
+													"parameters": {
+														"instance-variable": "speed",
+														"value": "2000"
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "stalker",
+													"sid": 112737451619441,
+													"parameters": {
+														"instance-variable": "patrol",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "stalker",
+													"sid": 905515686356305,
+													"parameters": {
+														"instance-variable": "hunt",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "stalker",
+													"sid": 486216039904223,
+													"parameters": {
+														"instance-variable": "goToAttack",
+														"value": "false"
+													}
+												}
+											],
+											"sid": 495526274047298,
+											"children": [
+												{
+													"eventType": "comment",
+													"text": "Из-под земли: всплываем. ground сбрасываем ЗДЕСЬ, чтобы терминал не перевёл look в rise.",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "stalker",
+															"sid": 647489598604181,
+															"parameters": {
+																"instance-variable": "ground"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "stalker",
+															"sid": 493330228114559,
+															"parameters": {
+																"instance-variable": "ground",
+																"value": "false"
+															}
+														},
+														{
+															"id": "set-animation",
+															"objectClass": "stalker",
+															"sid": 573827642485696,
+															"parameters": {
+																"animation": "\"up\"",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-animation-speed",
+															"objectClass": "stalker",
+															"sid": 615812985105400,
+															"parameters": {
+																"speed": "24"
+															}
+														},
+														{
+															"id": "start-animation",
+															"objectClass": "stalker",
+															"sid": 986397969608069,
+															"parameters": {
+																"from": "beginning"
+															}
+														}
+													],
+													"sid": 894406601202400
+												},
+												{
+													"eventType": "comment",
+													"text": "С поверхности: анимацию НЕ трогаем — down/rotate/up доигрывают, их триггеры доведут до snakeEyes.",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "else",
+															"objectClass": "System",
+															"sid": 756699655786102
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "stalker",
+															"sid": 567139041401563,
+															"parameters": {
+																"instance-variable": "ground",
+																"value": "false"
+															}
+														}
+													],
+													"sid": 645269073460573
 												}
 											]
 										},
