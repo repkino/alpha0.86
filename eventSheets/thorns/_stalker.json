@@ -2450,80 +2450,6 @@
 													]
 												},
 												{
-													"eventType": "block",
-													"conditions": [
-														{
-															"id": "is-boolean-instance-variable-set",
-															"objectClass": "base",
-															"sid": 231428865675798,
-															"parameters": {
-																"instance-variable": "stalkerTarget"
-															}
-														},
-														{
-															"id": "compare-instance-variable",
-															"objectClass": "base",
-															"sid": 386977455348667,
-															"parameters": {
-																"instance-variable": "stalkerTargDist",
-																"comparison": 2,
-																"value": "9999"
-															}
-														},
-														{
-															"id": "compare-instance-variable",
-															"objectClass": "base",
-															"sid": 264916147628297,
-															"parameters": {
-																"instance-variable": "ind",
-																"comparison": 4,
-																"value": "0"
-															}
-														}
-													],
-													"actions": [],
-													"sid": 445018933337058,
-													"disabled": true,
-													"children": [
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "pick-highestlowest",
-																	"objectClass": "base",
-																	"sid": 374294213337165,
-																	"parameters": {
-																		"which": "highest",
-																		"instance-variable": "ind"
-																	}
-																}
-															],
-															"actions": [
-																{
-																	"id": "set-boolean-instvar",
-																	"objectClass": "stalker",
-																	"sid": 612994180997565,
-																	"parameters": {
-																		"instance-variable": "goToAttack",
-																		"value": "true"
-																	}
-																},
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "stalker",
-																	"sid": 674847236531991,
-																	"parameters": {
-																		"instance-variable": "tag",
-																		"value": "\"sideGuard\""
-																	}
-																}
-															],
-															"sid": 236228855769447,
-															"disabled": true
-														}
-													]
-												},
-												{
 													"eventType": "comment",
 													"text": "sideGuard: атакуем только по валидной цели — герой (name=hero), скан его подтвердил (stalkerTargDist<9999) и он за границей (ind>0). Раньше pick-highestlowest брал любую базу с ind>0 (циклоп и др.), из-за чего goToAttack поднимался вечно → цикл rise/watch.",
 													"background-color": [
@@ -2565,27 +2491,167 @@
 															}
 														}
 													],
-													"actions": [
+													"actions": [],
+													"sid": 790841790810301,
+													"disabled": true,
+													"children": [
 														{
-															"id": "set-boolean-instvar",
-															"objectClass": "stalker",
-															"sid": 450208090650754,
+															"eventType": "comment",
+															"text": "sideGuard: фиксируем выбранную цель в firstSeenUID. Гейт удара и startAttack бьют по firstSeenUID, а не по результату pick-highestlowest, поэтому без этой записи сталкер упорно атакует сканерского «ближайшего», а не «дальше всех пересёкшего границу».",
+															"background-color": [
+																0.49,
+																0.7,
+																0.38,
+																1
+															]
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "pick-highestlowest",
+																	"objectClass": "base",
+																	"sid": 680971336380289,
+																	"parameters": {
+																		"which": "highest",
+																		"instance-variable": "ind"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "stalker",
+																	"sid": 774709352056816,
+																	"parameters": {
+																		"instance-variable": "firstSeenUID",
+																		"value": "base.UID"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "stalker",
+																	"sid": 751733756629493,
+																	"parameters": {
+																		"instance-variable": "goToAttack",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "stalker",
+																	"sid": 848149159185271,
+																	"parameters": {
+																		"instance-variable": "tag",
+																		"value": "\"sideGuard\""
+																	}
+																}
+															],
+															"sid": 947026498673318,
+															"disabled": true
+														}
+													]
+												},
+												{
+													"eventType": "comment",
+													"text": "sideGuard: выбор цели. Приоритет — атаковать валидную цель, которая уже в дистанции контакта (stalkerTargDist < stalker.contactRange) — это тот, кого сталкер догнал и настиг. Если близкой валидной цели нет, догоняем самую глубокую за границей (ind highest). В обоих случаях пишем firstSeenUID, чтобы гейт удара и подземный ход шли на одного и того же.",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "base",
+															"sid": 720463183417619,
 															"parameters": {
-																"instance-variable": "goToAttack",
-																"value": "true"
+																"instance-variable": "stalkerTarget"
 															}
 														},
 														{
-															"id": "set-instvar-value",
-															"objectClass": "stalker",
-															"sid": 223267089620541,
+															"id": "compare-instance-variable",
+															"objectClass": "base",
+															"sid": 185234584909981,
 															"parameters": {
-																"instance-variable": "tag",
-																"value": "\"sideGuard\""
+																"instance-variable": "stalkerTargDist",
+																"comparison": 2,
+																"value": "9999"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "base",
+															"sid": 154553726950945,
+															"parameters": {
+																"instance-variable": "ind",
+																"comparison": 4,
+																"value": "0"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "base",
+															"sid": 711554806943654,
+															"parameters": {
+																"instance-variable": "stalkerTargDist",
+																"comparison": 2,
+																"value": "stalker.contactRange"
 															}
 														}
 													],
-													"sid": 790841790810301
+													"actions": [],
+													"sid": 785804016555366,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "pick-highestlowest",
+																	"objectClass": "base",
+																	"sid": 562560445152355,
+																	"parameters": {
+																		"which": "highest",
+																		"instance-variable": "ind"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "stalker",
+																	"sid": 292830357899658,
+																	"parameters": {
+																		"instance-variable": "firstSeenUID",
+																		"value": "base.UID"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "stalker",
+																	"sid": 160581209789451,
+																	"parameters": {
+																		"instance-variable": "goToAttack",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "stalker",
+																	"sid": 516587960195553,
+																	"parameters": {
+																		"instance-variable": "tag",
+																		"value": "\"sideGuard\""
+																	}
+																}
+															],
+															"sid": 260189445726851
+														}
+													]
 												},
 												{
 													"eventType": "block",
@@ -2593,14 +2659,100 @@
 														{
 															"id": "else",
 															"objectClass": "System",
-															"sid": 707341503332375
+															"sid": 528537468121076
+														},
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "base",
+															"sid": 729194320886731,
+															"parameters": {
+																"instance-variable": "stalkerTarget"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "base",
+															"sid": 275880444497949,
+															"parameters": {
+																"instance-variable": "stalkerTargDist",
+																"comparison": 2,
+																"value": "9999"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "base",
+															"sid": 544203715108190,
+															"parameters": {
+																"instance-variable": "ind",
+																"comparison": 4,
+																"value": "0"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 547164460781260,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "pick-highestlowest",
+																	"objectClass": "base",
+																	"sid": 549373068640893,
+																	"parameters": {
+																		"which": "highest",
+																		"instance-variable": "ind"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "stalker",
+																	"sid": 653720220921131,
+																	"parameters": {
+																		"instance-variable": "firstSeenUID",
+																		"value": "base.UID"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "stalker",
+																	"sid": 901566870820842,
+																	"parameters": {
+																		"instance-variable": "goToAttack",
+																		"value": "true"
+																	}
+																},
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "stalker",
+																	"sid": 827976822613846,
+																	"parameters": {
+																		"instance-variable": "tag",
+																		"value": "\"sideGuard\""
+																	}
+																}
+															],
+															"sid": 272102617992603
+														}
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "else",
+															"objectClass": "System",
+															"sid": 938904821557122
 														}
 													],
 													"actions": [
 														{
 															"id": "set-boolean-instvar",
 															"objectClass": "stalker",
-															"sid": 820167341573118,
+															"sid": 911620143252323,
 															"parameters": {
 																"instance-variable": "goToAttack",
 																"value": "false"
@@ -2609,14 +2761,14 @@
 														{
 															"id": "set-instvar-value",
 															"objectClass": "stalker",
-															"sid": 952373814774032,
+															"sid": 898865778489046,
 															"parameters": {
 																"instance-variable": "firstSeenUID",
 																"value": "-1"
 															}
 														}
 													],
-													"sid": 581732210854039
+													"sid": 958915690218185
 												}
 											]
 										},
