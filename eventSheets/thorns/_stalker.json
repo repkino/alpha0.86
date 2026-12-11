@@ -2483,6 +2483,7 @@
 													],
 													"actions": [],
 													"sid": 445018933337058,
+													"disabled": true,
 													"children": [
 														{
 															"eventType": "block",
@@ -2517,9 +2518,74 @@
 																	}
 																}
 															],
-															"sid": 236228855769447
+															"sid": 236228855769447,
+															"disabled": true
 														}
 													]
+												},
+												{
+													"eventType": "comment",
+													"text": "sideGuard: атакуем только по валидной цели — герой (name=hero), скан его подтвердил (stalkerTargDist<9999) и он за границей (ind>0). Раньше pick-highestlowest брал любую базу с ind>0 (циклоп и др.), из-за чего goToAttack поднимался вечно → цикл rise/watch.",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-boolean-instance-variable-set",
+															"objectClass": "base",
+															"sid": 312613960470193,
+															"parameters": {
+																"instance-variable": "stalkerTarget"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "base",
+															"sid": 825073506459118,
+															"parameters": {
+																"instance-variable": "stalkerTargDist",
+																"comparison": 2,
+																"value": "9999"
+															}
+														},
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "base",
+															"sid": 424166298266532,
+															"parameters": {
+																"instance-variable": "ind",
+																"comparison": 4,
+																"value": "0"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-instvar",
+															"objectClass": "stalker",
+															"sid": 450208090650754,
+															"parameters": {
+																"instance-variable": "goToAttack",
+																"value": "true"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "stalker",
+															"sid": 223267089620541,
+															"parameters": {
+																"instance-variable": "tag",
+																"value": "\"sideGuard\""
+															}
+														}
+													],
+													"sid": 790841790810301
 												},
 												{
 													"eventType": "block",
@@ -3129,7 +3195,8 @@
 													"script": [
 														"const s = runtime.objects.stalker.getFirstPickedInstance();",
 														"console.log('[LOOK-CANCEL] strategy=', s ? s.instVars.strategy : '?', 'goToAttack=', s ? s.instVars.goToAttack : '?');"
-													]
+													],
+													"disabled": true
 												},
 												{
 													"id": "set-instvar-value",
@@ -3854,10 +3921,38 @@
 														"if (s) {",
 														"  console.log('[DECIDE]', JSON.stringify({st:s.instVars.status, gnd:s.instVars.ground, lr:s.instVars.lookReq, mt:s.instVars.mainTarg, gta:s.instVars.goToAttack, atk:s.instVars.attack, fs:s.instVars.firstSeenUID, anim:s.animationName}));",
 														"}"
-													]
+													],
+													"disabled": true
 												}
 											],
 											"sid": 252041854107840
+										},
+										{
+											"eventType": "comment",
+											"text": "ДИАГНОСТИКА decide: метка времени. Несколько строк в одном кадре (~16мс) = decide зовётся много раз за тик; разнёс ~200мс = штатный regular-пульс 0.2с.",
+											"background-color": [
+												0.67,
+												0.98,
+												0.79,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"type": "script",
+													"language": "javascript",
+													"script": [
+														"const s = runtime.objects.stalker.getFirstPickedInstance();",
+														"if (s) {",
+														"  console.log('[DECIDE]', performance.now().toFixed(1), 'uid', s.uid, s.instVars.status, s.animationName, 'lr', s.instVars.lookReq, 'fs', s.instVars.firstSeenUID);",
+														"}"
+													]
+												}
+											],
+											"sid": 119258621321182
 										}
 									],
 									"isOrBlock": true
@@ -11330,6 +11425,85 @@
 						}
 					],
 					"sid": 196746614423527
+				},
+				{
+					"eventType": "comment",
+					"text": "Исправление выталкивания: unlerp(100,0,d) уходил в минус при d>100 и разворачивал вектор — дорога/ловушка 'втягивала' юнита. Обёрнут в clamp(...,0,1).",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "ath",
+							"sid": 239879878971062,
+							"parameters": {
+								"instance-variable": "pushOcto"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 590187361463209,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "ath",
+									"sid": 780960576127579,
+									"parameters": {
+										"object": "stalker"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 676214990417224,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "stalker",
+											"sid": 511527667088580,
+											"parameters": {
+												"instance-variable": "ground"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "ath",
+											"sid": 247236987560992,
+											"parameters": {
+												"instance-variable": "pushBlock"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-position",
+											"objectClass": "ath",
+											"sid": 941380117615959,
+											"parameters": {
+												"x": "Self.X + (Self.pushOut * 2 * clamp(unlerp(100, 0, distance(stalker.X, stalker.Y, Self.X, Self.Y)), 0, 1) * 10) * cos(angle(stalker.X, stalker.Y, Self.X, Self.Y)) * dt",
+												"y": "Self.Y + (Self.pushOut * 2 * clamp(unlerp(100, 0, distance(stalker.X, stalker.Y, Self.X, Self.Y)), 0, 1) * 10) * sin(angle(stalker.X, stalker.Y, Self.X, Self.Y)) * dt"
+											}
+										}
+									],
+									"sid": 201133910823158
+								}
+							]
+						}
+					]
 				},
 				{
 					"eventType": "comment",
