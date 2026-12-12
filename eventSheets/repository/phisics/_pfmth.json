@@ -1925,6 +1925,7 @@
 																			"id": "set-eventvar-value",
 																			"objectClass": "System",
 																			"sid": 190599475876405,
+																			"disabled": true,
 																			"parameters": {
 																				"variable": "tempX",
 																				"value": "startX + cos(finalAng) * min(finalDist + ath.baseRadius*1.12, targetDist)"
@@ -1934,6 +1935,25 @@
 																			"id": "set-eventvar-value",
 																			"objectClass": "System",
 																			"sid": 453639447008984,
+																			"disabled": true,
+																			"parameters": {
+																				"variable": "tempY",
+																				"value": "startY + sin(finalAng) * min(finalDist + ath.baseRadius*1.12, targetDist)"
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 114206632579473,
+																			"parameters": {
+																				"variable": "tempX",
+																				"value": "startX + cos(finalAng) * min(finalDist + ath.baseRadius*1.12, targetDist)"
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 685208712091764,
 																			"parameters": {
 																				"variable": "tempY",
 																				"value": "startY + sin(finalAng) * min(finalDist + ath.baseRadius*1.12, targetDist)"
@@ -1988,6 +2008,126 @@
 																		}
 																	],
 																	"sid": 548403901633141
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"type": "comment",
+																			"text": "1. Находим точку на чистом луче (изометрический отступ: baseRadius * getIsoArray + прослойка 8)",
+																			"background-color": [
+																				0.33,
+																				0.73,
+																				0.48,
+																				1
+																			]
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 348337536042775,
+																			"parameters": {
+																				"variable": "tempX",
+																				"value": "startX + cos(finalAng) * min(finalDist + ath.baseRadius * Functions.getIsoArray(finalAng) + 8, targetDist)"
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 455830198033468,
+																			"parameters": {
+																				"variable": "tempY",
+																				"value": "startY + sin(finalAng) * min(finalDist + ath.baseRadius * Functions.getIsoArray(finalAng) + 8, targetDist)"
+																			}
+																		},
+																		{
+																			"type": "comment",
+																			"text": "2. Сдвигаем точку перпендикулярно лучу (getPos уже сам учитывает изометрию через IsoCache)",
+																			"background-color": [
+																				0.33,
+																				0.73,
+																				0.48,
+																				1
+																			]
+																		},
+																		{
+																			"id": "set-boolean-instvar",
+																			"objectClass": "ath",
+																			"sid": 713472090399600,
+																			"parameters": {
+																				"instance-variable": "move",
+																				"value": "true"
+																			}
+																		},
+																		{
+																			"id": "set-boolean-instvar",
+																			"objectClass": "ath",
+																			"sid": 345227500491548,
+																			"parameters": {
+																				"instance-variable": "startMove",
+																				"value": "true"
+																			}
+																		},
+																		{
+																			"id": "instance-signal",
+																			"objectClass": "ath",
+																			"sid": 105643760836966,
+																			"parameters": {
+																				"tag": "\"startMove\""
+																			}
+																		},
+																		{
+																			"id": "move-to-position",
+																			"objectClass": "ath",
+																			"sid": 103318206421601,
+																			"behaviorType": "mt",
+																			"parameters": {
+																				"x": "float(tokenat(Functions.getPos(tempX, tempY, finalAng + 90 * pushDir, ath.baseRadius), 0, \";\"))",
+																				"y": "float(tokenat(Functions.getPos(tempX, tempY, finalAng + 90 * pushDir, ath.baseRadius), 1, \";\"))",
+																				"mode": "direct"
+																			}
+																		}
+																	],
+																	"sid": 807076701364908,
+																	"disabled": true
+																},
+																{
+																	"eventType": "comment",
+																	"text": "ВРЕМЕННО: рисуем точку обхода маркером и логируем всю цепочку",
+																	"background-color": [
+																		0.67,
+																		0.98,
+																		0.79,
+																		1
+																	]
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [],
+																	"actions": [
+																		{
+																			"id": "create-object",
+																			"objectClass": "System",
+																			"sid": 613440756353184,
+																			"parameters": {
+																				"object-to-create": "dot",
+																				"layer": "0",
+																				"x": "float(tokenat(Functions.getPos(tempX, tempY, finalAng + 90 * pushDir, ath.baseRadius), 0, \";\"))",
+																				"y": "float(tokenat(Functions.getPos(tempX, tempY, finalAng + 90 * pushDir, ath.baseRadius), 1, \";\"))",
+																				"create-hierarchy": false,
+																				"template-name": "\"\""
+																			}
+																		},
+																		{
+																			"type": "script",
+																			"language": "javascript",
+																			"script": [
+																				"console.log('finalAng', Math.round(localVars.finalAng), '| finalDist', Math.round(localVars.finalDist), '| temp', Math.round(localVars.tempX), Math.round(localVars.tempY));"
+																			]
+																		}
+																	],
+																	"sid": 642147168179242
 																}
 															]
 														}
