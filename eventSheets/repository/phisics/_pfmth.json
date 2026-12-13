@@ -1908,6 +1908,16 @@
 																	"text": ""
 																},
 																{
+																	"eventType": "comment",
+																	"text": "ФИКС ЗНАКА: точка обхода ставится ПЕРЕД поверхностью (наружу), а не за ней (внутрь). Раньше +radius загонял юнита внутрь эллипса.",
+																	"background-color": [
+																		0.49,
+																		0.7,
+																		0.38,
+																		1
+																	]
+																},
+																{
 																	"eventType": "block",
 																	"conditions": [],
 																	"actions": [
@@ -1944,19 +1954,19 @@
 																		{
 																			"id": "set-eventvar-value",
 																			"objectClass": "System",
-																			"sid": 114206632579473,
+																			"sid": 800084526701407,
 																			"parameters": {
 																				"variable": "tempX",
-																				"value": "startX + cos(finalAng) * min(finalDist + ath.baseRadius*1.12, targetDist)"
+																				"value": "startX + cos(finalAng) * min(max(finalDist - ath.baseRadius - 8, 0), targetDist)"
 																			}
 																		},
 																		{
 																			"id": "set-eventvar-value",
 																			"objectClass": "System",
-																			"sid": 685208712091764,
+																			"sid": 796121445263293,
 																			"parameters": {
 																				"variable": "tempY",
-																				"value": "startY + sin(finalAng) * min(finalDist + ath.baseRadius*1.12, targetDist)"
+																				"value": "startY + sin(finalAng) * min(max(finalDist - ath.baseRadius - 8, 0), targetDist)"
 																			}
 																		},
 																		{
@@ -2008,89 +2018,6 @@
 																		}
 																	],
 																	"sid": 548403901633141
-																},
-																{
-																	"eventType": "block",
-																	"conditions": [],
-																	"actions": [
-																		{
-																			"type": "comment",
-																			"text": "1. Находим точку на чистом луче (изометрический отступ: baseRadius * getIsoArray + прослойка 8)",
-																			"background-color": [
-																				0.33,
-																				0.73,
-																				0.48,
-																				1
-																			]
-																		},
-																		{
-																			"id": "set-eventvar-value",
-																			"objectClass": "System",
-																			"sid": 348337536042775,
-																			"parameters": {
-																				"variable": "tempX",
-																				"value": "startX + cos(finalAng) * min(finalDist + ath.baseRadius * Functions.getIsoArray(finalAng) + 8, targetDist)"
-																			}
-																		},
-																		{
-																			"id": "set-eventvar-value",
-																			"objectClass": "System",
-																			"sid": 455830198033468,
-																			"parameters": {
-																				"variable": "tempY",
-																				"value": "startY + sin(finalAng) * min(finalDist + ath.baseRadius * Functions.getIsoArray(finalAng) + 8, targetDist)"
-																			}
-																		},
-																		{
-																			"type": "comment",
-																			"text": "2. Сдвигаем точку перпендикулярно лучу (getPos уже сам учитывает изометрию через IsoCache)",
-																			"background-color": [
-																				0.33,
-																				0.73,
-																				0.48,
-																				1
-																			]
-																		},
-																		{
-																			"id": "set-boolean-instvar",
-																			"objectClass": "ath",
-																			"sid": 713472090399600,
-																			"parameters": {
-																				"instance-variable": "move",
-																				"value": "true"
-																			}
-																		},
-																		{
-																			"id": "set-boolean-instvar",
-																			"objectClass": "ath",
-																			"sid": 345227500491548,
-																			"parameters": {
-																				"instance-variable": "startMove",
-																				"value": "true"
-																			}
-																		},
-																		{
-																			"id": "instance-signal",
-																			"objectClass": "ath",
-																			"sid": 105643760836966,
-																			"parameters": {
-																				"tag": "\"startMove\""
-																			}
-																		},
-																		{
-																			"id": "move-to-position",
-																			"objectClass": "ath",
-																			"sid": 103318206421601,
-																			"behaviorType": "mt",
-																			"parameters": {
-																				"x": "float(tokenat(Functions.getPos(tempX, tempY, finalAng + 90 * pushDir, ath.baseRadius), 0, \";\"))",
-																				"y": "float(tokenat(Functions.getPos(tempX, tempY, finalAng + 90 * pushDir, ath.baseRadius), 1, \";\"))",
-																				"mode": "direct"
-																			}
-																		}
-																	],
-																	"sid": 807076701364908,
-																	"disabled": true
 																},
 																{
 																	"eventType": "comment",
