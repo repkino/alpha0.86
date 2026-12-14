@@ -8869,7 +8869,7 @@
 						},
 						{
 							"eventType": "comment",
-							"text": "cycanimupdate - тиковый резолвер анимации. Вызывается один раз в конце cyclopsPuls.\nВыбирает ОДНУ анимацию по состоянию тела (state) и типу (moveType) и сам ставит зеркало через cycface.\n\nКлючевое: резолвер работает только при animPriority = 0. Значения 2 (jump) и 3 (fsm) означают, что анимацией владеет реакция - резолвер молчит полностью, включая зеркало. Именно это убирает мелькание при обилии целей.\n\nmoveType переинтерпретирован: run = attack, walk = noAttack. Префикс анимации берётся прямо из него.",
+							"text": "cycanimupdate - тиковый резолвер анимации. Вызывается один раз в конце cyclopsPuls.\nВыбирает ОДНУ анимацию по фактическому движению (base.mt.IsMoving) и типу (moveType) и сам ставит зеркало через cycface.\n\nКлючевое: резолвер работает только при animPriority = 0. Значения 2 (jump) и 3 (fsm) означают, что анимацией владеет реакция - резолвер молчит полностью, включая зеркало. Именно это убирает мелькание при обилии целей.\n\nmoveType переинтерпретирован: run = attack, walk = noAttack. Префикс анимации берётся прямо из него.\n\nПАТЧ 5.1: условие локомоции переведено с cyclops.state на base.mt.IsMoving - переменная state больше не назначается старым отключённым блоком. Резолвер сам пишет cyclops.state, чтобы читатели (cycHit и др.) оставались согласованными.",
 							"background-color": [
 								0.33,
 								0.73,
@@ -8906,7 +8906,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "cyclops",
-											"sid": 494089126764406,
+											"sid": 796206354643575,
 											"parameters": {
 												"instance-variable": "animPriority",
 												"comparison": 0,
@@ -8915,11 +8915,11 @@
 										}
 									],
 									"actions": [],
-									"sid": 246308386441942,
+									"sid": 792339630145382,
 									"children": [
 										{
 											"eventType": "comment",
-											"text": "Локомоция: тело движется, 6 направлений по вектору движения.",
+											"text": "Локомоция: тело реально движется, 6 направлений по вектору движения.",
 											"background-color": [
 												0.67,
 												0.98,
@@ -8931,20 +8931,25 @@
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "compare-instance-variable",
-													"objectClass": "cyclops",
-													"sid": 576716681507224,
-													"parameters": {
-														"instance-variable": "state",
-														"comparison": 0,
-														"value": "\"walk\""
-													}
+													"id": "is-moving",
+													"objectClass": "base",
+													"sid": 199480655418322,
+													"behaviorType": "mt"
 												}
 											],
 											"actions": [
 												{
+													"id": "set-instvar-value",
+													"objectClass": "cyclops",
+													"sid": 184197765152928,
+													"parameters": {
+														"instance-variable": "state",
+														"value": "\"walk\""
+													}
+												},
+												{
 													"callFunction": "cycface",
-													"sid": 205975084041401,
+													"sid": 932964473369974,
 													"parameters": [
 														"base.mt.MovingAngle",
 														"\"6\""
@@ -8952,7 +8957,7 @@
 												},
 												{
 													"callFunction": "cycanim",
-													"sid": 933473936969666,
+													"sid": 292233625990514,
 													"parameters": [
 														"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
 														"0",
@@ -8960,7 +8965,7 @@
 													]
 												}
 											],
-											"sid": 789096956291945
+											"sid": 173622336696594
 										},
 										{
 											"eventType": "comment",
@@ -8978,12 +8983,12 @@
 												{
 													"id": "else",
 													"objectClass": "System",
-													"sid": 584713911217851
+													"sid": 646844221884408
 												},
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "cyclops",
-													"sid": 398354805014359,
+													"sid": 450897256469903,
 													"parameters": {
 														"instance-variable": "moveType",
 														"comparison": 0,
@@ -8991,8 +8996,18 @@
 													}
 												}
 											],
-											"actions": [],
-											"sid": 696975292748539,
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "cyclops",
+													"sid": 989581630727124,
+													"parameters": {
+														"instance-variable": "state",
+														"value": "\"stop\""
+													}
+												}
+											],
+											"sid": 470210750846018,
 											"children": [
 												{
 													"eventType": "block",
@@ -9000,7 +9015,7 @@
 														{
 															"id": "compare-instance-variable",
 															"objectClass": "aSco",
-															"sid": 369065221142214,
+															"sid": 107475017856173,
 															"parameters": {
 																"instance-variable": "cycTargUID",
 																"comparison": 4,
@@ -9010,7 +9025,7 @@
 														{
 															"id": "pick-by-unique-id",
 															"objectClass": "tUnits",
-															"sid": 371158459251454,
+															"sid": 758395144907097,
 															"parameters": {
 																"unique-id": "aSco.cycTargUID"
 															}
@@ -9019,14 +9034,14 @@
 													"actions": [
 														{
 															"callFunction": "cycface",
-															"sid": 525533436363299,
+															"sid": 490317427106559,
 															"parameters": [
 																"angle(base.X,base.Y,tUnits.X,tUnits.Y)",
 																"\"6\""
 															]
 														}
 													],
-													"sid": 273490086580728
+													"sid": 938191812136556
 												},
 												{
 													"eventType": "block",
@@ -9034,7 +9049,7 @@
 													"actions": [
 														{
 															"callFunction": "cycanim",
-															"sid": 970817087346536,
+															"sid": 524708859417420,
 															"parameters": [
 																"\"run\" & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
 																"0",
@@ -9042,7 +9057,7 @@
 															]
 														}
 													],
-													"sid": 176914806937011
+													"sid": 472521748108753
 												}
 											]
 										},
@@ -9062,13 +9077,22 @@
 												{
 													"id": "else",
 													"objectClass": "System",
-													"sid": 334410192923114
+													"sid": 558610421451633
 												}
 											],
 											"actions": [
 												{
+													"id": "set-instvar-value",
+													"objectClass": "cyclops",
+													"sid": 988235127278424,
+													"parameters": {
+														"instance-variable": "state",
+														"value": "\"stop\""
+													}
+												},
+												{
 													"callFunction": "cycface",
-													"sid": 165178660165962,
+													"sid": 709734952144584,
 													"parameters": [
 														"base.Angle",
 														"\"8\""
@@ -9076,7 +9100,7 @@
 												},
 												{
 													"callFunction": "cycanim",
-													"sid": 803803885017491,
+													"sid": 310745339790864,
 													"parameters": [
 														"\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)",
 														"0",
@@ -9084,7 +9108,7 @@
 													]
 												}
 											],
-											"sid": 616572215629863
+											"sid": 189548928879300
 										}
 									]
 								}
@@ -9092,7 +9116,7 @@
 						},
 						{
 							"eventType": "comment",
-							"text": "Страховка приоритета. animPriority - флаг владения анимацией. Если владелец (jump или fsm) перестал играть свою анимацию, но не сбросил приоритет, резолвер замолчал бы навсегда. Возвращаем владение в 0.",
+							"text": "Страховка приоритета. animPriority - флаг владения анимацией. Если владелец (jump или fsm) перестал играть свою анимацию, но не сбросил приоритет, резолвер замолчал бы навсегда. Возвращаем владение в 0.\n\nПАТЧ 5.2: добавлена ветка base.jump. Из-за легаси-задержки C3 в два тика анимация jump стартует позже, чем выставляется animPriority=2, и старая версия страховки успевала сбросить приоритет в 0 на первом тике - резолвер перебивал jump. Теперь владение держится, пока флаг base.jump поднят.\nВетки разведены через Else, а не добавлены в OR-блок, чтобы не смешивать picking cyclops и base в одном OR.",
 							"background-color": [
 								0.49,
 								0.7,
@@ -9106,7 +9130,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "cyclops",
-									"sid": 879713158517641,
+									"sid": 830207017456533,
 									"parameters": {
 										"instance-variable": "animPriority",
 										"comparison": 5,
@@ -9115,7 +9139,7 @@
 								}
 							],
 							"actions": [],
-							"sid": 285417084810203,
+							"sid": 788536109758397,
 							"children": [
 								{
 									"eventType": "block",
@@ -9123,7 +9147,7 @@
 										{
 											"id": "is-animation-playing",
 											"objectClass": "cyclops",
-											"sid": 628441136825728,
+											"sid": 102450329467170,
 											"parameters": {
 												"animation": "\"jump\""
 											}
@@ -9131,7 +9155,7 @@
 										{
 											"id": "is-animation-playing",
 											"objectClass": "cyclops",
-											"sid": 721952582959479,
+											"sid": 483682371900304,
 											"parameters": {
 												"animation": "\"cyclops\""
 											}
@@ -9139,7 +9163,7 @@
 										{
 											"id": "is-animation-playing",
 											"objectClass": "cyclops",
-											"sid": 715559131520666,
+											"sid": 564253806055555,
 											"parameters": {
 												"animation": "\"grab\""
 											}
@@ -9147,7 +9171,7 @@
 										{
 											"id": "is-animation-playing",
 											"objectClass": "cyclops",
-											"sid": 788493046405396,
+											"sid": 946704216946217,
 											"parameters": {
 												"animation": "\"energoYum\""
 											}
@@ -9155,15 +9179,25 @@
 										{
 											"id": "is-animation-playing",
 											"objectClass": "cyclops",
-											"sid": 445860668238053,
+											"sid": 175809009728830,
 											"parameters": {
 												"animation": "\"blow\""
 											}
 										}
 									],
 									"actions": [],
-									"sid": 847780687758756,
+									"sid": 697030260047365,
 									"isOrBlock": true
+								},
+								{
+									"eventType": "comment",
+									"text": "jump запущен, но анимация ещё не начала играть - владение сохраняем.",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
 								},
 								{
 									"eventType": "block",
@@ -9171,21 +9205,41 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 407894276180875
+											"sid": 544417023398443
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 791486550305500,
+											"parameters": {
+												"instance-variable": "jump"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 193302851661130
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 244919986077833
 										}
 									],
 									"actions": [
 										{
 											"id": "set-instvar-value",
 											"objectClass": "cyclops",
-											"sid": 638624362362146,
+											"sid": 817091491583950,
 											"parameters": {
 												"instance-variable": "animPriority",
 												"value": "0"
 											}
 										}
 									],
-									"sid": 175210730534076
+									"sid": 989181787502631
 								}
 							]
 						}
