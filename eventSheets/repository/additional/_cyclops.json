@@ -3560,17 +3560,6 @@
 														"comparison": 0,
 														"value": "\"run\""
 													}
-												},
-												{
-													"id": "compare-eventvar",
-													"objectClass": "System",
-													"sid": 956468845534863,
-													"disabled": true,
-													"parameters": {
-														"variable": "uid",
-														"comparison": 1,
-														"value": "aSco.cOldTUID"
-													}
 												}
 											],
 											"actions": [],
@@ -3613,6 +3602,10 @@
 											]
 										},
 										{
+											"eventType": "comment",
+											"text": "? прыжок если увидел новую цель"
+										},
+										{
 											"eventType": "block",
 											"conditions": [
 												{
@@ -3632,6 +3625,15 @@
 												}
 											],
 											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "aSco",
+													"sid": 410228168434763,
+													"parameters": {
+														"instance-variable": "cOldTUID",
+														"value": "Self.cycTargUID"
+													}
+												},
 												{
 													"callFunction": "jump",
 													"sid": 969486641304754,
@@ -3718,95 +3720,6 @@
 											"disabled": true
 										}
 									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 959708974282091,
-											"parameters": {
-												"instance-variable": "tweenUID",
-												"comparison": 1,
-												"value": "uid"
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 849455127833624,
-											"parameters": {
-												"instance-variable": "cycTargDist",
-												"comparison": 2,
-												"value": "300"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 387157277396266,
-											"parameters": {
-												"instance-variable": "tweenUID",
-												"value": "uid"
-											}
-										},
-										{
-											"id": "stop-tweens",
-											"objectClass": "cyclops",
-											"sid": 408203377442699,
-											"behaviorType": "Tween",
-											"parameters": {
-												"tags": "\"runCyc\""
-											}
-										},
-										{
-											"id": "tween-value",
-											"objectClass": "cyclops",
-											"sid": 812418042100637,
-											"behaviorType": "Tween",
-											"parameters": {
-												"tags": "\"runCyc\"",
-												"start-value": "1250",
-												"end-value": "2000",
-												"time": "2",
-												"ease": "noease",
-												"destroy-on-complete": "no",
-												"loop": "no",
-												"ping-pong": "no",
-												"repeat-count": "1"
-											}
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "base",
-											"sid": 520019780650497,
-											"parameters": {
-												"instance-variable": "speedMax",
-												"value": "1250"
-											}
-										}
-									],
-									"sid": 274545030408245,
-									"disabled": true
-								},
-								{
-									"eventType": "block",
-									"conditions": [],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 770242277893255,
-											"parameters": {
-												"instance-variable": "cOldTUID",
-												"value": "uid"
-											}
-										}
-									],
-									"sid": 596510297046801
 								}
 							]
 						},
@@ -3840,15 +3753,6 @@
 								}
 							],
 							"actions": [
-								{
-									"id": "set-instvar-value",
-									"objectClass": "aSco",
-									"sid": 996870999939310,
-									"parameters": {
-										"instance-variable": "tweenUID",
-										"value": "-1"
-									}
-								},
 								{
 									"callFunction": "baseStop",
 									"sid": 508852416423984,
@@ -4364,8 +4268,64 @@
 								}
 							],
 							"sid": 533482039901715
+						},
+						{
+							"eventType": "comment",
+							"text": "Резолвер анимации вызывается последним - после всей логики состояния за тик.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"callFunction": "cycanimupdate",
+									"sid": 550402540934258
+								}
+							],
+							"sid": 472878997110695
 						}
 					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Сброс владения после jump. Без этого animPriority залипнет на 2 и резолвер замолчит навсегда.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "cyclops",
+							"sid": 564448930109604,
+							"parameters": {
+								"animation": "\"jump\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "cyclops",
+							"sid": 211191834226225,
+							"parameters": {
+								"instance-variable": "animPriority",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 836209612685723
 				},
 				{
 					"eventType": "comment",
@@ -5365,15 +5325,6 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "cyclops",
-									"sid": 357438398139212,
-									"parameters": {
-										"instance-variable": "stopType",
-										"value": "\"run\""
-									}
-								},
-								{
-									"id": "set-instvar-value",
-									"objectClass": "cyclops",
 									"sid": 803674912694385,
 									"parameters": {
 										"instance-variable": "animPriority",
@@ -5632,16 +5583,6 @@
 													"disabled": true,
 													"parameters": {
 														"text": "1"
-													}
-												},
-												{
-													"id": "set-instvar-value",
-													"objectClass": "cyclops",
-													"sid": 653332654293355,
-													"disabled": true,
-													"parameters": {
-														"instance-variable": "stopType",
-														"value": "\"stop\""
 													}
 												},
 												{
@@ -6152,6 +6093,7 @@
 								}
 							],
 							"sid": 665178595948722,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "comment",
@@ -6238,6 +6180,7 @@
 										}
 									],
 									"sid": 930589020382470,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -6285,6 +6228,7 @@
 												}
 											],
 											"sid": 929436336158236,
+											"disabled": true,
 											"isOrBlock": true
 										},
 										{
@@ -6322,6 +6266,7 @@
 												}
 											],
 											"sid": 195337104641906,
+											"disabled": true,
 											"children": [
 												{
 													"eventType": "block",
@@ -6355,7 +6300,8 @@
 															}
 														}
 													],
-													"sid": 791085185108088
+													"sid": 791085185108088,
+													"disabled": true
 												}
 											]
 										}
@@ -6443,7 +6389,269 @@
 											}
 										}
 									],
-									"sid": 301729518292542
+									"sid": 301729518292542,
+									"disabled": true
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame-tag",
+									"objectClass": "cyclops",
+									"sid": 816266121506156,
+									"parameters": {
+										"comparison": 0,
+										"tag": "\"hit\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "basis",
+									"sid": 562559123493985,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 349940108985039,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "нанесение урона. Приоритет больше не пишем - владением управляет cycanimupdate.",
+									"background-color": [
+										0.98,
+										0.77,
+										0.67,
+										1
+									]
+								},
+								{
+									"eventType": "variable",
+									"name": "targ",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": true,
+									"isConstant": false,
+									"sid": 375835947835376
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-by-unique-id",
+											"objectClass": "tUnits",
+											"sid": 316202315716412,
+											"parameters": {
+												"unique-id": "aSco.cycTargUID"
+											}
+										},
+										{
+											"id": "compare-animation-frame-tag",
+											"objectClass": "tUnits",
+											"sid": 580875510500871,
+											"parameters": {
+												"comparison": 1,
+												"tag": "\"under\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 335906659100954,
+											"parameters": {
+												"instance-variable": "cycDist",
+												"comparison": 3,
+												"value": "80"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 997488192084872,
+											"parameters": {
+												"variable": "targ",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 515062616722555,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "cyclops",
+													"sid": 853439136596496,
+													"parameters": {
+														"comparison": 0,
+														"number": "0"
+													}
+												},
+												{
+													"id": "compare-animation-frame",
+													"objectClass": "cyclops",
+													"sid": 975048966108490,
+													"parameters": {
+														"comparison": 0,
+														"number": "2"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycHit",
+													"sid": 847666231820632,
+													"parameters": [
+														"aSco.cycTargUID",
+														"34*cyclops.startScaleCoeff"
+													]
+												},
+												{
+													"id": "add-to-instvar",
+													"objectClass": "aSco",
+													"sid": 632835731680254,
+													"parameters": {
+														"instance-variable": "energoSub",
+														"value": "5"
+													}
+												},
+												{
+													"type": "comment",
+													"text": "!!! добавить эффект удара"
+												}
+											],
+											"sid": 512493539071557,
+											"isOrBlock": true
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "tUnits",
+													"sid": 620210980265999,
+													"parameters": {
+														"instance-variable": "unitType",
+														"comparison": 0,
+														"value": "\"ser\""
+													}
+												},
+												{
+													"id": "is-animation-playing",
+													"objectClass": "tUnits",
+													"sid": 105962081985417,
+													"parameters": {
+														"animation": "\"destroyS\""
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "tUnits",
+													"sid": 452787906823709,
+													"parameters": {
+														"animation": "\"noSnow1\"",
+														"from": "current-frame"
+													}
+												}
+											],
+											"sid": 715612481055094,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "is-animation-playing",
+															"objectClass": "tUnits",
+															"sid": 512257274515190,
+															"parameters": {
+																"animation": "\"noSnow1\""
+															}
+														},
+														{
+															"id": "compare-animation-frame",
+															"objectClass": "tUnits",
+															"sid": 675477583242709,
+															"parameters": {
+																"comparison": 0,
+																"number": "3"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-animation",
+															"objectClass": "tUnits",
+															"sid": 254965124151016,
+															"parameters": {
+																"animation": "\"noSnow1\"",
+																"from": "beginning"
+															}
+														}
+													],
+													"sid": 729234332025542
+												}
+											]
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "цель исчезла. Убраны set-animation look, ema и animPriority 0: реакцию теперь собирает резолвер из состояния.",
+									"background-color": [
+										0.98,
+										0.77,
+										0.67,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 225209344700627
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 864191326339239,
+											"parameters": {
+												"variable": "targ"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 571572653324140,
+											"parameters": {
+												"variable": "targ",
+												"value": "false"
+											}
+										},
+										{
+											"callFunction": "baseStop",
+											"sid": 288723082576850,
+											"parameters": [
+												"basis.UID"
+											]
+										}
+									],
+									"sid": 242224938662452
 								}
 							]
 						}
@@ -6948,100 +7156,6 @@
 				},
 				{
 					"eventType": "comment",
-					"text": "ускорение циклопа",
-					"background-color": [
-						0.996078431372549,
-						0.6235294117647059,
-						0.6235294117647059,
-						1
-					]
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "is-playing",
-							"objectClass": "cyclops",
-							"sid": 672301891488948,
-							"behaviorType": "Tween",
-							"parameters": {
-								"tags": "\"runCyc\""
-							}
-						},
-						{
-							"id": "compare-instance-variable",
-							"objectClass": "base",
-							"sid": 744291922302924,
-							"parameters": {
-								"instance-variable": "name",
-								"comparison": 0,
-								"value": "\"cyclops\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "append-text",
-							"objectClass": "help",
-							"sid": 989891833468672,
-							"parameters": {
-								"text": "1"
-							}
-						},
-						{
-							"id": "set-instvar-value",
-							"objectClass": "base",
-							"sid": 159704839127529,
-							"parameters": {
-								"instance-variable": "speedMax",
-								"value": "cyclops.Tween.Value(\"runCyc\")"
-							}
-						},
-						{
-							"id": "set-animation-speed",
-							"objectClass": "cyclops",
-							"sid": 142382327382520,
-							"disabled": true,
-							"parameters": {
-								"speed": "Self.OriginalAnimationSpeed*base.speedMax/2000"
-							}
-						}
-					],
-					"sid": 549310767072955,
-					"disabled": true
-				},
-				{
-					"eventType": "comment",
-					"text": ""
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-animation-finished",
-							"objectClass": "cyclops",
-							"sid": 608713491507157,
-							"parameters": {
-								"animation": "\"jump\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-animation",
-							"objectClass": "cyclops",
-							"sid": 945103247176085,
-							"parameters": {
-								"animation": "\"stop1\"",
-								"from": "beginning"
-							}
-						}
-					],
-					"sid": 873875462338690,
-					"disabled": true
-				},
-				{
-					"eventType": "comment",
 					"text": "\n\nосновная анимация циклопа"
 				},
 				{
@@ -7085,6 +7199,7 @@
 						}
 					],
 					"sid": 131342357488760,
+					"disabled": true,
 					"children": [
 						{
 							"eventType": "comment",
@@ -7104,6 +7219,7 @@
 							],
 							"actions": [],
 							"sid": 949153357953869,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "comment",
@@ -7153,6 +7269,7 @@
 										}
 									],
 									"sid": 366392360601656,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -7214,7 +7331,8 @@
 													}
 												}
 											],
-											"sid": 696898368494960
+											"sid": 696898368494960,
+											"disabled": true
 										},
 										{
 											"eventType": "block",
@@ -7284,7 +7402,8 @@
 													}
 												}
 											],
-											"sid": 202119814324373
+											"sid": 202119814324373,
+											"disabled": true
 										},
 										{
 											"eventType": "block",
@@ -7310,7 +7429,8 @@
 													}
 												}
 											],
-											"sid": 209567803811917
+											"sid": 209567803811917,
+											"disabled": true
 										}
 									]
 								}
@@ -7341,6 +7461,7 @@
 							],
 							"actions": [],
 							"sid": 381787496558392,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "comment",
@@ -7416,6 +7537,7 @@
 										}
 									],
 									"sid": 347764449386902,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -7441,7 +7563,8 @@
 													}
 												}
 											],
-											"sid": 784774047620437
+											"sid": 784774047620437,
+											"disabled": true
 										}
 									]
 								},
@@ -7524,6 +7647,7 @@
 										}
 									],
 									"sid": 904691809931596,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -7549,7 +7673,8 @@
 													}
 												}
 											],
-											"sid": 959771916902414
+											"sid": 959771916902414,
+											"disabled": true
 										}
 									]
 								}
@@ -7671,6 +7796,7 @@
 								}
 							],
 							"sid": 634455941108044,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "block",
@@ -7696,7 +7822,8 @@
 											}
 										}
 									],
-									"sid": 296083676983769
+									"sid": 296083676983769,
+									"disabled": true
 								}
 							]
 						}
@@ -8370,6 +8497,700 @@
 						}
 					],
 					"sid": 716907638574549
+				},
+				{
+					"eventType": "comment",
+					"text": ""
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "cycAnim",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "=== ГРУППА cycAnim ===\nЕдиная точка назначения анимации и отзеркаливания циклопа.\nЗаменяет 6 независимых мест, где считалось направление:\n- BitCheck / cycCheck (set-mirrored по X цели)\n- goToPoint / goToBit (set-mirrored + compare-x)\n- превращение в циклопа (жёсткий mirrored)\n- 6 направлений (mt.MovingAngle)\n- атака в неподвижности (mt.MovingAngle при стоящем объекте - источник сбоя)\n- стоп на 8 направлений (Self.Angle)\n\nНовых переменных не требует: пишет в существующие base.direct и ставит cyclops set-mirrored.\nПока функции не вызываются - поведение листа не меняется, вставка безопасна.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "cycface - единственная точка, где считается направление взгляда и ставится зеркало.\nПараметры: ang - угол в градусах, mode - \"6\" (локомоция/атака, кадры runN/walkN) или \"8\" (стоячее состояние, кадры stopN).\nПишет: base.direct (сырой индекс направления) и cyclops set-mirrored.\nФормулы перенесены 1:1 из рабочего кода - визуальных регрессий быть не должно.\nИмя анимации собирает вызывающий: moveType & base.direct (для режима 6) - как в существующих блоках.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
+							"functionName": "cycface",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "ang",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "",
+									"sid": 307728639914624
+								},
+								{
+									"name": "mode",
+									"type": "string",
+									"initialValue": "6",
+									"comment": "6 / 8",
+									"sid": 644220659055011
+								}
+							],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 273115669219722,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Режим 6 направлений: локомоция и атака (runN / walkN).",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 943407471630819,
+											"parameters": {
+												"first-value": "mode",
+												"comparison": 0,
+												"second-value": "\"6\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "base",
+											"sid": 831771235924569,
+											"parameters": {
+												"instance-variable": "direct",
+												"value": "int(((ang+360+30)%360)/60)"
+											}
+										},
+										{
+											"id": "set-mirrored",
+											"objectClass": "cyclops",
+											"sid": 477053201139098,
+											"parameters": {
+												"state": "not-mirrored"
+											}
+										}
+									],
+									"sid": 729600106241683,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Кадры 2..4 - вид влево и на себя, отрисовываются зеркально.",
+											"background-color": [
+												0.67,
+												0.98,
+												0.79,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-between-values",
+													"objectClass": "System",
+													"sid": 870182623970910,
+													"parameters": {
+														"value": "base.direct",
+														"lower-bound": "2",
+														"upper-bound": "4"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-mirrored",
+													"objectClass": "cyclops",
+													"sid": 148619903567490,
+													"parameters": {
+														"state": "mirrored"
+													}
+												}
+											],
+											"sid": 133179316891140
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "Режим 8 направлений: стоячее состояние (stopN).",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 241594951569763
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "base",
+											"sid": 881493640635766,
+											"parameters": {
+												"instance-variable": "direct",
+												"value": "int(((ang+360+22.5)%360)/45)"
+											}
+										},
+										{
+											"id": "set-mirrored",
+											"objectClass": "cyclops",
+											"sid": 592238372943062,
+											"parameters": {
+												"state": "not-mirrored"
+											}
+										}
+									],
+									"sid": 312422568856396,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Кадры 3..5 - вид влево и на себя, отрисовываются зеркально.",
+											"background-color": [
+												0.67,
+												0.98,
+												0.79,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-between-values",
+													"objectClass": "System",
+													"sid": 985646545209745,
+													"parameters": {
+														"value": "base.direct",
+														"lower-bound": "3",
+														"upper-bound": "5"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-mirrored",
+													"objectClass": "cyclops",
+													"sid": 876221376500679,
+													"parameters": {
+														"state": "mirrored"
+													}
+												}
+											],
+											"sid": 628663071058291
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "cycanim - единственная точка назначения анимации циклопа.\nЗаменяет все прямые set-animation в листе.\n\nГард 1 (приоритет): применяет анимацию только если prio >= cyclops.animPriority.\nГард 2 (антимелькание): применяет только если AnimationName <> name - иначе каждый вход в блок дёргал бы кадр 0 заново.\n\nШкала приоритетов:\n0 - idle / stopN (по умолчанию)\n1 - локомоция и атака (runN / walkN)\n2 - jump (реакция)\n3 - fsm (cyclops, grab, energoYum, blow) - владеет анимацией полностью, выход сбрасывает animPriority=0\n\nПараметр from: \"beginning\" или \"current-frame\". Дропдаун, поэтому передаётся литералом через If/Else.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
+							"functionName": "cycanim",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "name",
+									"type": "string",
+									"initialValue": "zero",
+									"comment": "имя анимации",
+									"sid": 824059956303992
+								},
+								{
+									"name": "prio",
+									"type": "number",
+									"initialValue": "0",
+									"comment": "0 idle, 1 локомоция, 2 jump, 3 fsm",
+									"sid": 550285854262942
+								},
+								{
+									"name": "from",
+									"type": "string",
+									"initialValue": "beginning",
+									"comment": "beginning или current-frame",
+									"sid": 231095077126612
+								}
+							],
+							"eventType": "function-block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "cyclops",
+									"sid": 432429020002416,
+									"parameters": {
+										"instance-variable": "animPriority",
+										"comparison": 5,
+										"value": "prio"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 141851551843215,
+									"parameters": {
+										"first-value": "cyclops.AnimationName",
+										"comparison": 1,
+										"second-value": "name"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "cyclops",
+									"sid": 577069956250485,
+									"parameters": {
+										"instance-variable": "animPriority",
+										"value": "prio"
+									}
+								}
+							],
+							"sid": 516205943154401,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Продолжение с текущего кадра (нужно для runN при атаке на месте).",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 599349776603027,
+											"parameters": {
+												"first-value": "from",
+												"comparison": 0,
+												"second-value": "\"current-frame\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "cyclops",
+											"sid": 832601179239910,
+											"parameters": {
+												"animation": "name",
+												"from": "current-frame"
+											}
+										}
+									],
+									"sid": 355485032009632
+								},
+								{
+									"eventType": "comment",
+									"text": "С начала (все остальные случаи).",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 871113964827898
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "cyclops",
+											"sid": 137341196789045,
+											"parameters": {
+												"animation": "name",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 469413997489429
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "cycanimupdate - тиковый резолвер анимации. Вызывается один раз в конце cyclopsPuls.\nВыбирает ОДНУ анимацию по состоянию тела (state) и типу (moveType) и сам ставит зеркало через cycface.\n\nКлючевое: резолвер работает только при animPriority = 0. Значения 2 (jump) и 3 (fsm) означают, что анимацией владеет реакция - резолвер молчит полностью, включая зеркало. Именно это убирает мелькание при обилии целей.\n\nmoveType переинтерпретирован: run = attack, walk = noAttack. Префикс анимации берётся прямо из него.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
+							"functionName": "cycanimupdate",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 898646428814158,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Анимацией владеет jump или fsm - не вмешиваемся.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cyclops",
+											"sid": 494089126764406,
+											"parameters": {
+												"instance-variable": "animPriority",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 246308386441942,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Локомоция: тело движется, 6 направлений по вектору движения.",
+											"background-color": [
+												0.67,
+												0.98,
+												0.79,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "cyclops",
+													"sid": 576716681507224,
+													"parameters": {
+														"instance-variable": "state",
+														"comparison": 0,
+														"value": "\"walk\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 205975084041401,
+													"parameters": [
+														"base.mt.MovingAngle",
+														"\"6\""
+													]
+												},
+												{
+													"callFunction": "cycanim",
+													"sid": 933473936969666,
+													"parameters": [
+														"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+														"0",
+														"\"beginning\""
+													]
+												}
+											],
+											"sid": 789096956291945
+										},
+										{
+											"eventType": "comment",
+											"text": "Стоя + атака: смотрим на цель, кадр не сбрасываем. Если цели нет - base.direct держит последнее направление, пересчёт не нужен.",
+											"background-color": [
+												0.67,
+												0.98,
+												0.79,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 584713911217851
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "cyclops",
+													"sid": 398354805014359,
+													"parameters": {
+														"instance-variable": "moveType",
+														"comparison": 0,
+														"value": "\"run\""
+													}
+												}
+											],
+											"actions": [],
+											"sid": 696975292748539,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "aSco",
+															"sid": 369065221142214,
+															"parameters": {
+																"instance-variable": "cycTargUID",
+																"comparison": 4,
+																"value": "0"
+															}
+														},
+														{
+															"id": "pick-by-unique-id",
+															"objectClass": "tUnits",
+															"sid": 371158459251454,
+															"parameters": {
+																"unique-id": "aSco.cycTargUID"
+															}
+														}
+													],
+													"actions": [
+														{
+															"callFunction": "cycface",
+															"sid": 525533436363299,
+															"parameters": [
+																"angle(base.X,base.Y,tUnits.X,tUnits.Y)",
+																"\"6\""
+															]
+														}
+													],
+													"sid": 273490086580728
+												},
+												{
+													"eventType": "block",
+													"conditions": [],
+													"actions": [
+														{
+															"callFunction": "cycanim",
+															"sid": 970817087346536,
+															"parameters": [
+																"\"run\" & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+																"0",
+																"\"current-frame\""
+															]
+														}
+													],
+													"sid": 176914806937011
+												}
+											]
+										},
+										{
+											"eventType": "comment",
+											"text": "Стоя без атаки: 8 направлений, полный перезапуск кадра.",
+											"background-color": [
+												0.67,
+												0.98,
+												0.79,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 334410192923114
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 165178660165962,
+													"parameters": [
+														"base.Angle",
+														"\"8\""
+													]
+												},
+												{
+													"callFunction": "cycanim",
+													"sid": 803803885017491,
+													"parameters": [
+														"\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)",
+														"0",
+														"\"beginning\""
+													]
+												}
+											],
+											"sid": 616572215629863
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "Страховка приоритета. animPriority - флаг владения анимацией. Если владелец (jump или fsm) перестал играть свою анимацию, но не сбросил приоритет, резолвер замолчал бы навсегда. Возвращаем владение в 0.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "cyclops",
+									"sid": 879713158517641,
+									"parameters": {
+										"instance-variable": "animPriority",
+										"comparison": 5,
+										"value": "2"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 285417084810203,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-animation-playing",
+											"objectClass": "cyclops",
+											"sid": 628441136825728,
+											"parameters": {
+												"animation": "\"jump\""
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "cyclops",
+											"sid": 721952582959479,
+											"parameters": {
+												"animation": "\"cyclops\""
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "cyclops",
+											"sid": 715559131520666,
+											"parameters": {
+												"animation": "\"grab\""
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "cyclops",
+											"sid": 788493046405396,
+											"parameters": {
+												"animation": "\"energoYum\""
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "cyclops",
+											"sid": 445860668238053,
+											"parameters": {
+												"animation": "\"blow\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 847780687758756,
+									"isOrBlock": true
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 407894276180875
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 638624362362146,
+											"parameters": {
+												"instance-variable": "animPriority",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 175210730534076
+								}
+							]
+						}
+					],
+					"sid": 401437292736517
 				}
 			],
 			"sid": 765435074459320
