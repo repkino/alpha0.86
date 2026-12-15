@@ -11,6 +11,10 @@
 		},
 		{
 			"eventType": "comment",
+			"text": "дополнительные анимации циклопа.\ngrab - хватает энергоядро \nenergoYum проглатывает ядро\ngrabBit, juggling - хватает Бита, жонглирует\nidle1, idle2 и тд\nreact - эмоциональная реакция\n\nВсе анимации включаются в неподвижности. react, grab - не прерываются. energoYum может быть прервана с определенного кадра. Остальные прерываются теми или иными условиями. Прерывание - включение основной механики. Звершение анимации grab вызывает energoYum, завершение energoYum и react вызывает пульс, который должен решить что дальше. Также пульс может прервать energoYum с N кадра.\n\n"
+		},
+		{
+			"eventType": "comment",
 			"text": "зрение Бита. Работает для способностей, обнаруживающих противников. \nПозже будет перенесено в лист _aBit",
 			"background-color": [
 				0.7450980392156863,
@@ -1116,7 +1120,7 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "aSco",
-									"sid": 822846601322908,
+									"sid": 301835340478977,
 									"parameters": {
 										"instance-variable": "cycAnimState",
 										"value": "\"spawn\""
@@ -1125,18 +1129,27 @@
 								{
 									"id": "set-boolean-instvar",
 									"objectClass": "aSco",
-									"sid": 657054767989506,
+									"sid": 387891384181413,
 									"parameters": {
 										"instance-variable": "cycAnimLock",
 										"value": "true"
 									}
 								},
 								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 292676187351192,
+									"parameters": {
+										"instance-variable": "cycFaceAngle",
+										"value": "90"
+									}
+								},
+								{
 									"callFunction": "cycAnimSolve",
-									"sid": 953966516526489
+									"sid": 520406833236379
 								}
 							],
-							"sid": 845479281905028
+							"sid": 265375676843209
 						},
 						{
 							"eventType": "comment",
@@ -1574,7 +1587,7 @@
 								{
 									"id": "set-boolean-instvar",
 									"objectClass": "aSco",
-									"sid": 739595611451748,
+									"sid": 228994566535911,
 									"parameters": {
 										"instance-variable": "cycAnimLock",
 										"value": "false"
@@ -1583,18 +1596,18 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "aSco",
-									"sid": 378041883442225,
+									"sid": 805155218502092,
 									"parameters": {
 										"instance-variable": "cycAnimState",
-										"value": "\"idle1\""
+										"value": "\"idle\""
 									}
 								},
 								{
 									"callFunction": "cycAnimSolve",
-									"sid": 377515656145459
+									"sid": 756531655297967
 								}
 							],
-							"sid": 282839664426720
+							"sid": 982281516677924
 						},
 						{
 							"eventType": "block",
@@ -1622,20 +1635,11 @@
 							],
 							"actions": [
 								{
-									"id": "set-instvar-value",
-									"objectClass": "aSco",
-									"sid": 472687029979108,
-									"parameters": {
-										"instance-variable": "cycAnimState",
-										"value": "\"grab\""
-									}
-								},
-								{
 									"id": "set-animation",
 									"objectClass": "cyclops",
-									"sid": 490702486623438,
+									"sid": 657954948246496,
 									"parameters": {
-										"animation": "\"idle1\"",
+										"animation": "\"stop1\"",
 										"from": "beginning"
 									}
 								},
@@ -1646,16 +1650,6 @@
 									"disabled": true,
 									"parameters": {
 										"animation": "\"stop2\"",
-										"from": "beginning"
-									}
-								},
-								{
-									"id": "set-animation",
-									"objectClass": "cyclops",
-									"sid": 783504063595377,
-									"disabled": true,
-									"parameters": {
-										"animation": "\"stop1\"",
 										"from": "beginning"
 									}
 								},
@@ -8919,6 +8913,16 @@
 							]
 						},
 						{
+							"eventType": "comment",
+							"text": "Решатель управляет ДВУМЯ группами: cycMain и cycSecond. Они взаимно исключающие, поэтому одного флага cycSecondOn достаточно. Функция живёт в cycAnim, которая не выключается никогда.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
 							"functionName": "cycAnimSolve",
 							"functionDescription": "",
 							"functionCategory": "",
@@ -8947,6 +8951,7 @@
 									],
 									"actions": [],
 									"sid": 396320674920759,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -8980,7 +8985,8 @@
 													}
 												}
 											],
-											"sid": 847438365131005
+											"sid": 847438365131005,
+											"disabled": true
 										}
 									]
 								},
@@ -8995,6 +9001,7 @@
 									],
 									"actions": [],
 									"sid": 294176218940453,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -9029,7 +9036,128 @@
 													}
 												}
 											],
-											"sid": 384951660181174
+											"sid": 384951660181174,
+											"disabled": true
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 594994166153980,
+											"parameters": {
+												"instance-variable": "cycAnimState",
+												"comparison": 0,
+												"value": "\"main\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 687867464501675,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "aSco",
+													"sid": 615208556701295,
+													"parameters": {
+														"instance-variable": "cycSecondOn"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "aSco",
+													"sid": 738518520474914,
+													"parameters": {
+														"instance-variable": "cycSecondOn",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-group-active",
+													"objectClass": "System",
+													"sid": 405321246192479,
+													"parameters": {
+														"group-name": "\"cycSecond\"",
+														"state": "deactivated"
+													}
+												},
+												{
+													"id": "set-group-active",
+													"objectClass": "System",
+													"sid": 896092701063544,
+													"parameters": {
+														"group-name": "\"cycMain\"",
+														"state": "activated"
+													}
+												}
+											],
+											"sid": 128655600281548
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 121982277406948
+										}
+									],
+									"actions": [],
+									"sid": 891555020207775,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "aSco",
+													"sid": 621216520891186,
+													"parameters": {
+														"instance-variable": "cycSecondOn"
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "aSco",
+													"sid": 543027868350972,
+													"parameters": {
+														"instance-variable": "cycSecondOn",
+														"value": "true"
+													}
+												},
+												{
+													"id": "set-group-active",
+													"objectClass": "System",
+													"sid": 547009728221305,
+													"parameters": {
+														"group-name": "\"cycSecond\"",
+														"state": "activated"
+													}
+												},
+												{
+													"id": "set-group-active",
+													"objectClass": "System",
+													"sid": 242916805595297,
+													"parameters": {
+														"group-name": "\"cycMain\"",
+														"state": "deactivated"
+													}
+												}
+											],
+											"sid": 838731464236257
 										}
 									]
 								}
@@ -9398,7 +9526,8 @@
 									}
 								}
 							],
-							"sid": 620607329013019
+							"sid": 620607329013019,
+							"disabled": true
 						}
 					]
 				}
