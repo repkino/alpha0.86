@@ -1544,6 +1544,15 @@
 							],
 							"actions": [
 								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 472687029979108,
+									"parameters": {
+										"instance-variable": "cycAnimState",
+										"value": "\"grab\""
+									}
+								},
+								{
 									"id": "set-animation",
 									"objectClass": "cyclops",
 									"sid": 268635711449744,
@@ -4298,7 +4307,7 @@
 						},
 						{
 							"eventType": "comment",
-							"text": "Резолвер анимации вызывается последним - после всей логики состояния за тик.",
+							"text": "Решатель отрабатывает до сигнала, поэтому в этом же тике сигнал ловит ровно та ветка, которая должна работать. Повторный пульс за тик перезапишет предыдущий - допустимо.",
 							"background-color": [
 								0.49,
 								0.7,
@@ -4311,11 +4320,19 @@
 							"conditions": [],
 							"actions": [
 								{
-									"callFunction": "cycanimupdate",
-									"sid": 550402540934258
+									"callFunction": "cycAnimSolve",
+									"sid": 346816616420826
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 722448568152640,
+									"parameters": {
+										"tag": "\"cycPuls\""
+									}
 								}
 							],
-							"sid": 472878997110695
+							"sid": 810139145205922
 						}
 					]
 				},
@@ -8314,6 +8331,7 @@
 							],
 							"actions": [],
 							"sid": 898646428814158,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "comment",
@@ -8341,6 +8359,7 @@
 									],
 									"actions": [],
 									"sid": 259143656916801,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "comment",
@@ -8390,7 +8409,8 @@
 													]
 												}
 											],
-											"sid": 592878258604419
+											"sid": 592878258604419,
+											"disabled": true
 										},
 										{
 											"eventType": "comment",
@@ -8433,6 +8453,7 @@
 												}
 											],
 											"sid": 904717148853386,
+											"disabled": true,
 											"children": [
 												{
 													"eventType": "comment",
@@ -8476,7 +8497,8 @@
 															]
 														}
 													],
-													"sid": 607591963382425
+													"sid": 607591963382425,
+													"disabled": true
 												},
 												{
 													"eventType": "comment",
@@ -8507,7 +8529,8 @@
 															]
 														}
 													],
-													"sid": 961708513874637
+													"sid": 961708513874637,
+													"disabled": true
 												},
 												{
 													"eventType": "block",
@@ -8523,7 +8546,8 @@
 															]
 														}
 													],
-													"sid": 140498299990170
+													"sid": 140498299990170,
+													"disabled": true
 												}
 											]
 										},
@@ -8574,7 +8598,8 @@
 													]
 												}
 											],
-											"sid": 655955526848451
+											"sid": 655955526848451,
+											"disabled": true
 										}
 									]
 								}
@@ -8708,12 +8733,446 @@
 									"sid": 989181787502631
 								}
 							]
+						},
+						{
+							"eventType": "comment",
+							"text": "cycAnimSolve - решатель анимационного состояния. Включает второстепенную группу cycSecond, когда aSco.cycAnimState <> \"main\". Решатель не знает имён анимаций: добавление новых не требует правки этой функции.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
+							"functionName": "cycAnimSolve",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 513931512735973,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 897709424740440,
+											"parameters": {
+												"instance-variable": "cycAnimState",
+												"comparison": 0,
+												"value": "\"main\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 396320674920759,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "aSco",
+													"sid": 980104520331212,
+													"parameters": {
+														"instance-variable": "cycSecondOn"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "aSco",
+													"sid": 882745949310474,
+													"parameters": {
+														"instance-variable": "cycSecondOn",
+														"value": "false"
+													}
+												},
+												{
+													"id": "set-group-active",
+													"objectClass": "System",
+													"sid": 378581565210104,
+													"parameters": {
+														"group-name": "\"cycSecond\"",
+														"state": "deactivated"
+													}
+												}
+											],
+											"sid": 847438365131005
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 181594503166511
+										}
+									],
+									"actions": [],
+									"sid": 294176218940453,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "aSco",
+													"sid": 191575592023507,
+													"parameters": {
+														"instance-variable": "cycSecondOn"
+													},
+													"isInverted": true
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "aSco",
+													"sid": 578385700394990,
+													"parameters": {
+														"instance-variable": "cycSecondOn",
+														"value": "true"
+													}
+												},
+												{
+													"id": "set-group-active",
+													"objectClass": "System",
+													"sid": 699297420932150,
+													"parameters": {
+														"group-name": "\"cycSecond\"",
+														"state": "activated"
+													}
+												}
+											],
+											"sid": 384951660181174
+										}
+									]
+								}
+							]
 						}
 					],
 					"sid": 401437292736517
 				}
 			],
 			"sid": 765435074459320
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "cycMain",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "Основная механика анимации. Выключается решателем при cycAnimState <> \"main\" - управление забирает cycSecond. Пока группа выключена, обработчик сигнала не выполняется вовсе.",
+					"background-color": [
+						0.33,
+						0.73,
+						0.48,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 174298302356933,
+							"parameters": {
+								"tag": "\"cycPuls\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 262877407926953,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 404385575310184,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "cyclops",
+									"sid": 266024579895957,
+									"parameters": {
+										"instance-variable": "animPriority",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 105306146882157,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Локомоция: движется именно база циклопа.",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-moving",
+											"objectClass": "base",
+											"sid": 106746674587980,
+											"behaviorType": "mt"
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 590775931050068,
+											"parameters": {
+												"instance-variable": "state",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycface",
+											"sid": 425989703855369,
+											"parameters": [
+												"base.mt.MovingAngle",
+												"\"6\""
+											]
+										},
+										{
+											"callFunction": "cycanim",
+											"sid": 926361046935981,
+											"parameters": [
+												"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+												"0",
+												"\"beginning\""
+											]
+										}
+									],
+									"sid": 796686161592073
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 358135492168194
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cyclops",
+											"sid": 946381772339344,
+											"parameters": {
+												"instance-variable": "moveType",
+												"comparison": 0,
+												"value": "\"run\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 698287150470425,
+											"parameters": {
+												"instance-variable": "state",
+												"value": "\"stop\""
+											}
+										}
+									],
+									"sid": 574928382679964,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 514228166534778,
+													"parameters": {
+														"instance-variable": "cycTargUID",
+														"comparison": 4,
+														"value": "0"
+													}
+												},
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "tUnits",
+													"sid": 715978323009887,
+													"parameters": {
+														"unique-id": "aSco.cycTargUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 477955237775664,
+													"parameters": [
+														"angle(base.X,base.Y,tUnits.X,tUnits.Y)",
+														"\"6\""
+													]
+												}
+											],
+											"sid": 383156592144030
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 759132308628500
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 976637544764500,
+													"parameters": [
+														"aSco.cycFaceAngle",
+														"\"6\""
+													]
+												}
+											],
+											"sid": 231157480753291
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"callFunction": "cycanim",
+													"sid": 446255912454386,
+													"parameters": [
+														"\"run\" & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+														"0",
+														"\"current-frame\""
+													]
+												}
+											],
+											"sid": 226623135332812
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 264060764917993
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 183178863175678,
+											"parameters": {
+												"instance-variable": "state",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycface",
+											"sid": 912348689331115,
+											"parameters": [
+												"aSco.cycFaceAngle",
+												"\"8\""
+											]
+										},
+										{
+											"callFunction": "cycanim",
+											"sid": 747968592705014,
+											"parameters": [
+												"\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)",
+												"0",
+												"\"beginning\""
+											]
+										}
+									],
+									"sid": 758166907554310
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 873370357409334
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "cycSecond",
+			"description": "",
+			"isActiveOnStart": false,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "Второстепенные анимации. Группа включается решателем при cycAnimState <> \"main\". Правила прерывания живут в блоке самой анимации: grab, react, grabBit - не прерываются; energoYum - с кадра 7; idle, juggling - прерываются условием основной механики. Новая анимация = новый блок здесь, решатель не трогается.",
+					"background-color": [
+						0.33,
+						0.73,
+						0.48,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-signal",
+							"objectClass": "System",
+							"sid": 569748352623654,
+							"parameters": {
+								"tag": "\"cycPuls\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 645303215263190,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "Здесь живут ветки прерывания второстепенных анимаций. Пусто на шаге 1: react закрывается собственным On animation finished в cycAnim.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						}
+					]
+				}
+			],
+			"sid": 858923218837644
 		},
 		{
 			"eventType": "comment",
