@@ -1101,6 +1101,45 @@
 					"children": [
 						{
 							"eventType": "comment",
+							"text": "Основная механика выключается ДО первого пульса: cycAnimState уходит из main, решатель гасит cycMain. Углы больше не нужны.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 822846601322908,
+									"parameters": {
+										"instance-variable": "cycAnimState",
+										"value": "\"spawn\""
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 657054767989506,
+									"parameters": {
+										"instance-variable": "cycAnimLock",
+										"value": "true"
+									}
+								},
+								{
+									"callFunction": "cycAnimSolve",
+									"sid": 953966516526489
+								}
+							],
+							"sid": 845479281905028
+						},
+						{
+							"eventType": "comment",
 							"text": "определение стороны, в которую будет спрыгивать скомпи при превращении",
 							"background-color": [
 								0.7450980392156863,
@@ -1519,6 +1558,45 @@
 					"sid": 123256057211836,
 					"children": [
 						{
+							"eventType": "comment",
+							"text": "Конец превращения. Уводим в idle: main остаётся выключенной, анимацию выбирает cycSecond. Чтобы вместо idle сразу включилась основная механика - поставь \"main\" вместо \"idle\".",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 739595611451748,
+									"parameters": {
+										"instance-variable": "cycAnimLock",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 378041883442225,
+									"parameters": {
+										"instance-variable": "cycAnimState",
+										"value": "\"idle1\""
+									}
+								},
+								{
+									"callFunction": "cycAnimSolve",
+									"sid": 377515656145459
+								}
+							],
+							"sid": 282839664426720
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -1555,7 +1633,17 @@
 								{
 									"id": "set-animation",
 									"objectClass": "cyclops",
-									"sid": 268635711449744,
+									"sid": 490702486623438,
+									"parameters": {
+										"animation": "\"idle1\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "cyclops",
+									"sid": 697386608053951,
+									"disabled": true,
 									"parameters": {
 										"animation": "\"stop2\"",
 										"from": "beginning"
@@ -4304,6 +4392,92 @@
 								}
 							],
 							"sid": 533482039901715
+						},
+						{
+							"eventType": "comment",
+							"text": "Включение основной механики по внешней причине: движение, угроза, точка. Пока cycAnimLock поднят (spawn, grab, react, grabBit) - не включается ни при какой угрозе.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 296282014304918,
+									"parameters": {
+										"instance-variable": "cycAnimState",
+										"comparison": 1,
+										"value": "\"main\""
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 970847643146090,
+									"parameters": {
+										"instance-variable": "cycAnimLock"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 225508462339734,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 723239344507853,
+											"parameters": {
+												"instance-variable": "move"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 506776422000647,
+											"parameters": {
+												"instance-variable": "cycTargUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 959675119994636,
+											"parameters": {
+												"instance-variable": "cycGoPoint"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 388798878995585,
+											"parameters": {
+												"instance-variable": "cycAnimState",
+												"value": "\"main\""
+											}
+										},
+										{
+											"callFunction": "cycAnimSolve",
+											"sid": 582900400699482
+										}
+									],
+									"sid": 120595249174914,
+									"isOrBlock": true
+								}
+							]
 						},
 						{
 							"eventType": "comment",
@@ -9168,6 +9342,63 @@
 								0.38,
 								1
 							]
+						},
+						{
+							"eventType": "comment",
+							"text": "Пока cycAnimState = idle играет idle1. Любая внешняя причина переводит в main (13.3) и группа гаснет. Новая idle-анимация = новый блок здесь.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 318617851844287,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 730505061621920,
+									"parameters": {
+										"instance-variable": "cycAnimState",
+										"comparison": 0,
+										"value": "\"idle\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 383975344786858,
+									"parameters": {
+										"first-value": "cyclops.AnimationName",
+										"comparison": 1,
+										"second-value": "\"idle1\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "cyclops",
+									"sid": 847552625364858,
+									"parameters": {
+										"animation": "\"idle1\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 620607329013019
 						}
 					]
 				}
