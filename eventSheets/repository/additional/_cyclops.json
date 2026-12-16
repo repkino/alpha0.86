@@ -4459,6 +4459,16 @@
 									]
 								},
 								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА условий блока выдачи марша (внутри cyclopsPuls -> поведение при отсутствии целей -> else -> 'иначе продолжает путь к точке'). Был латч 'НЕ cGo' с мёртвым task<>\"pointGuard\"; стал сторож: заказ на точку есть, цели нет, циклоп не движется, не прыгает. Латч больше не нужен, поэтому потеря пути лечится автоматически на следующем пульсе.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
@@ -4473,6 +4483,32 @@
 											"parameters": {
 												"instance-variable": "cGoPoint"
 											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 967339744941929,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-moving",
+											"objectClass": "base",
+											"sid": 789335880579941,
+											"behaviorType": "mt",
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 143582938810529,
+											"parameters": {
+												"instance-variable": "jump"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -9533,6 +9569,229 @@
 					"sid": 262877407926953,
 					"children": [
 						{
+							"eventType": "comment",
+							"text": "ЗАМЕНА внешнего блока группы cycMain: убрано условие On signal base \"cycPuls\". Локомоция считается каждый тик, пока группа активна (её включает cycAnimSolve только при cAnimState=\"main\"). Это убирает запаздывание анимации до 0.3 с и 'задом наперёд' в начале движения: cycface пересчитывает зеркало каждый тик.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "cyclops",
+									"sid": 936793741253498,
+									"parameters": {
+										"instance-variable": "animPriority",
+										"comparison": 0,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 140384961852613,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Локомоция: движется именно база циклопа.",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-moving",
+											"objectClass": "base",
+											"sid": 470270415190797,
+											"behaviorType": "mt"
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 164827230110269,
+											"parameters": {
+												"instance-variable": "state",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycface",
+											"sid": 788101389907329,
+											"parameters": [
+												"base.mt.MovingAngle",
+												"\"6\""
+											]
+										},
+										{
+											"callFunction": "cycanim",
+											"sid": 269482456282663,
+											"parameters": [
+												"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+												"0",
+												"\"beginning\""
+											]
+										}
+									],
+									"sid": 926670163067331
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 371334743747673
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "cyclops",
+											"sid": 767837506048283,
+											"parameters": {
+												"instance-variable": "moveType",
+												"comparison": 0,
+												"value": "\"run\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 725839898697263,
+											"parameters": {
+												"instance-variable": "state",
+												"value": "\"stop\""
+											}
+										}
+									],
+									"sid": 497246242493374,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 978391474742866,
+													"parameters": {
+														"instance-variable": "cTargUID",
+														"comparison": 4,
+														"value": "0"
+													}
+												},
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "tUnits",
+													"sid": 239031753817422,
+													"parameters": {
+														"unique-id": "aSco.cTargUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 488553577284936,
+													"parameters": [
+														"angle(base.X,base.Y,tUnits.X,tUnits.Y)",
+														"\"6\""
+													]
+												}
+											],
+											"sid": 831786667851144
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 502363047487985
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 841034512213711,
+													"parameters": [
+														"aSco.cFaceAngle",
+														"\"6\""
+													]
+												}
+											],
+											"sid": 897043153936010
+										},
+										{
+											"eventType": "block",
+											"conditions": [],
+											"actions": [
+												{
+													"callFunction": "cycanim",
+													"sid": 250346037334335,
+													"parameters": [
+														"\"run\" & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+														"0",
+														"\"current-frame\""
+													]
+												}
+											],
+											"sid": 592512967156877
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 458713613890651
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 681753104491384,
+											"parameters": {
+												"instance-variable": "state",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycface",
+											"sid": 246258425595062,
+											"parameters": [
+												"aSco.cFaceAngle",
+												"\"8\""
+											]
+										},
+										{
+											"callFunction": "cycanim",
+											"sid": 804950901340292,
+											"parameters": [
+												"\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)",
+												"0",
+												"\"beginning\""
+											]
+										}
+									],
+									"sid": 216318510420794
+								}
+							]
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -9548,6 +9807,7 @@
 							],
 							"actions": [],
 							"sid": 105306146882157,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "comment",
@@ -9597,7 +9857,8 @@
 											]
 										}
 									],
-									"sid": 796686161592073
+									"sid": 796686161592073,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -9630,6 +9891,7 @@
 										}
 									],
 									"sid": 574928382679964,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -9663,7 +9925,8 @@
 													]
 												}
 											],
-											"sid": 383156592144030
+											"sid": 383156592144030,
+											"disabled": true
 										},
 										{
 											"eventType": "block",
@@ -9684,7 +9947,8 @@
 													]
 												}
 											],
-											"sid": 231157480753291
+											"sid": 231157480753291,
+											"disabled": true
 										},
 										{
 											"eventType": "block",
@@ -9700,7 +9964,8 @@
 													]
 												}
 											],
-											"sid": 226623135332812
+											"sid": 226623135332812,
+											"disabled": true
 										}
 									]
 								},
@@ -9741,7 +10006,8 @@
 											]
 										}
 									],
-									"sid": 758166907554310
+									"sid": 758166907554310,
+									"disabled": true
 								}
 							]
 						}
