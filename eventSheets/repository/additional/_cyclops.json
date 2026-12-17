@@ -8095,7 +8095,6 @@
 							"id": "compare-two-values",
 							"objectClass": "System",
 							"sid": 485865639825694,
-							"disabled": true,
 							"parameters": {
 								"first-value": "Functions.getIsoDist(base.X, base.Y, aSco.cWX, aSco.cWY)",
 								"comparison": 3,
@@ -8105,13 +8104,8 @@
 					],
 					"actions": [
 						{
-							"customAction": "cyclopsPuls",
-							"objectClass": "aSco",
-							"sid": 642909311361075,
-							"disabled": true,
-							"parameters": [
-								"0"
-							]
+							"callFunction": "cycpulsecheck",
+							"sid": 998979762242928
 						}
 					],
 					"sid": 202792501291961,
@@ -8170,6 +8164,16 @@
 					]
 				},
 				{
+					"eventType": "comment",
+					"text": "ЗАМЕНА функции cycpulsecheck целиком (сейчас отключена, дети тоже отключены). Единая точка входа после остановки движения. Фолбэк нужен потому, что тело BitCheck и тело cycCheck целиком обёрнуты в условия на tUnits: если ни один юнит не прошёл фильтр (нет терний вообще), пульс не случается, марш не переиздаётся, следование за Битом и idle не включаются. Маркер -2 в существующей aSco.cTargUID отличает 'проверка не отработала' от 'пульс уже был'.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
 					"functionName": "cycpulsecheck",
 					"functionDescription": "",
 					"functionCategory": "",
@@ -8190,13 +8194,22 @@
 							}
 						}
 					],
-					"actions": [],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 430740800467885,
+							"parameters": {
+								"instance-variable": "cTargUID",
+								"value": "-2"
+							}
+						}
+					],
 					"sid": 837501131883545,
-					"disabled": true,
 					"children": [
 						{
 							"eventType": "comment",
-							"text": "Режим охраны Бита: цели поставляет BitVision (группа активна), cycVision в это время погашен решателем.",
+							"text": "Режим охраны Бита: цели поставляет BitVision.",
 							"background-color": [
 								0.67,
 								0.98,
@@ -8210,7 +8223,7 @@
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "aSco",
-									"sid": 296183121391980,
+									"sid": 815086171852076,
 									"parameters": {
 										"instance-variable": "guardBit"
 									}
@@ -8219,15 +8232,14 @@
 							"actions": [
 								{
 									"callFunction": "BitCheck",
-									"sid": 563252369807324
+									"sid": 443689226539218
 								}
 							],
-							"sid": 190516210258200,
-							"disabled": true
+							"sid": 811071496529110
 						},
 						{
 							"eventType": "comment",
-							"text": "Режим warlord / вне радиуса близости: основное зрение - циклопа, зрение Бита цели не поставляет.",
+							"text": "Марш: цели поставляет собственное зрение циклопа.",
 							"background-color": [
 								0.67,
 								0.98,
@@ -8241,17 +8253,52 @@
 								{
 									"id": "else",
 									"objectClass": "System",
-									"sid": 512003119993615
+									"sid": 986215796354456
 								}
 							],
 							"actions": [
 								{
 									"callFunction": "cycCheck",
-									"sid": 421094471926746
+									"sid": 584113069735542
 								}
 							],
-							"sid": 895308698717360,
-							"disabled": true
+							"sid": 328389071418946
+						},
+						{
+							"eventType": "comment",
+							"text": "Фолбэк: проверка не отработала - выдаём пустой пульс, чтобы сработали переиздача марша, следование за Битом и idle.",
+							"background-color": [
+								0.67,
+								0.98,
+								0.79,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 983853172796546,
+									"parameters": {
+										"instance-variable": "cTargUID",
+										"comparison": 0,
+										"value": "-2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"customAction": "cyclopsPuls",
+									"objectClass": "aSco",
+									"sid": 269677546561768,
+									"parameters": [
+										"-1"
+									]
+								}
+							],
+							"sid": 121282186340372
 						}
 					]
 				},
