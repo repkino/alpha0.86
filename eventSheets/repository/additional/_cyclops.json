@@ -4630,6 +4630,69 @@
 						},
 						{
 							"eventType": "comment",
+							"text": "Немедленное назначение взгляда и локомоции в тике выдачи приказа. MovingAngle в этом тике ещё старый, поэтому берём угол на цель, как это уже сделано в goToPoint и cycGoSfer. Убирает показ прошлой стороны и прошлого зеркала на старте после сферы и idle.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"bookmark": true,
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 616352764208225,
+									"parameters": {
+										"variable": "uid",
+										"comparison": 1,
+										"value": "-1"
+									}
+								},
+								{
+									"id": "pick-by-unique-id",
+									"objectClass": "tUnits",
+									"sid": 142174646939505,
+									"parameters": {
+										"unique-id": "uid"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 407099578522583,
+									"parameters": {
+										"instance-variable": "jump"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "cycface",
+									"sid": 858876786302804,
+									"parameters": [
+										"angle(base.X,base.Y,tUnits.X,tUnits.Y)",
+										"\"6\""
+									]
+								},
+								{
+									"callFunction": "cycanim",
+									"sid": 114225859772319,
+									"parameters": [
+										"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+										"0",
+										"\"beginning\""
+									]
+								}
+							],
+							"sid": 418677190905222
+						},
+						{
+							"eventType": "comment",
 							"text": "поведение при отсутствии целей",
 							"background-color": [
 								0.7450980392156863,
@@ -4802,7 +4865,7 @@
 								},
 								{
 									"eventType": "comment",
-									"text": "если охраняет Бита следует за ним, если Бит движется",
+									"text": "следование за Битом: направление и кадр ставятся сразу по вектору на точку сопровождения, не по MovingAngle прошлого тика.",
 									"background-color": [
 										0.7450980392156863,
 										0.8196078431372549,
@@ -4816,12 +4879,12 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 256611117273459
+											"sid": 788377396784692
 										},
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "aSco",
-											"sid": 564695350354929,
+											"sid": 653959105016163,
 											"parameters": {
 												"instance-variable": "guardBit"
 											}
@@ -4829,7 +4892,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 527095146440569,
+											"sid": 631381821084132,
 											"parameters": {
 												"instance-variable": "cDistBit",
 												"comparison": 4,
@@ -4839,7 +4902,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "aSco",
-											"sid": 513930018296659,
+											"sid": 265509422196303,
 											"parameters": {
 												"instance-variable": "cGoPoint"
 											},
@@ -4848,7 +4911,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "basis",
-											"sid": 885700936253128,
+											"sid": 424198448564678,
 											"parameters": {
 												"instance-variable": "move"
 											}
@@ -4858,7 +4921,7 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 737025964409212,
+											"sid": 333110649245346,
 											"parameters": {
 												"instance-variable": "cState",
 												"value": "\"idle\""
@@ -4866,7 +4929,7 @@
 										},
 										{
 											"callFunction": "pfmt",
-											"sid": 275578371464658,
+											"sid": 877655547224850,
 											"parameters": [
 												"base.UID",
 												"\"cyclops\"",
@@ -4880,9 +4943,26 @@
 												"aSco.cBitDelta+random(-60,60)",
 												"300"
 											]
+										},
+										{
+											"callFunction": "cycface",
+											"sid": 212679583025591,
+											"parameters": [
+												"angle(base.X,base.Y,senseDist.X,senseDist.Y)",
+												"\"6\""
+											]
+										},
+										{
+											"callFunction": "cycanim",
+											"sid": 533223769230922,
+											"parameters": [
+												"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+												"0",
+												"\"beginning\""
+											]
 										}
 									],
-									"sid": 712611426420651
+									"sid": 748561186457458
 								},
 								{
 									"eventType": "comment",
@@ -4896,7 +4976,7 @@
 								},
 								{
 									"eventType": "comment",
-									"text": "развлекается без дела. Гейт входа по cState - иначе start-timer перевзводится каждым пульсом и таймер не срабатывает никогда. Чистим маркеры сферы и цели, снимаем владение анимацией, гасим инерцию и уводим решатель в idle.",
+									"text": "развлекается без дела. Гейт по cState не даёт перевзводить таймер каждым пульсом. Сбросы cGo/warlord/cGuardPoint страхуют защёлки марша, state приводит конвенцию к хитам и cycAnim.",
 									"background-color": [
 										0.7450980392156863,
 										0.8196078431372549,
@@ -4910,12 +4990,12 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 182438036882706
+											"sid": 972633116533306
 										},
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "basis",
-											"sid": 230460527820635,
+											"sid": 235563420238385,
 											"parameters": {
 												"instance-variable": "move"
 											},
@@ -4924,7 +5004,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "aSco",
-											"sid": 970982936319196,
+											"sid": 748939176032271,
 											"parameters": {
 												"instance-variable": "cGoPoint"
 											},
@@ -4933,7 +5013,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "aSco",
-											"sid": 993187966580982,
+											"sid": 222383509365484,
 											"parameters": {
 												"instance-variable": "cAnimLock"
 											},
@@ -4942,7 +5022,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 565545309797964,
+											"sid": 306153339552025,
 											"parameters": {
 												"instance-variable": "cState",
 												"comparison": 1,
@@ -4954,13 +5034,13 @@
 										{
 											"id": "stop",
 											"objectClass": "base",
-											"sid": 689641606408970,
+											"sid": 766891181343570,
 											"behaviorType": "mt"
 										},
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 374401416504337,
+											"sid": 783648922938118,
 											"parameters": {
 												"instance-variable": "cSferUID",
 												"value": "-1"
@@ -4969,7 +5049,7 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 259420008501908,
+											"sid": 518265947985898,
 											"parameters": {
 												"instance-variable": "cSferX",
 												"value": "0"
@@ -4978,7 +5058,7 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 999662420792044,
+											"sid": 103892540004223,
 											"parameters": {
 												"instance-variable": "cSferY",
 												"value": "0"
@@ -4987,7 +5067,7 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 883676445387462,
+											"sid": 162380929713649,
 											"parameters": {
 												"instance-variable": "cTargUID",
 												"value": "-1"
@@ -4996,16 +5076,52 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 927545773513092,
+											"sid": 223248159495725,
 											"parameters": {
 												"instance-variable": "cTargDist",
 												"value": "10000"
 											}
 										},
 										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 936700704149732,
+											"parameters": {
+												"instance-variable": "cGo",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 104995995740070,
+											"parameters": {
+												"instance-variable": "warlord",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 415445028589224,
+											"parameters": {
+												"instance-variable": "cGuardPoint",
+												"value": "false"
+											}
+										},
+										{
 											"id": "set-instvar-value",
 											"objectClass": "cyclops",
-											"sid": 186381798317118,
+											"sid": 601455392231730,
+											"parameters": {
+												"instance-variable": "state",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 641312637493927,
 											"parameters": {
 												"instance-variable": "animPriority",
 												"value": "0"
@@ -5014,7 +5130,7 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 229405953251925,
+											"sid": 861665720233857,
 											"parameters": {
 												"instance-variable": "cState",
 												"value": "\"idle\""
@@ -5023,7 +5139,7 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 364536893270667,
+											"sid": 235746517707750,
 											"parameters": {
 												"instance-variable": "cAnimState",
 												"value": "\"idle\""
@@ -5032,7 +5148,7 @@
 										{
 											"id": "start-timer",
 											"objectClass": "cyclops",
-											"sid": 917012285389590,
+											"sid": 275309685770443,
 											"behaviorType": "Timer",
 											"parameters": {
 												"duration": "random(2,4)",
@@ -5042,18 +5158,18 @@
 										},
 										{
 											"callFunction": "cycAnimSolve",
-											"sid": 919345991248198
+											"sid": 492666947466526
 										},
 										{
 											"id": "instance-signal",
 											"objectClass": "base",
-											"sid": 576101692130918,
+											"sid": 375045228337154,
 											"parameters": {
 												"tag": "\"cycPuls\""
 											}
 										}
 									],
-									"sid": 243395229492795
+									"sid": 733940219626347
 								},
 								{
 									"eventType": "comment",
@@ -8917,7 +9033,7 @@
 				},
 				{
 					"eventType": "comment",
-					"text": "ЗАМЕНА обработчика 'On animation finished cyclops grab'. Разрушение сферы вынесено в дочерний блок с условием loop: если Бит успел навестись или начать забор, сфера играет open/ballUp и циклоп её не трогает. Цепочка grabEnergo ставится независимо - FSM не должен останавливаться.",
+					"text": "Разрушение сферы вынесено в дочерний блок с условием loop: если Бит успел навестись или начать забор, сфера играет open/ballUp и циклоп её не трогает. Цепочка grabEnergo ставится независимо - FSM не должен останавливаться.",
 					"background-color": [
 						0.49,
 						0.7,
@@ -8931,17 +9047,9 @@
 						{
 							"id": "on-animation-finished",
 							"objectClass": "cyclops",
-							"sid": 215419337761359,
+							"sid": 153146896301866,
 							"parameters": {
 								"animation": "\"grab\""
-							}
-						},
-						{
-							"id": "pick-by-unique-id",
-							"objectClass": "ioEnergo",
-							"sid": 195154008949453,
-							"parameters": {
-								"unique-id": "aSco.cSferUID"
 							}
 						}
 					],
@@ -8949,7 +9057,7 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "cyclops",
-							"sid": 302603100051070,
+							"sid": 566530730333260,
 							"parameters": {
 								"instance-variable": "animPriority",
 								"value": "3"
@@ -8958,14 +9066,14 @@
 						{
 							"id": "set-animation",
 							"objectClass": "cyclops",
-							"sid": 760707009408427,
+							"sid": 973291158120037,
 							"parameters": {
 								"animation": "\"grabEnergo\"",
 								"from": "beginning"
 							}
 						}
 					],
-					"sid": 615886516085639,
+					"sid": 560194026123285,
 					"children": [
 						{
 							"eventType": "comment",
@@ -8981,9 +9089,17 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "pick-by-unique-id",
+									"objectClass": "ioEnergo",
+									"sid": 304699528184171,
+									"parameters": {
+										"unique-id": "aSco.cSferUID"
+									}
+								},
+								{
 									"id": "is-animation-playing",
 									"objectClass": "ioEnergo",
-									"sid": 498250582410877,
+									"sid": 398078092541086,
 									"parameters": {
 										"animation": "\"loop\""
 									}
@@ -8993,14 +9109,14 @@
 								{
 									"id": "set-animation",
 									"objectClass": "ioEnergo",
-									"sid": 820519576642138,
+									"sid": 151669760458912,
 									"parameters": {
 										"animation": "\"destroy\"",
 										"from": "beginning"
 									}
 								}
 							],
-							"sid": 790393361646890
+							"sid": 837806296714169
 						}
 					]
 				},
