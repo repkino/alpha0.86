@@ -4895,46 +4895,165 @@
 									]
 								},
 								{
+									"eventType": "comment",
+									"text": "развлекается без дела. Гейт входа по cState - иначе start-timer перевзводится каждым пульсом и таймер не срабатывает никогда. Чистим маркеры сферы и цели, снимаем владение анимацией, гасим инерцию и уводим решатель в idle.",
+									"background-color": [
+										0.7450980392156863,
+										0.8196078431372549,
+										0.996078431372549,
+										1
+									]
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 586138671626548
+											"sid": 182438036882706
 										},
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "basis",
-											"sid": 148944244168331,
+											"sid": 230460527820635,
 											"parameters": {
 												"instance-variable": "move"
 											},
 											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 970982936319196,
+											"parameters": {
+												"instance-variable": "cGoPoint"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 993187966580982,
+											"parameters": {
+												"instance-variable": "cAnimLock"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 565545309797964,
+											"parameters": {
+												"instance-variable": "cState",
+												"comparison": 1,
+												"value": "\"idle\""
+											}
 										}
 									],
 									"actions": [
 										{
+											"id": "stop",
+											"objectClass": "base",
+											"sid": 689641606408970,
+											"behaviorType": "mt"
+										},
+										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 283739251425488,
+											"sid": 374401416504337,
+											"parameters": {
+												"instance-variable": "cSferUID",
+												"value": "-1"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 259420008501908,
+											"parameters": {
+												"instance-variable": "cSferX",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 999662420792044,
+											"parameters": {
+												"instance-variable": "cSferY",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 883676445387462,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"value": "-1"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 927545773513092,
+											"parameters": {
+												"instance-variable": "cTargDist",
+												"value": "10000"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 186381798317118,
+											"parameters": {
+												"instance-variable": "animPriority",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 229405953251925,
 											"parameters": {
 												"instance-variable": "cState",
 												"value": "\"idle\""
 											}
 										},
 										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 364536893270667,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"value": "\"idle\""
+											}
+										},
+										{
 											"id": "start-timer",
 											"objectClass": "cyclops",
-											"sid": 850264129114867,
+											"sid": 917012285389590,
 											"behaviorType": "Timer",
 											"parameters": {
 												"duration": "random(2,4)",
 												"type": "once",
 												"tag": "\"idleCyc\""
 											}
+										},
+										{
+											"callFunction": "cycAnimSolve",
+											"sid": 919345991248198
+										},
+										{
+											"id": "instance-signal",
+											"objectClass": "base",
+											"sid": 576101692130918,
+											"parameters": {
+												"tag": "\"cycPuls\""
+											}
 										}
 									],
-									"sid": 569850694578828
+									"sid": 243395229492795
 								},
 								{
 									"eventType": "comment",
@@ -5623,6 +5742,22 @@
 								"instance-variable": "cAnimState",
 								"value": "\"idle\""
 							}
+						},
+						{
+							"id": "start-timer",
+							"objectClass": "cyclops",
+							"sid": 966433333725738,
+							"disabled": true,
+							"behaviorType": "Timer",
+							"parameters": {
+								"duration": "random(2,4)",
+								"type": "once",
+								"tag": "\"idleCyc\""
+							}
+						},
+						{
+							"callFunction": "cycAnimSolve",
+							"sid": 448229105821659
 						}
 					],
 					"sid": 728921355549181
@@ -10815,50 +10950,61 @@
 					"sid": 645303215263190,
 					"children": [
 						{
+							"eventType": "comment",
+							"text": "idle1 - второстепенная анимация покоя. Гард по animPriority=0: не перебиваем jump и FSM. Группа cycSecond активна только при cAnimState <> main, конфликта с локомоцией нет.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "aSco",
-									"sid": 730505061621920,
+									"sid": 145320555342635,
 									"parameters": {
 										"instance-variable": "cAnimState",
 										"comparison": 0,
 										"value": "\"idle\""
 									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "cyclops",
+									"sid": 755977493264413,
+									"parameters": {
+										"instance-variable": "animPriority",
+										"comparison": 0,
+										"value": "0"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 761038129943072,
+									"parameters": {
+										"first-value": "cyclops.AnimationName",
+										"comparison": 1,
+										"second-value": "\"idle1\""
+									}
 								}
 							],
-							"actions": [],
-							"sid": 620607329013019,
-							"children": [
+							"actions": [
 								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-two-values",
-											"objectClass": "System",
-											"sid": 859629002371923,
-											"parameters": {
-												"first-value": "cyclops.AnimationName",
-												"comparison": 1,
-												"second-value": "\"idle1\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-animation",
-											"objectClass": "cyclops",
-											"sid": 686421915495850,
-											"parameters": {
-												"animation": "\"idle1\"",
-												"from": "beginning"
-											}
-										}
-									],
-									"sid": 353872602719516
+									"id": "set-animation",
+									"objectClass": "cyclops",
+									"sid": 736533884791332,
+									"parameters": {
+										"animation": "\"idle1\"",
+										"from": "beginning"
+									}
 								}
-							]
+							],
+							"sid": 691586977715136
 						}
 					]
 				}
