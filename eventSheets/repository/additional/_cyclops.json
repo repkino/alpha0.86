@@ -5049,6 +5049,16 @@
 												"comparison": 1,
 												"value": "\"idle\""
 											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 723797210390763,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
 										}
 									],
 									"actions": [
@@ -10698,12 +10708,22 @@
 									]
 								},
 								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА внутренностей блока is-moving в cycMain, ветка animPriority=0. Источник угла - желаемая точка/цель/Бит, а не mt.MovingAngle: в первый тик after cycGoSfer MovingAngle ещё старый и затирает верное лицо в 0.",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
 											"id": "is-moving",
 											"objectClass": "base",
-											"sid": 470270415190797,
+											"sid": 129800810758444,
 											"behaviorType": "mt"
 										}
 									],
@@ -10711,31 +10731,131 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "cyclops",
-											"sid": 164827230110269,
+											"sid": 568810970163164,
 											"parameters": {
 												"instance-variable": "state",
 												"value": "\"walk\""
 											}
-										},
-										{
-											"callFunction": "cycface",
-											"sid": 788101389907329,
-											"parameters": [
-												"base.mt.MovingAngle",
-												"\"6\""
-											]
-										},
-										{
-											"callFunction": "cycanim",
-											"sid": 269482456282663,
-											"parameters": [
-												"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
-												"0",
-												"\"beginning\""
-											]
 										}
 									],
-									"sid": 926670163067331
+									"sid": 646404687975758,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "aSco",
+													"sid": 977130896330639,
+													"parameters": {
+														"instance-variable": "cGoPoint"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 688067640508744,
+													"parameters": [
+														"angle(base.X,base.Y,aSco.cWX,aSco.cWY)",
+														"\"6\""
+													]
+												},
+												{
+													"callFunction": "cycanim",
+													"sid": 450996025319488,
+													"parameters": [
+														"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+														"0",
+														"\"beginning\""
+													]
+												}
+											],
+											"sid": 365061832911325
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "aSco",
+													"sid": 640031071503437,
+													"parameters": {
+														"instance-variable": "cGoPoint"
+													},
+													"isInverted": true
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 598726708583816,
+													"parameters": {
+														"instance-variable": "cTargUID",
+														"comparison": 4,
+														"value": "0"
+													}
+												},
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "tUnits",
+													"sid": 452981779446540,
+													"parameters": {
+														"unique-id": "aSco.cTargUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 387068511112202,
+													"parameters": [
+														"angle(base.X,base.Y,tUnits.X,tUnits.Y)",
+														"\"6\""
+													]
+												},
+												{
+													"callFunction": "cycanim",
+													"sid": 668515911818673,
+													"parameters": [
+														"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+														"0",
+														"\"beginning\""
+													]
+												}
+											],
+											"sid": 801336036723787
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 334855846162321
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 767568750027155,
+													"parameters": [
+														"angle(base.X,base.Y,senseDist.X,senseDist.Y)",
+														"\"6\""
+													]
+												},
+												{
+													"callFunction": "cycanim",
+													"sid": 602562629637960,
+													"parameters": [
+														"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+														"0",
+														"\"beginning\""
+													]
+												}
+											],
+											"sid": 185610602991826
+										}
+									]
 								},
 								{
 									"eventType": "block",
@@ -10743,12 +10863,12 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 371334743747673
+											"sid": 309982856863287
 										},
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "cyclops",
-											"sid": 767837506048283,
+											"sid": 848904983483973,
 											"parameters": {
 												"instance-variable": "moveType",
 												"comparison": 0,
@@ -10760,14 +10880,14 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "cyclops",
-											"sid": 725839898697263,
+											"sid": 827139156211971,
 											"parameters": {
 												"instance-variable": "state",
 												"value": "\"stop\""
 											}
 										}
 									],
-									"sid": 497246242493374,
+									"sid": 309337531943053,
 									"children": [
 										{
 											"eventType": "block",
@@ -10775,7 +10895,7 @@
 												{
 													"id": "compare-instance-variable",
 													"objectClass": "aSco",
-													"sid": 978391474742866,
+													"sid": 453239450386991,
 													"parameters": {
 														"instance-variable": "cTargUID",
 														"comparison": 4,
@@ -10785,7 +10905,7 @@
 												{
 													"id": "pick-by-unique-id",
 													"objectClass": "tUnits",
-													"sid": 239031753817422,
+													"sid": 574698387539639,
 													"parameters": {
 														"unique-id": "aSco.cTargUID"
 													}
@@ -10794,14 +10914,14 @@
 											"actions": [
 												{
 													"callFunction": "cycface",
-													"sid": 488553577284936,
+													"sid": 444684685332520,
 													"parameters": [
 														"angle(base.X,base.Y,tUnits.X,tUnits.Y)",
 														"\"6\""
 													]
 												}
 											],
-											"sid": 831786667851144
+											"sid": 968006975311375
 										},
 										{
 											"eventType": "block",
@@ -10809,20 +10929,20 @@
 												{
 													"id": "else",
 													"objectClass": "System",
-													"sid": 502363047487985
+													"sid": 789983578823062
 												}
 											],
 											"actions": [
 												{
 													"callFunction": "cycface",
-													"sid": 841034512213711,
+													"sid": 131302014855734,
 													"parameters": [
 														"aSco.cFaceAngle",
 														"\"6\""
 													]
 												}
 											],
-											"sid": 897043153936010
+											"sid": 814721921084716
 										},
 										{
 											"eventType": "block",
@@ -10830,7 +10950,7 @@
 											"actions": [
 												{
 													"callFunction": "cycanim",
-													"sid": 250346037334335,
+													"sid": 267145745997764,
 													"parameters": [
 														"\"run\" & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
 														"0",
@@ -10838,7 +10958,7 @@
 													]
 												}
 											],
-											"sid": 592512967156877
+											"sid": 152864440780424
 										}
 									]
 								},
