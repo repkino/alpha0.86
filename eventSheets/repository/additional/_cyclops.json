@@ -698,6 +698,15 @@
 																	"parameters": {
 																		"instance-variable": "cNoEnemy"
 																	}
+																},
+																{
+																	"id": "is-boolean-instance-variable-set",
+																	"objectClass": "aSco",
+																	"sid": 319306373363196,
+																	"parameters": {
+																		"instance-variable": "cAnimLock"
+																	},
+																	"isInverted": true
 																}
 															],
 															"actions": [
@@ -855,6 +864,15 @@
 																	"parameters": {
 																		"instance-variable": "cNoEnemy"
 																	}
+																},
+																{
+																	"id": "is-boolean-instance-variable-set",
+																	"objectClass": "aSco",
+																	"sid": 447218758090569,
+																	"parameters": {
+																		"instance-variable": "cAnimLock"
+																	},
+																	"isInverted": true
 																}
 															],
 															"actions": [
@@ -3143,6 +3161,7 @@
 																}
 															],
 															"sid": 182503366425922,
+															"disabled": true,
 															"children": [
 																{
 																	"eventType": "block",
@@ -3167,7 +3186,6 @@
 																		}
 																	],
 																	"sid": 999285487115907,
-																	"disabled": true,
 																	"children": [
 																		{
 																			"eventType": "block",
@@ -3192,12 +3210,64 @@
 																					}
 																				}
 																			],
-																			"sid": 160179203037610,
-																			"disabled": true
+																			"sid": 160179203037610
 																		}
 																	]
 																}
 															]
+														},
+														{
+															"eventType": "comment",
+															"text": "ЗАМЕНА 6. Гейт jump-реакции в cycCheck. Прямой set-animation jump блокируется, пока cAnimLock.",
+															"background-color": [
+																0.49,
+																0.7,
+																0.38,
+																1
+															]
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "is-boolean-instance-variable-set",
+																	"objectClass": "aSco",
+																	"sid": 107436219034653,
+																	"parameters": {
+																		"instance-variable": "cNoEnemy"
+																	}
+																},
+																{
+																	"id": "is-boolean-instance-variable-set",
+																	"objectClass": "aSco",
+																	"sid": 712515599624730,
+																	"parameters": {
+																		"instance-variable": "cAnimLock"
+																	},
+																	"isInverted": true
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-animation",
+																	"objectClass": "cyclops",
+																	"sid": 401766060731563,
+																	"parameters": {
+																		"animation": "\"jump\"",
+																		"from": "beginning"
+																	}
+																},
+																{
+																	"id": "set-boolean-instvar",
+																	"objectClass": "aSco",
+																	"sid": 996894066401074,
+																	"parameters": {
+																		"instance-variable": "cNoEnemy",
+																		"value": "false"
+																	}
+																}
+															],
+															"sid": 470708222370507
 														},
 														{
 															"eventType": "comment",
@@ -4280,7 +4350,149 @@
 											}
 										}
 									],
-									"sid": 525129773469523
+									"sid": 525129773469523,
+									"disabled": true
+								},
+								{
+									"bookmark": true,
+									"eventType": "comment",
+									"text": "ЗАМЕНА 3/3. Блок 'Внутри радиуса близости к Биту' (Решатель режима cyclopsPuls). Добавлено cAnimState != sfer, чтобы во время FSM захвата решатель не переключал guardBit/BitVision.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"bookmark": true,
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 553911894377181,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 555719001726909,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 3,
+												"value": "aSco.cGuardDist"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 442596640469990,
+											"parameters": {
+												"instance-variable": "cGoPoint"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 702949089266849,
+											"parameters": {
+												"instance-variable": "guardBit",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 262600593216319,
+											"parameters": {
+												"group-name": "\"BitVision\"",
+												"state": "activated"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 736489634976958,
+											"parameters": {
+												"group-name": "\"cycVision\"",
+												"state": "deactivated"
+											}
+										}
+									],
+									"sid": 579444816139162,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА 2. Решатель режима, блок 'Внутри радиуса близости к Биту'. Убрать условие cAnimState != sfer (вернуть как было).",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 749013681326087,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 3,
+												"value": "aSco.cGuardDist"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 811541047142994,
+											"parameters": {
+												"instance-variable": "cGoPoint"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 783584062013566,
+											"parameters": {
+												"instance-variable": "guardBit",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 469417292978606,
+											"parameters": {
+												"group-name": "\"BitVision\"",
+												"state": "activated"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 727159373070220,
+											"parameters": {
+												"group-name": "\"cycVision\"",
+												"state": "deactivated"
+											}
+										}
+									],
+									"sid": 342351952316967
 								},
 								{
 									"eventType": "comment",
@@ -4566,6 +4778,71 @@
 									]
 								},
 								{
+									"bookmark": true,
+									"eventType": "comment",
+									"text": "ДОБАВИТЬ 2/3. Внутрь блока 'При наличии целей' (cyclopsPuls, ветка uid > -1) вставить этот блок дочерним. Срабатывает только во время energoYum и снимает FSM-замок, чтобы циклоп штатно побежал к врагам.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"bookmark": true,
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 571697783442648,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"comparison": 0,
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "cyclops",
+											"sid": 458343140293917,
+											"parameters": {
+												"animation": "\"energoYum\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 965841452076713,
+											"parameters": {
+												"instance-variable": "cAnimLock",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 725448103736704,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"value": "\"main\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 126471018781969,
+											"parameters": {
+												"instance-variable": "animPriority",
+												"value": "0"
+											}
+										}
+									],
+									"sid": 439435068955932
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
@@ -4802,7 +5079,149 @@
 											"sid": 962676740296226
 										}
 									],
-									"sid": 950336531418686
+									"sid": 950336531418686,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА 3. Блок 'Сбор ядер'. Добавлено cAnimState != sfer, чтобы во время FSM циклоп не ушёл за новой сферой.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 506624114437937,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 322788338288795,
+											"parameters": {
+												"instance-variable": "energo",
+												"comparison": 2,
+												"value": "800"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 212826887062521,
+											"parameters": {
+												"instance-variable": "cSferUID",
+												"comparison": 2,
+												"value": "1"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 831535494351422,
+											"parameters": {
+												"instance-variable": "cGoPoint"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 291818684105684,
+											"parameters": {
+												"instance-variable": "guardBit"
+											}
+										},
+										{
+											"id": "is-animation-playing",
+											"objectClass": "ioEnergo",
+											"sid": 631373662858227,
+											"parameters": {
+												"animation": "\"loop\""
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "ioEnergo",
+											"sid": 482666179818090,
+											"parameters": {
+												"instance-variable": "on"
+											}
+										},
+										{
+											"id": "pick-nearestfurthest",
+											"objectClass": "ioEnergo",
+											"sid": 213867303147722,
+											"parameters": {
+												"which": "nearest",
+												"x": "base.X",
+												"y": "base.Y"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 192860636455355,
+											"parameters": {
+												"first-value": "Functions.getIsoDist(base.X,base.Y,ioEnergo.X,ioEnergo.Y)",
+												"comparison": 2,
+												"second-value": "aSco.cGuardDist"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 409481649325528,
+											"parameters": {
+												"instance-variable": "cSferUID",
+												"value": "ioEnergo.UID"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 789342552592379,
+											"parameters": {
+												"instance-variable": "cSferX",
+												"value": "ioEnergo.X"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 905087259549724,
+											"parameters": {
+												"instance-variable": "cSferY",
+												"value": "ioEnergo.Y"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 384096195694057,
+											"parameters": {
+												"instance-variable": "cSide",
+												"value": "ioEnergo.X > base.X ? \"L\" : \"R\""
+											}
+										},
+										{
+											"callFunction": "cycGoSfer",
+											"sid": 294068569112718
+										}
+									],
+									"sid": 854011376583075
 								},
 								{
 									"eventType": "comment",
@@ -4886,7 +5305,102 @@
 											]
 										}
 									],
-									"sid": 712611426420651
+									"sid": 712611426420651,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА 4. Блок 'если охраняет Бита следует за ним, если Бит движется'. Добавлено cAnimState != sfer.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 200907214494306
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 238713638457694,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 178825126275026,
+											"parameters": {
+												"instance-variable": "guardBit"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 931669521472093,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 4,
+												"value": "Self.cFollowDist"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 572062074842980,
+											"parameters": {
+												"instance-variable": "cGoPoint"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "basis",
+											"sid": 262747804477842,
+											"parameters": {
+												"instance-variable": "move"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 261004104892071,
+											"parameters": {
+												"instance-variable": "cState",
+												"value": "\"idle\""
+											}
+										},
+										{
+											"callFunction": "pfmt",
+											"sid": 156438866346415,
+											"parameters": [
+												"base.UID",
+												"\"cyclops\"",
+												"senseDist.X",
+												"senseDist.Y",
+												"1",
+												"1",
+												"1",
+												"\"zero\"",
+												"-1",
+												"aSco.cBitDelta+random(-60,60)",
+												"300"
+											]
+										}
+									],
+									"sid": 107942943293148
 								},
 								{
 									"eventType": "comment",
@@ -4987,7 +5501,119 @@
 											]
 										}
 									],
-									"sid": 748561186457458
+									"sid": 748561186457458,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА 5. Блок 'следование за Битом: направление и кадр...'. Добавлено cAnimState != sfer.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 248603874185713
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 415030824926080,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 963315434663488,
+											"parameters": {
+												"instance-variable": "guardBit"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 493419259204186,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 4,
+												"value": "Self.cFollowDist"
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 898054988180667,
+											"parameters": {
+												"instance-variable": "cGoPoint"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "basis",
+											"sid": 494795256298770,
+											"parameters": {
+												"instance-variable": "move"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 822054198363937,
+											"parameters": {
+												"instance-variable": "cState",
+												"value": "\"idle\""
+											}
+										},
+										{
+											"callFunction": "pfmt",
+											"sid": 670823642045213,
+											"parameters": [
+												"base.UID",
+												"\"cyclops\"",
+												"senseDist.X",
+												"senseDist.Y",
+												"1",
+												"1",
+												"1",
+												"\"zero\"",
+												"-1",
+												"aSco.cBitDelta+random(-60,60)",
+												"300"
+											]
+										},
+										{
+											"callFunction": "cycface",
+											"sid": 469402623894852,
+											"parameters": [
+												"angle(base.X,base.Y,senseDist.X,senseDist.Y)",
+												"\"6\""
+											]
+										},
+										{
+											"callFunction": "cycanim",
+											"sid": 842389139828538,
+											"parameters": [
+												"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+												"0",
+												"\"beginning\""
+											]
+										}
+									],
+									"sid": 676024695207096
 								},
 								{
 									"eventType": "comment",
@@ -7931,7 +8557,243 @@
 									}
 								}
 							],
-							"sid": 568747184264028
+							"sid": 568747184264028,
+							"disabled": true
+						},
+						{
+							"bookmark": true,
+							"eventType": "comment",
+							"text": "ЗАМЕНА 1/3. Блок 'Оплата ядра на опорном кадре energoYum' (в on-animation-frame-changed, сразу после блока 'энергозатраты при ускорении'). FSM больше не разблокируется на 9 кадре: cAnimLock=true, animPriority=3, cAnimState=sfer держатся до конца energoYum. cycVision включается здесь же для отлова врагов в промежуточном режиме.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"bookmark": true,
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 283319416306404
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "cyclops",
+									"sid": 358059654291126,
+									"parameters": {
+										"animation": "\"energoYum\""
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "cyclops",
+									"sid": 729943513094627,
+									"parameters": {
+										"comparison": 0,
+										"number": "9"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 782268284076869,
+									"parameters": {
+										"instance-variable": "cSferUID",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-instvar",
+									"objectClass": "aSco",
+									"sid": 415073452365336,
+									"parameters": {
+										"instance-variable": "energo",
+										"value": "obj.energoBall"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 605184357531091,
+									"parameters": {
+										"instance-variable": "cSferUID",
+										"value": "-1"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 200949294620049,
+									"parameters": {
+										"group-name": "\"cycVision\"",
+										"state": "activated"
+									}
+								}
+							],
+							"sid": 126164137436276,
+							"disabled": true
+						},
+						{
+							"eventType": "comment",
+							"text": "ЗАМЕНА 1. Блок 'Оплата ядра на опорном кадре energoYum' (on-animation-frame-changed, после 'энергозатраты при ускорении'). Замок НЕ снимается. Зрение включается по близости и сразу вызывается проверка.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 986868342304120
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "cyclops",
+									"sid": 498629315831607,
+									"parameters": {
+										"animation": "\"energoYum\""
+									}
+								},
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "cyclops",
+									"sid": 216022225848393,
+									"parameters": {
+										"comparison": 0,
+										"number": "9"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 297897638223440,
+									"parameters": {
+										"instance-variable": "cSferUID",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-instvar",
+									"objectClass": "aSco",
+									"sid": 592801973398442,
+									"parameters": {
+										"instance-variable": "energo",
+										"value": "obj.energoBall"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 924864731805416,
+									"parameters": {
+										"instance-variable": "cSferUID",
+										"value": "-1"
+									}
+								}
+							],
+							"sid": 649948111493585,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Близко к Биту - охрана: зрение Бита. Далеко - warlord: собственное зрение циклопа.",
+									"background-color": [
+										0.67,
+										0.98,
+										0.79,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 519580030953190,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 3,
+												"value": "aSco.cGuardDist"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 682214438698715,
+											"parameters": {
+												"group-name": "\"BitVision\"",
+												"state": "activated"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 345060822021187,
+											"parameters": {
+												"group-name": "\"cycVision\"",
+												"state": "deactivated"
+											}
+										},
+										{
+											"callFunction": "BitCheck",
+											"sid": 945476894186533
+										}
+									],
+									"sid": 984850869897020
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 815926423295450
+										}
+									],
+									"actions": [
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 647516130662061,
+											"parameters": {
+												"group-name": "\"cycVision\"",
+												"state": "activated"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 571956848847173,
+											"parameters": {
+												"group-name": "\"BitVision\"",
+												"state": "deactivated"
+											}
+										},
+										{
+											"callFunction": "cycCheck",
+											"sid": 322544347914565
+										}
+									],
+									"sid": 460080993007734
+								}
+							]
 						}
 					]
 				},
@@ -9040,6 +9902,7 @@
 					],
 					"actions": [],
 					"sid": 554673211799845,
+					"disabled": true,
 					"children": [
 						{
 							"eventType": "block",
@@ -9141,7 +10004,133 @@
 									"disabled": true
 								}
 							],
-							"sid": 562989477391874
+							"sid": 562989477391874,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "ПАКЕТ ЦИКЛОП: промежуточный режим energoYum + зрение по близости + гейт jump-реакций + перезапуск idle после сферы.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "ЗАМЕНА 9. Обработчик 'On animation finished cyclops energoYum'. Убрано cState = idle, чтобы блок 'развлекается без дела' перезапустил idle-таймер.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-animation-finished",
+							"objectClass": "cyclops",
+							"sid": 813910610075660,
+							"parameters": {
+								"animation": "\"energoYum\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 414347164269867,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 680613573854173,
+									"parameters": {
+										"instance-variable": "cAnimLock",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 109885148390174,
+									"parameters": {
+										"instance-variable": "cAnimState",
+										"value": "\"main\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 397256931889351,
+									"parameters": {
+										"instance-variable": "cSferUID",
+										"value": "-1"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 276036572782127,
+									"parameters": {
+										"instance-variable": "energoSub",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "cyclops",
+									"sid": 182311738803227,
+									"parameters": {
+										"instance-variable": "animPriority",
+										"value": "0"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "cyclops",
+									"sid": 379686889561646,
+									"parameters": {
+										"instance-variable": "moveType",
+										"value": "\"walk\""
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 195163309933773,
+									"parameters": {
+										"instance-variable": "guardBit",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 959292806918617,
+									"parameters": {
+										"group-name": "\"BitVision\"",
+										"state": "activated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 109351631051537,
+									"parameters": {
+										"group-name": "\"cycVision\"",
+										"state": "deactivated"
+									}
+								}
+							],
+							"sid": 724755007201460
 						}
 					]
 				},
