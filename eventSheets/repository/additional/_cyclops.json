@@ -9408,6 +9408,7 @@
 								}
 							],
 							"sid": 958226833760867,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "comment",
@@ -9493,6 +9494,116 @@
 								},
 								{
 									"eventType": "comment",
+									"text": "ЗАМЕНА. Блок 'Врагов нет' (Прибытие к сфере). Гасим оба зрения и режимы до старта grab, чтобы runner не оживил BitVision посреди locked-FSM. Раньше здесь деактивировался только cycVision, а BitVision, поднятый runner'ом на прибытии, продолжал поставлять цели и циклоп убегал в атаку.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 549061424693898,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 2,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 469968264986344,
+											"parameters": {
+												"instance-variable": "cAnimLock",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "cyclops",
+											"sid": 734091777523981,
+											"parameters": {
+												"instance-variable": "animPriority",
+												"value": "3"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 758995588010826,
+											"parameters": {
+												"instance-variable": "cAnimState",
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 522935493419257,
+											"parameters": {
+												"instance-variable": "cState",
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 124618321925936,
+											"parameters": {
+												"instance-variable": "guardBit",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 701022853321738,
+											"parameters": {
+												"instance-variable": "warlord",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 207116612733526,
+											"parameters": {
+												"group-name": "\"BitVision\"",
+												"state": "deactivated"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 958906913603931,
+											"parameters": {
+												"group-name": "\"cycVision\"",
+												"state": "deactivated"
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "cyclops",
+											"sid": 992414896500824,
+											"parameters": {
+												"animation": "\"grab\"",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 162895289588019,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
 									"text": "Враги есть: пульс уже выдал pfmt на цель и поднял основную механику. Стираем следы сферы, чтобы FSM не оплатил уже съеденное ядро.",
 									"background-color": [
 										0.67,
@@ -9539,9 +9650,195 @@
 											}
 										}
 									],
-									"sid": 340509419614706
+									"sid": 340509419614706,
+									"disabled": true
 								}
 							]
+						},
+						{
+							"eventType": "comment",
+							"text": "ЗАМЕНА. Блок 'Прибытие к сфере' (on-arrived) заменить целиком вместе с его дочерними ветками 'Врагов нет' и 'Враги есть'. Убраны cycpulsecheck и ветка 'враги есть -> стереть сферу': grab теперь непрерываем, сфера доживает до разрушения, враги подхватываются только на промежуточном режиме (кадр 9+ energoYum).",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 278500369153408,
+									"parameters": {
+										"instance-variable": "cSferUID",
+										"comparison": 4,
+										"value": "1"
+									}
+								},
+								{
+									"id": "pick-by-unique-id",
+									"objectClass": "ioEnergo",
+									"sid": 793135951520402,
+									"parameters": {
+										"unique-id": "aSco.cSferUID"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "ioEnergo",
+									"sid": 403609398881047,
+									"parameters": {
+										"instance-variable": "on"
+									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "ioEnergo",
+									"sid": 503870956781062,
+									"parameters": {
+										"animation": "\"loop\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 422448593312626,
+									"parameters": {
+										"first-value": "distance(base.X,base.Y,aSco.cSferX,aSco.cSferY)",
+										"comparison": 2,
+										"second-value": "150"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "stop",
+									"objectClass": "base",
+									"sid": 205282180038421,
+									"behaviorType": "mt"
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 867249975501551,
+									"parameters": {
+										"instance-variable": "cGoPoint",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 839152450178314,
+									"parameters": {
+										"instance-variable": "cGo",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 426568151242573,
+									"parameters": {
+										"instance-variable": "warlord",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 263454040658425,
+									"parameters": {
+										"instance-variable": "cGuardPoint",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 407760851145601,
+									"parameters": {
+										"instance-variable": "guardBit",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 300559878241877,
+									"parameters": {
+										"instance-variable": "cTargUID",
+										"value": "-1"
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 113258251792449,
+									"parameters": {
+										"instance-variable": "cAnimLock",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "cyclops",
+									"sid": 658539098796319,
+									"parameters": {
+										"instance-variable": "animPriority",
+										"value": "3"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 189876719976598,
+									"parameters": {
+										"instance-variable": "cAnimState",
+										"value": "\"sfer\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 360168788271904,
+									"parameters": {
+										"instance-variable": "cState",
+										"value": "\"sfer\""
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 167209171525330,
+									"parameters": {
+										"group-name": "\"BitVision\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 240155867149056,
+									"parameters": {
+										"group-name": "\"cycVision\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "cyclops",
+									"sid": 221054872630420,
+									"parameters": {
+										"animation": "\"grab\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 728438758881055
 						},
 						{
 							"eventType": "comment",
