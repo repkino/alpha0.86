@@ -1723,6 +1723,15 @@
 									}
 								},
 								{
+									"id": "set-boolean-instvar",
+									"objectClass": "cyclops",
+									"sid": 326816149123126,
+									"parameters": {
+										"instance-variable": "stop",
+										"value": "true"
+									}
+								},
+								{
 									"id": "start-timer",
 									"objectClass": "cyclops",
 									"sid": 474630474923448,
@@ -7199,16 +7208,6 @@
 														"instance-variable": "moveType",
 														"value": "\"run\""
 													}
-												},
-												{
-													"id": "set-instvar-value",
-													"objectClass": "base",
-													"sid": 502238818860385,
-													"disabled": true,
-													"parameters": {
-														"instance-variable": "dirOld",
-														"value": "99"
-													}
 												}
 											],
 											"sid": 804125034195836,
@@ -8772,23 +8771,6 @@
 										"instance-variable": "animPriority",
 										"value": "0"
 									}
-								},
-								{
-									"callFunction": "cycface",
-									"sid": 618391837934199,
-									"parameters": [
-										"aSco.cFaceAngle",
-										"\"8\""
-									]
-								},
-								{
-									"callFunction": "cycanim",
-									"sid": 451721259912090,
-									"parameters": [
-										"\"stop\"&(base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)",
-										"0",
-										"\"beginning\""
-									]
 								}
 							],
 							"sid": 714007830728580,
@@ -9157,23 +9139,6 @@
 									"callFunction": "cycpulsecheck",
 									"sid": 551821177978842,
 									"disabled": true
-								},
-								{
-									"callFunction": "cycface",
-									"sid": 242484005119597,
-									"parameters": [
-										"aSco.cFaceAngle",
-										"\"8\""
-									]
-								},
-								{
-									"callFunction": "cycanim",
-									"sid": 493993068478095,
-									"parameters": [
-										"\"stop\"&(base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)",
-										"0",
-										"\"beginning\""
-									]
 								}
 							],
 							"sid": 562989477391874
@@ -9799,6 +9764,92 @@
 						},
 						{
 							"eventType": "comment",
+							"text": "\n\nостановка циклопа"
+						},
+						{
+							"aceType": "action",
+							"aceName": "cycStop",
+							"objectClass": "cyclops",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [],
+							"eventType": "custom-ace-block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 145844366841657,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "cycface",
+									"sid": 567730026193209,
+									"parameters": [
+										"aSco.cFaceAngle",
+										"\"8\""
+									]
+								}
+							],
+							"sid": 608620228084096,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 179504754527015,
+											"parameters": {
+												"first-value": "cyclops.AnimationName",
+												"comparison": 1,
+												"second-value": "\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)"
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "cycanim",
+											"sid": 545957758068989,
+											"parameters": [
+												"\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)",
+												"1",
+												"\"beginning\""
+											]
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "base",
+											"sid": 112320047364344,
+											"parameters": {
+												"instance-variable": "dirOld",
+												"value": "base.direct"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "cyclops",
+											"sid": 838322452844760,
+											"parameters": {
+												"instance-variable": "stop",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 875966742821143
+								}
+							]
+						},
+						{
+							"eventType": "comment",
 							"text": "=== ГРУППА cycLoco ===\nЕдинственный слой анимации движения циклопа. Считается КАЖДЫЙ ТИК, без сигнала cycPuls - поэтому кадр больше не отстаёт на 0.1-0.3 с и не выдаёт stop0 в момент старта к сфере.\nПрототип - герой из _animation (флаг move + смена direct), отличия циклопа: движение по 6 направлениям, стойка по 8, атака run доминирует над walk и stop.\nШкала приоритетов animPriority: 0 стоп, 1 локомоция и атака, 2 jump, 3 fsm. Гейт animPriority < 2 глушит слой только на jump и fsm.\nНовых переменных не требует.",
 							"background-color": [
 								0.33,
@@ -9867,7 +9918,17 @@
 											}
 										}
 									],
-									"actions": [],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "cyclops",
+											"sid": 524781553494599,
+											"parameters": {
+												"instance-variable": "stop",
+												"value": "false"
+											}
+										}
+									],
 									"sid": 339257609427093,
 									"children": [
 										{
@@ -10018,6 +10079,15 @@
 												"base.mt.MovingAngle",
 												"\"6\""
 											]
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "cyclops",
+											"sid": 298757708450161,
+											"parameters": {
+												"instance-variable": "stop",
+												"value": "false"
+											}
 										}
 									],
 									"sid": 627173736048351,
@@ -10077,12 +10147,27 @@
 											"id": "else",
 											"objectClass": "System",
 											"sid": 265344327347286
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "cyclops",
+											"sid": 192375208022193,
+											"parameters": {
+												"instance-variable": "stop"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
 										{
+											"customAction": "cycStop",
+											"objectClass": "cyclops",
+											"sid": 238265873100681
+										},
+										{
 											"callFunction": "cycface",
-											"sid": 813904167617754,
+											"sid": 188511307551093,
+											"disabled": true,
 											"parameters": [
 												"aSco.cFaceAngle",
 												"\"8\""
@@ -10125,93 +10210,10 @@
 													}
 												}
 											],
-											"sid": 547792144376120
+											"sid": 547792144376120,
+											"disabled": true
 										}
 									]
-								}
-							]
-						},
-						{
-							"eventType": "comment",
-							"text": "Второстепенные анимации. Группа включается решателем при cycAnimState <> \"main\". Правила прерывания живут в блоке самой анимации: grab, react, grabBit - не прерываются; energoYum - с кадра 7; idle, juggling - прерываются условием основной механики. Новая анимация = новый блок здесь, решатель не трогается.",
-							"background-color": [
-								0.33,
-								0.73,
-								0.48,
-								1
-							]
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "on-instance-signal",
-									"objectClass": "base",
-									"sid": 842677645549266,
-									"parameters": {
-										"tag": "\"cycPuls\""
-									}
-								}
-							],
-							"actions": [],
-							"sid": 439974422292459,
-							"children": [
-								{
-									"eventType": "comment",
-									"text": "idle1 - второстепенная анимация покоя. Гард по animPriority=0: не перебиваем jump и FSM. Группа cycSecond активна только при cAnimState <> main, конфликта с локомоцией нет.",
-									"background-color": [
-										0.33,
-										0.73,
-										0.48,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 966329357062620,
-											"parameters": {
-												"instance-variable": "cAnimState",
-												"comparison": 0,
-												"value": "\"idle\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "cyclops",
-											"sid": 459271983597347,
-											"parameters": {
-												"instance-variable": "animPriority",
-												"comparison": 0,
-												"value": "0"
-											}
-										},
-										{
-											"id": "compare-two-values",
-											"objectClass": "System",
-											"sid": 723340401211011,
-											"parameters": {
-												"first-value": "cyclops.AnimationName",
-												"comparison": 1,
-												"second-value": "\"idle1\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-animation",
-											"objectClass": "cyclops",
-											"sid": 136819637014770,
-											"parameters": {
-												"animation": "\"idle1\"",
-												"from": "beginning"
-											}
-										}
-									],
-									"sid": 221200700480100
 								}
 							]
 						}
