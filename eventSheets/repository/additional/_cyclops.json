@@ -1959,10 +1959,10 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 193242043831655,
+											"sid": 766285762326441,
 											"parameters": {
 												"instance-variable": "cMode",
-												"value": "\"idle\""
+												"value": "\"bodyguard\""
 											}
 										},
 										{
@@ -7246,6 +7246,7 @@
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
 											"sid": 468375512426740,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "cMode",
 												"value": "\"idle\""
@@ -7648,6 +7649,272 @@
 					]
 				},
 				{
+					"eventType": "comment",
+					"text": "диспетчер cycEnter + последовательность фаз цепочки сферы.\ngrab -> grabEnergo -> energoYum.\ncycEnter НЕ трогает base move и idle - только оверрайды.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"functionName": "cycEnter",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 879159179587610,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "ДОБАВИТЬ ВНУТРЬ cycEnter: первый ребёнок гасит все исполнители, дальше ветки включают нужный по cAct.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 693272229816928,
+									"parameters": {
+										"group-name": "\"cycRun\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 349750636829345,
+									"parameters": {
+										"group-name": "\"cycBGuard\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 285433587696100,
+									"parameters": {
+										"group-name": "\"cycPGuard\"",
+										"state": "deactivated"
+									}
+								}
+							],
+							"sid": 662877435641635
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 553547734955588,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"attack\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "append-text",
+									"objectClass": "help",
+									"sid": 364126005053310,
+									"parameters": {
+										"text": "1"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 786256100614111,
+									"parameters": {
+										"group-name": "\"cycRun\"",
+										"state": "activated"
+									}
+								}
+							],
+							"sid": 317457157770106
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 657356245796552,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"bodyguard\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 720612776402835,
+									"parameters": {
+										"group-name": "\"cycBGuard\"",
+										"state": "activated"
+									}
+								}
+							],
+							"sid": 660097090040284
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 992238817546543,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"guardPoint\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 717346111258189,
+									"parameters": {
+										"group-name": "\"cycPGuard\"",
+										"state": "activated"
+									}
+								}
+							],
+							"sid": 877288855395188
+						},
+						{
+							"eventType": "comment",
+							"text": "вход в фазы цепочки сферы",
+							"background-color": [
+								0.67,
+								0.98,
+								0.79,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 391414230793511,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGo\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 847326924740784
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 537424570949078,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGrab\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "cycanim",
+									"sid": 853688758252232,
+									"parameters": [
+										"\"grab\"",
+										"12",
+										"\"beginning\""
+									]
+								}
+							],
+							"sid": 492887963373911
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 324955884476816,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGrabEnergo\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "cycanim",
+									"sid": 218661599455896,
+									"parameters": [
+										"\"grabEnergo\"",
+										"12",
+										"\"beginning\""
+									]
+								}
+							],
+							"sid": 971908238038058
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 368776418525617,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferYum\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "cycanim",
+									"sid": 176897724066816,
+									"parameters": [
+										"\"energoYum\"",
+										"12",
+										"\"beginning\""
+									]
+								}
+							],
+							"sid": 435916605653937
+						}
+					]
+				},
+				{
 					"eventType": "group",
 					"disabled": false,
 					"title": "cycRun",
@@ -7695,6 +7962,14 @@
 								}
 							],
 							"actions": [
+								{
+									"id": "append-text",
+									"objectClass": "help",
+									"sid": 555603633007005,
+									"parameters": {
+										"text": "2"
+									}
+								},
 								{
 									"callFunction": "pfmt",
 									"sid": 377035360195617,
@@ -8181,6 +8456,94 @@
 								}
 							],
 							"sid": 289581840749098
+						},
+						{
+							"eventType": "comment",
+							"text": "движение к цели",
+							"background-color": [
+								0.7450980392156863,
+								0.8196078431372549,
+								0.996078431372549,
+								1
+							]
+						},
+						{
+							"aceType": "action",
+							"aceName": "goToTarg",
+							"objectClass": "cyclops",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [],
+							"eventType": "custom-ace-block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 837540460929551,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								},
+								{
+									"id": "pick-by-unique-id",
+									"objectClass": "tUnits",
+									"sid": 552701836020571,
+									"parameters": {
+										"unique-id": "aSco.cTargUID"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-timer",
+									"objectClass": "cyclops",
+									"sid": 779310920556919,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"idleCyc\""
+									}
+								},
+								{
+									"callFunction": "jump",
+									"sid": 252654585797896,
+									"parameters": [
+										"\"cyclops\"",
+										"-800",
+										"4000",
+										"1",
+										"\"map\"",
+										"1",
+										"1",
+										false,
+										true,
+										"\"zero\"",
+										"0"
+									]
+								},
+								{
+									"callFunction": "pfmt",
+									"sid": 384865888704930,
+									"parameters": [
+										"base.UID",
+										"\"cyclops\"",
+										"tUnits.X",
+										"tUnits.Y",
+										"1",
+										"1",
+										"1.3",
+										"\"zero\"",
+										"-1",
+										"200",
+										"0"
+									]
+								}
+							],
+							"sid": 172090074957256
 						},
 						{
 							"eventType": "comment",
@@ -12110,264 +12473,6 @@
 				},
 				{
 					"eventType": "comment",
-					"text": "диспетчер cycEnter + последовательность фаз цепочки сферы.\ngrab -> grabEnergo -> energoYum.\ncycEnter НЕ трогает base move и idle - только оверрайды.",
-					"background-color": [
-						0.49,
-						0.7,
-						0.38,
-						1
-					]
-				},
-				{
-					"functionName": "cycEnter",
-					"functionDescription": "",
-					"functionCategory": "",
-					"functionReturnType": "none",
-					"functionCopyPicked": false,
-					"functionIsAsync": false,
-					"functionParameters": [],
-					"eventType": "function-block",
-					"conditions": [],
-					"actions": [],
-					"sid": 162438839300097,
-					"children": [
-						{
-							"eventType": "comment",
-							"text": "ДОБАВИТЬ ВНУТРЬ cycEnter: первый ребёнок гасит все исполнители, дальше ветки включают нужный по cAct.",
-							"background-color": [
-								0.49,
-								0.7,
-								0.38,
-								1
-							]
-						},
-						{
-							"eventType": "block",
-							"conditions": [],
-							"actions": [
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 282128660546614,
-									"parameters": {
-										"group-name": "\"cycRun\"",
-										"state": "deactivated"
-									}
-								},
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 285467447078412,
-									"parameters": {
-										"group-name": "\"cycBGuard\"",
-										"state": "deactivated"
-									}
-								},
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 597506508841380,
-									"parameters": {
-										"group-name": "\"cycPGuard\"",
-										"state": "deactivated"
-									}
-								}
-							],
-							"sid": 382887006858484
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 784273052980765,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"attack\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 291786842043712,
-									"parameters": {
-										"group-name": "\"cycRun\"",
-										"state": "activated"
-									}
-								}
-							],
-							"sid": 580935957209777
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 151814300117375,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"bodyguard\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 269245575943700,
-									"parameters": {
-										"group-name": "\"cycBGuard\"",
-										"state": "activated"
-									}
-								}
-							],
-							"sid": 163663600698874
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 559721705632746,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"guardPoint\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 190927840880841,
-									"parameters": {
-										"group-name": "\"cycPGuard\"",
-										"state": "activated"
-									}
-								}
-							],
-							"sid": 761286460685878
-						},
-						{
-							"eventType": "comment",
-							"text": "вход в фазы цепочки сферы",
-							"background-color": [
-								0.67,
-								0.98,
-								0.79,
-								1
-							]
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 900463638223111,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"sferGo\""
-									}
-								}
-							],
-							"actions": [],
-							"sid": 307418510479802
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 913628911366483,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"sferGrab\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"callFunction": "cycanim",
-									"sid": 478122391654747,
-									"parameters": [
-										"\"grab\"",
-										"12",
-										"\"beginning\""
-									]
-								}
-							],
-							"sid": 860571153741910
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 667085111466210,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"sferGrabEnergo\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"callFunction": "cycanim",
-									"sid": 467484651680124,
-									"parameters": [
-										"\"grabEnergo\"",
-										"12",
-										"\"beginning\""
-									]
-								}
-							],
-							"sid": 890057558915800
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 991438978104520,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"sferYum\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"callFunction": "cycanim",
-									"sid": 283212064497880,
-									"parameters": [
-										"\"energoYum\"",
-										"12",
-										"\"beginning\""
-									]
-								}
-							],
-							"sid": 951886467543933
-						}
-					]
-				},
-				{
-					"eventType": "comment",
 					"text": "\nФункция делает switch по cMain и исполняет физику (pfmt / baseStop).\nСама не крутится - вызывается блоком-детектором смены cMain (следующая вставка).",
 					"background-color": [
 						0.67,
@@ -14265,7 +14370,73 @@
 					]
 				}
 			],
-			"sid": 640204044616301
+			"sid": 640204044616301,
+			"disabled": true
+		},
+		{
+			"eventType": "comment",
+			"text": "ДЕБАГ ДРАЙВЕРА: пишем в консоль каждый вызов cycRescan и состояние его до-условий.",
+			"background-color": [
+				0.49,
+				0.7,
+				0.38,
+				1
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "trigger-once-while-true",
+					"objectClass": "System",
+					"sid": 221851746494303
+				}
+			],
+			"actions": [
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"console.log('DRIVER-ONCE');"
+					]
+				}
+			],
+			"sid": 521567549403168
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 477036942008825,
+					"parameters": {
+						"interval-seconds": "0.2"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "base",
+					"sid": 752062025730636,
+					"parameters": {
+						"instance-variable": "name",
+						"comparison": 0,
+						"value": "\"cyclops\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"const aSco = runtime.objects.aSco.getFirstInstance();",
+						"const base = runtime.objects.base.getFirstInstance();",
+						"console.log('DRIVER 0.2s | base.name=', base ? base.instVars.name : 'no-base', '| cMode=', aSco ? aSco.instVars.cMode : 'no-aSco');"
+					]
+				}
+			],
+			"sid": 975624259644859
 		}
 	],
 	"sid": 135994135003904
