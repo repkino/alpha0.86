@@ -6978,6 +6978,10 @@
 												"instance-variable": "cMain",
 												"value": "\"run\""
 											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 354511546786867
 										}
 									],
 									"sid": 249392508213336
@@ -7138,6 +7142,10 @@
 												"instance-variable": "cMain",
 												"value": "\"walk\""
 											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 354511546786867
 										}
 									],
 									"sid": 308853810792816
@@ -7197,6 +7205,10 @@
 												"instance-variable": "cMain",
 												"value": "\"stop\""
 											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 354511546786867
 										}
 									],
 									"sid": 964607225325245
@@ -7794,132 +7806,6 @@
 						}
 					],
 					"sid": 404540774187672
-				},
-				{
-					"eventType": "comment",
-					"text": "самостоятельная группа сопровождения Бита.\nЗапускается из cycDecideTik: cAct=\"bodyguard\", cPrio=7, cMain=\"walk\".\nКаждые 0.2с переиздаёт pfmt к Биту, пока Бит дальше cFollowDist.\nАнимация walk через cycanim prio 7.\nВрагов не проверяет - их ловит cycDecideTik и поднимает attack.",
-					"background-color": [
-						0.67,
-						0.98,
-						0.79,
-						1
-					]
-				},
-				{
-					"eventType": "group",
-					"disabled": false,
-					"title": "cycBodyguard",
-					"description": "",
-					"isActiveOnStart": true,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "every-x-seconds",
-									"objectClass": "System",
-									"sid": 512616385128538,
-									"parameters": {
-										"interval-seconds": "0.2"
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "base",
-									"sid": 411404404661908,
-									"parameters": {
-										"instance-variable": "name",
-										"comparison": 0,
-										"value": "\"cyclops\""
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 505159265828664,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"bodyguard\""
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 380417065976030,
-									"parameters": {
-										"instance-variable": "cDistBit",
-										"comparison": 4,
-										"value": "Self.cFollowDist"
-									}
-								}
-							],
-							"actions": [],
-							"sid": 851314848821929,
-							"children": [
-								{
-									"eventType": "block",
-									"conditions": [],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "cyclops",
-											"sid": 928068326863858,
-											"parameters": {
-												"instance-variable": "moveType",
-												"value": "\"walk\""
-											}
-										},
-										{
-											"callFunction": "pfmt",
-											"sid": 174182783927288,
-											"parameters": [
-												"base.UID",
-												"\"cyclops\"",
-												"senseDist.X",
-												"senseDist.Y",
-												"1",
-												"1",
-												"1",
-												"\"zero\"",
-												"-1",
-												"aSco.cBitDelta+random(-60,60)",
-												"300"
-											]
-										},
-										{
-											"callFunction": "cycface",
-											"sid": 212846866332954,
-											"parameters": [
-												"angle(base.X,base.Y,senseDist.X,senseDist.Y)",
-												"\"6\""
-											]
-										},
-										{
-											"callFunction": "cycanim",
-											"sid": 829300375162434,
-											"parameters": [
-												"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
-												"7",
-												"\"beginning\""
-											]
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "base",
-											"sid": 536438849578257,
-											"parameters": {
-												"instance-variable": "dirOld",
-												"value": "base.direct"
-											}
-										}
-									],
-									"sid": 894652728100280
-								}
-							]
-						}
-					],
-					"sid": 371436392559506
 				},
 				{
 					"eventType": "comment",
@@ -12170,6 +12056,131 @@
 					"actions": [],
 					"sid": 162438839300097,
 					"children": [
+						{
+							"eventType": "comment",
+							"text": "ДОБАВИТЬ ВНУТРЬ cycEnter: первый ребёнок гасит все исполнители, дальше ветки включают нужный по cAct.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 282128660546614,
+									"parameters": {
+										"group-name": "\"cycRun\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 285467447078412,
+									"parameters": {
+										"group-name": "\"cycBGuard\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 597506508841380,
+									"parameters": {
+										"group-name": "\"cycPGuard\"",
+										"state": "deactivated"
+									}
+								}
+							],
+							"sid": 382887006858484
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 784273052980765,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"attack\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 291786842043712,
+									"parameters": {
+										"group-name": "\"cycRun\"",
+										"state": "activated"
+									}
+								}
+							],
+							"sid": 580935957209777
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 151814300117375,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"bodyguard\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 269245575943700,
+									"parameters": {
+										"group-name": "\"cycBGuard\"",
+										"state": "activated"
+									}
+								}
+							],
+							"sid": 163663600698874
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 559721705632746,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"guardPoint\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 190927840880841,
+									"parameters": {
+										"group-name": "\"cycPGuard\"",
+										"state": "activated"
+									}
+								}
+							],
+							"sid": 761286460685878
+						},
 						{
 							"eventType": "comment",
 							"text": "вход в фазы цепочки сферы",
