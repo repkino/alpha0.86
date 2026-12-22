@@ -15460,6 +15460,193 @@
 						},
 						{
 							"eventType": "comment",
+							"text": "Универсальный слой анимации движения: имя анимации определяется ТОЛЬКО moveType и base.direct. walk -> prio 4 (перебиваемый), run -> prio 11 (рубка). Стояние через cycStop. Работает при любом cAct, пока !cAnimLock.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 895969997495412,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 983599318246353,
+									"parameters": {
+										"instance-variable": "cAnimLock"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 418998121074004,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "ДВИЖЕНИЕ: угол из mt.MovingAngle",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 166629613802354,
+											"parameters": {
+												"instance-variable": "move"
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "cycface",
+											"sid": 727966202578795,
+											"parameters": [
+												"base.mt.MovingAngle",
+												"\"6\""
+											]
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "cyclops",
+											"sid": 347311814154006,
+											"parameters": {
+												"instance-variable": "stop",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 746514794790281,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "cyclops",
+													"sid": 820458303249195,
+													"parameters": {
+														"instance-variable": "moveType",
+														"comparison": 0,
+														"value": "\"run\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycanim",
+													"sid": 337278265366527,
+													"parameters": [
+														"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+														"11",
+														"\"beginning\""
+													]
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "base",
+													"sid": 720657717940980,
+													"parameters": {
+														"instance-variable": "dirOld",
+														"value": "base.direct"
+													}
+												}
+											],
+											"sid": 933555784223458
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 909873270488789
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycanim",
+													"sid": 465645228267234,
+													"parameters": [
+														"cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+														"4",
+														"\"beginning\""
+													]
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "base",
+													"sid": 401159649428477,
+													"parameters": {
+														"instance-variable": "dirOld",
+														"value": "base.direct"
+													}
+												}
+											],
+											"sid": 915162342206061
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "СТОЙКА: 8 направлений через cycStop",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 156360959005798
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "cyclops",
+											"sid": 168892332866435,
+											"parameters": {
+												"instance-variable": "stop"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"customAction": "cycStop",
+											"objectClass": "cyclops",
+											"sid": 519601785497617
+										}
+									],
+									"sid": 821808232591723
+								}
+							]
+						},
+						{
+							"eventType": "comment",
 							"text": "ЗАМЕНА базового слоя анимации движения (блок, который крутится каждый тик).\nГейт переведён на aSco.cPrio < 5: слой walk/stop работает, пока ничто выше directedMove(4) не держит анимацию.\nATАКА (run) УДАЛЕНА отсюда - теперь отдельным блоком c cPrio=11 (см. следующую вставку).\nДВИЖЕНИЕ cycanim prio 4; СТОЙКА идёт только через cycStop.",
 							"background-color": [
 								0.33,
@@ -15503,6 +15690,7 @@
 							],
 							"actions": [],
 							"sid": 690079621738217,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "comment",
@@ -15546,6 +15734,7 @@
 										}
 									],
 									"sid": 912233220466120,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "block",
@@ -15581,7 +15770,8 @@
 													}
 												}
 											],
-											"sid": 280123067568087
+											"sid": 280123067568087,
+											"disabled": true
 										}
 									]
 								},
@@ -15620,7 +15810,8 @@
 											"sid": 561955031527849
 										}
 									],
-									"sid": 602164182540207
+									"sid": 602164182540207,
+									"disabled": true
 								}
 							]
 						},
@@ -15679,6 +15870,7 @@
 								}
 							],
 							"sid": 488040861455402,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "block",
@@ -15712,7 +15904,8 @@
 											]
 										}
 									],
-									"sid": 804338425273321
+									"sid": 804338425273321,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -15733,7 +15926,8 @@
 											]
 										}
 									],
-									"sid": 835520219302192
+									"sid": 835520219302192,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -15758,7 +15952,8 @@
 											}
 										}
 									],
-									"sid": 229797981762587
+									"sid": 229797981762587,
+									"disabled": true
 								}
 							]
 						}
