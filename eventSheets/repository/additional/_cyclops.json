@@ -198,6 +198,15 @@
 									}
 								},
 								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "tUnits",
+									"sid": 539778637978170,
+									"parameters": {
+										"instance-variable": "destroyed"
+									},
+									"isInverted": true
+								},
+								{
 									"id": "compare-x",
 									"objectClass": "tUnits",
 									"sid": 871040024607033,
@@ -13948,6 +13957,50 @@
 										}
 									],
 									"sid": 344088493238229
+								},
+								{
+									"eventType": "comment",
+									"text": "ДЕБАГ: ловим момент конца рубки - кто двигает базу (jump или pfmt)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "every-x-seconds",
+											"objectClass": "System",
+											"sid": 476532515674526,
+											"parameters": {
+												"interval-seconds": "0.25"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 832993117002067,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"zero\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "script",
+											"language": "javascript",
+											"script": [
+												"const b=runtime.objects.base.getFirstInstance(); const c=runtime.objects.cyclops.getFirstInstance(); const s=runtime.objects.aSco.getFirstInstance();",
+												"if(b&&c&&s) console.log('END','X='+b.x.toFixed(1),'Y='+b.y.toFixed(1),'jump='+b.instVars.jump,'jumpY='+b.instVars.jumpY,'dY='+b.instVars.deltaY,'move='+b.instVars.move,'anim='+c.instVars.anim,'TUID='+c.instVars.TUID,'cTargUID='+s.instVars.cTargUID,'cWX='+s.instVars.cWX,'cWY='+s.instVars.cWY);"
+											]
+										}
+									],
+									"sid": 127060467006546
 								}
 							]
 						},
@@ -14652,29 +14705,69 @@
 									"sid": 624466823740056
 								}
 							],
-							"actions": [
-								{
-									"type": "comment",
-									"text": "Учитываем стойкость к физурону: physResist делит входящий урон. Хранить результат строго >= 0.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"id": "set-instvar-value",
-									"objectClass": "tUnits",
-									"sid": 378355151925612,
-									"parameters": {
-										"instance-variable": "hp",
-										"value": "max(0, Self.hp - dmg / (Self.physResist=0?1:Self.physResist))"
-									}
-								}
-							],
+							"actions": [],
 							"sid": 814212940195257,
 							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "tUnits",
+											"sid": 281280635956914,
+											"parameters": {
+												"instance-variable": "unitType",
+												"comparison": 0,
+												"value": "\"chick\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"customAction": "chickExplode",
+											"objectClass": "ats",
+											"sid": 835455770127257,
+											"parameters": [
+												"tUnits.UID",
+												"tUnits.X",
+												"tUnits.Y"
+											]
+										}
+									],
+									"sid": 417147050953600
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 578583851700103
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Учитываем стойкость к физурону: physResist делит входящий урон. Хранить результат строго >= 0.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "tUnits",
+											"sid": 400363690532729,
+											"parameters": {
+												"instance-variable": "hp",
+												"value": "max(0, Self.hp - dmg / (Self.physResist=0?1:Self.physResist))"
+											}
+										}
+									],
+									"sid": 923549361564915
+								},
 								{
 									"eventType": "block",
 									"conditions": [
@@ -14686,6 +14779,16 @@
 												"instance-variable": "hp",
 												"comparison": 3,
 												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "base",
+											"sid": 971357742773961,
+											"parameters": {
+												"instance-variable": "name",
+												"comparison": 0,
+												"value": "\"cyclops\""
 											}
 										}
 									],
@@ -14804,34 +14907,6 @@
 												}
 											],
 											"sid": 505109012216180
-										},
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "tUnits",
-													"sid": 627935734541210,
-													"parameters": {
-														"instance-variable": "unitType",
-														"comparison": 0,
-														"value": "\"chick\""
-													}
-												}
-											],
-											"actions": [
-												{
-													"customAction": "chickExplode",
-													"objectClass": "ats",
-													"sid": 133104157008652,
-													"parameters": [
-														"tUnits.UID",
-														"tUnits.X",
-														"tUnits.Y"
-													]
-												}
-											],
-											"sid": 250059519913035
 										},
 										{
 											"eventType": "block",
