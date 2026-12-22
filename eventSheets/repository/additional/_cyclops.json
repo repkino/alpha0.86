@@ -2039,6 +2039,15 @@
 											}
 										},
 										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 235889004309133,
+											"parameters": {
+												"instance-variable": "cFaceAngle",
+												"value": "135"
+											}
+										},
+										{
 											"id": "set-boolean-eventvar",
 											"objectClass": "System",
 											"sid": 627595971085691,
@@ -17408,7 +17417,6 @@
 											"id": "set-instvar-value",
 											"objectClass": "base",
 											"sid": 976200755784538,
-											"disabled": true,
 											"parameters": {
 												"instance-variable": "direct",
 												"value": "int(((ang+360+22.5)%360)/45)"
@@ -17418,6 +17426,7 @@
 											"id": "set-instvar-value",
 											"objectClass": "base",
 											"sid": 849296345878513,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "direct",
 												"value": "int(((base.Angle+360+22.5)%360)/45)"
@@ -18815,11 +18824,11 @@
 								},
 								{
 									"eventType": "comment",
-									"text": "Стойка: 8 направлений по cFaceAngle.",
+									"text": "Слой анимации: ветка стойки. Idle-кадр принадлежит таймеру idleCyc, проекция его не перетирает; закончился (is animation playing = false) - падаем в stopN.",
 									"background-color": [
-										0.49,
-										0.7,
-										0.38,
+										0.33,
+										0.73,
+										0.48,
 										1
 									]
 								},
@@ -18829,29 +18838,108 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 294403230800652
+											"sid": 205624013489236
 										}
 									],
-									"actions": [
+									"actions": [],
+									"sid": 789260275739634,
+									"children": [
 										{
-											"callFunction": "cycface",
-											"sid": 319607334226381,
-											"parameters": [
-												"aSco.cFaceAngle",
-												"\"8\""
+											"eventType": "comment",
+											"text": "Таймер idleCyc уже поставил idle1/idle2 - пока активность idleAnim и анимация играет, имя не меняем. cycface не зовём: зеркало и направление сохраняются.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
 											]
 										},
 										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 833863259216464,
-											"parameters": {
-												"variable": "cycAnimName",
-												"value": "\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)"
-											}
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 287233416216956,
+													"parameters": {
+														"instance-variable": "cAct",
+														"comparison": 0,
+														"value": "\"idleAnim\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 894115144819251,
+													"parameters": {
+														"first-value": "left(cyclops.AnimationName,4)",
+														"comparison": 0,
+														"second-value": "\"idle\""
+													}
+												},
+												{
+													"id": "is-animation-playing",
+													"objectClass": "cyclops",
+													"sid": 628333004137519,
+													"parameters": {
+														"animation": "cyclops.AnimationName"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 528208533332670,
+													"parameters": {
+														"variable": "cycAnimName",
+														"value": "cyclops.AnimationName"
+													}
+												}
+											],
+											"sid": 149481801890651
+										},
+										{
+											"eventType": "comment",
+											"text": "Стойка: 8 направлений по cFaceAngle.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 620787117391856
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 825869269081819,
+													"parameters": [
+														"aSco.cFaceAngle",
+														"\"8\""
+													]
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 110495617077697,
+													"parameters": {
+														"variable": "cycAnimName",
+														"value": "\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)"
+													}
+												}
+											],
+											"sid": 919877055199668
 										}
-									],
-									"sid": 682543839806774
+									]
 								},
 								{
 									"eventType": "comment",
