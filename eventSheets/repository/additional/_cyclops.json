@@ -7387,12 +7387,1094 @@
 							"sid": 501719041862294
 						},
 						{
+							"functionName": "cycDecideTik2",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 762621581821585,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Одна строка = одна активность. Порядок строк = приоритет. cycTaken гасит остальные строки после первого совпадения.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "variable",
+									"name": "cycTaken",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 201625552944673
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 1: марш к флагу завершён, Бит близко и угроза в его зрении -> идём рубить",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 391399542926759,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 718998509074588,
+											"parameters": {
+												"instance-variable": "cMode",
+												"comparison": 0,
+												"value": "\"warlord\""
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 209720776056351,
+											"parameters": {
+												"instance-variable": "cGoPoint"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 472260742270537,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 3,
+												"value": "Self.cGuardDist"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aBit",
+											"sid": 759356314402570,
+											"parameters": {
+												"instance-variable": "tUnitUID",
+												"comparison": 1,
+												"value": "-1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 829004877370004,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 685612726142060,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"bitDanger\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 550949780795555,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 936902310236914
+										}
+									],
+									"sid": 432503070806972
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 2: Бит ушёл дальше радиуса зрения -> следуем за ним, тернии игнорируем",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 576089273770431,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 390090691234922,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 4,
+												"value": "aBit.visionRadius"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 103835007743720,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 585373820389895,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"followBit\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 222022103971499,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 900846189399585
+										}
+									],
+									"sid": 230605935200570
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 3: гистерезис рубки - остаёмся в clawsRun, пока цель не разорвала дистанцию",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 809432714327078,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 286280263284097,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 666176454989078,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 844045558414654,
+											"parameters": {
+												"instance-variable": "cDist",
+												"comparison": 3,
+												"value": "Self.clawsExit"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 862231620464851,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 650050167074397,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 636463262423281,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"run\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 752768935378690
+										}
+									],
+									"sid": 262776067581263
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 4: вход в рубку - подошли на clawsEnter",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 357379971043025,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 818423822554502,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 695758636544778,
+											"parameters": {
+												"instance-variable": "cDist",
+												"comparison": 3,
+												"value": "Self.clawsEnter"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 513904513221523,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 513954520733566,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 836537001114417,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"run\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 811306923735719
+										}
+									],
+									"sid": 528335782697097
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 5: цель есть, но далеко -> бежим к ней (bitDanger)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 178046547697997,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 345569146625324,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 613529516390006,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 407568131914552,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"bitDanger\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 105163195140881,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 754465207618511
+										}
+									],
+									"sid": 593525720655697,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Прыжок к новой цели, если она не та, к которой уже прыгали",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 736695992142997,
+													"parameters": {
+														"instance-variable": "cTargUID",
+														"comparison": 1,
+														"value": "cyclops.TUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"customAction": "goToTarg",
+													"objectClass": "cyclops",
+													"sid": 834219832212897
+												}
+											],
+											"sid": 320202018388366
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 6: цели нет, но есть сфера -> подход к сфере (sfer)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 831773865645994,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 512163112208429,
+											"parameters": {
+												"instance-variable": "cSferUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 921041448102295,
+											"parameters": {
+												"instance-variable": "cMode",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 229087445282898,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 814578266550808,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 964462094527794,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"arriv\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 426519482236290
+										}
+									],
+									"sid": 748121710856691
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 7: сопровождение - Бит отошёл за cFollowDist",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 905242714174505,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 584135053800346,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 4,
+												"value": "Self.cFollowDist"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 452569615123064,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 159499606044528,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"followBit\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 623108433498597,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 524735365119652
+										}
+									],
+									"sid": 517309394850238
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 8: поиск сферы - активность не сфера, сканируем ближайшую энергосферу",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 643655219298996,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 185514999602010,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 643038191483744,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"callFunction": "cycSphere",
+											"sid": 452603448701804
+										}
+									],
+									"sid": 919880984595243
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 9: рубили, но цель исчезла -> реакция после боя (midAnim)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 792103572218862,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 736530072472794,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 482141824760356,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 3,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 523773674274585,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 127551061939566,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"midAnim\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 302517229007029,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 583232154992890
+										}
+									],
+									"sid": 471317883705662
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 10: опасность для Бита на дальней дистанции -> патруль в сторону угрозы",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 477475810196500,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aBit",
+											"sid": 986319370677614,
+											"parameters": {
+												"instance-variable": "dangerUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 496986388586863,
+											"parameters": {
+												"instance-variable": "cBitSafe",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 278532136431073,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 473617518280592,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"patrol\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 607016800082295,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 183316262438653
+										}
+									],
+									"sid": 866614335003138
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 11: Бит защищён (сейф-зона, скрыт) -> беспечная активность",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 361957713676874,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 804524293864256,
+											"parameters": {
+												"instance-variable": "cBitSafe",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 165723927475032,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 691470286920888,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"safeBit\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 446667361597145,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 870478129494443
+										}
+									],
+									"sid": 552494588638919
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 12: шуточное преследование Бита",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 106088843234813,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 760132366936480,
+											"parameters": {
+												"first-value": "random(100)",
+												"comparison": 2,
+												"second-value": "5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 600148784558344,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 901947331487428,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"huntBit\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 940859321595163,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 909277911952553
+										}
+									],
+									"sid": 204473144597433
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 13: праздное блуждание",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 152579769305943,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 921803289148235,
+											"parameters": {
+												"first-value": "random(100)",
+												"comparison": 2,
+												"second-value": "10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 536464106752342,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 632961809314777,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"idleWander\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 204030481461923,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 577766344000287
+										}
+									],
+									"sid": 542476572143601
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 14: базовая активность - праздная анимация",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 571191288706464,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 674019393246436,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 201456294186036,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"idleAnim\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 824349859887370,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 839554002473112
+										}
+									],
+									"sid": 541733826112799
+								}
+							]
+						},
+						{
 							"eventType": "comment",
-							"text": "cycDecideTik: решатель. Порядок: совместное восприятие -> атака (bitDanger/clawsRun с гистерезисом) -> сфера (sfer/topAnim) -> сопровождение -> поиск сферы -> idle",
+							"text": "ТАБЛИЦА РЕШЕНИЙ cycDecideTik \n\nПлоская лестница «первый подходящий»: строка = активность. Порядок строк сверху вниз = приоритет.\nЗащита от повторного выбора - локальная cycTaken: строка ставит её первой, все строки ниже проверяют NOT cycTaken.\nВложенных else нет. Добавить поведение = вставить строку в нужное место списка.\ncMode здесь не пишется - режим проецирует cycModeDerive. cPrio и группы ставит cycEnter (чистый lookup по cAct).",
 							"background-color": [
-								0.49,
-								0.7,
-								0.38,
+								0.33,
+								0.73,
+								0.48,
 								1
 							]
 						},
@@ -7409,6 +8491,1077 @@
 							"actions": [],
 							"sid": 462773778146142,
 							"children": [
+								{
+									"eventType": "comment",
+									"text": "Одна строка = одна активность. Порядок строк = приоритет. cycTaken гасит остальные строки после первого совпадения.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "variable",
+									"name": "cycTaken",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 353857015913476
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 1: марш к флагу завершён, Бит близко и угроза в его зрении -> идём рубить",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 425089325910775,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 254641122147099,
+											"parameters": {
+												"instance-variable": "cMode",
+												"comparison": 0,
+												"value": "\"warlord\""
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 120486416097730,
+											"parameters": {
+												"instance-variable": "cGoPoint"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 654735032891888,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 3,
+												"value": "Self.cGuardDist"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aBit",
+											"sid": 576181100473969,
+											"parameters": {
+												"instance-variable": "tUnitUID",
+												"comparison": 1,
+												"value": "-1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 985135994417751,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 271666378739814,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"bitDanger\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 646962585017649,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 729491105902373
+										}
+									],
+									"sid": 174216763555391
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 2: Бит ушёл дальше радиуса зрения -> следуем за ним, тернии игнорируем",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 750781750410530,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 733266231984717,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 4,
+												"value": "aBit.visionRadius"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 763359288867586,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 706754725246875,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"followBit\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 996448384487992,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 603934388973473
+										}
+									],
+									"sid": 497520704787000
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 3: гистерезис рубки - остаёмся в clawsRun, пока цель не разорвала дистанцию",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 390783221583105,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 756357085019090,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 182198072421834,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 185171203029920,
+											"parameters": {
+												"instance-variable": "cDist",
+												"comparison": 3,
+												"value": "Self.clawsExit"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 299914162102292,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 797332669206100,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 865145125800382,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"run\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 205651312016396
+										}
+									],
+									"sid": 250969676405392
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 4: вход в рубку - подошли на clawsEnter",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 909825325880960,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 677167090700171,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 279527665873782,
+											"parameters": {
+												"instance-variable": "cDist",
+												"comparison": 3,
+												"value": "Self.clawsEnter"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 801438221993171,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 727309048213127,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 308146353162809,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"run\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 909620607107513
+										}
+									],
+									"sid": 310489887512765
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 5: цель есть, но далеко -> бежим к ней (bitDanger)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 830665555716586,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 705206717376928,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 569189036307586,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 939064745475950,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"bitDanger\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 169263089262566,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 180248467208335
+										}
+									],
+									"sid": 328958683516824,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Прыжок к новой цели, если она не та, к которой уже прыгали",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 268280193432705,
+													"parameters": {
+														"instance-variable": "cTargUID",
+														"comparison": 1,
+														"value": "cyclops.TUID"
+													}
+												}
+											],
+											"actions": [
+												{
+													"customAction": "goToTarg",
+													"objectClass": "cyclops",
+													"sid": 367305958844793
+												}
+											],
+											"sid": 139193958173071
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 6: цели нет, но есть сфера -> подход к сфере (sfer)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 320167826547477,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 143771078824318,
+											"parameters": {
+												"instance-variable": "cSferUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 907546784426679,
+											"parameters": {
+												"instance-variable": "cMode",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 741568759482439,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 854536709586181,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 748923795066930,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"arriv\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 920306661867835
+										}
+									],
+									"sid": 343393770852885
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 7: сопровождение - Бит отошёл за cFollowDist",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 351240370918209,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 344552239908973,
+											"parameters": {
+												"instance-variable": "cDistBit",
+												"comparison": 4,
+												"value": "Self.cFollowDist"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 480941765773705,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 139028031388657,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"followBit\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 520947303976107,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 416142547884360
+										}
+									],
+									"sid": 728871156118007
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 8: поиск сферы - активность не сфера, сканируем ближайшую энергосферу",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 267439853245552,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 996267738161530,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 203911892715216,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"callFunction": "cycSphere",
+											"sid": 250534322975577
+										}
+									],
+									"sid": 405255071259846
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 9: рубили, но цель исчезла -> реакция после боя (midAnim)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 839042144115285,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 805949851297951,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 796184554352482,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 3,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 691324238806140,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 872795451099887,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"midAnim\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 501384602597571,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 952871833795563
+										}
+									],
+									"sid": 340692202557402
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 10: опасность для Бита на дальней дистанции -> патруль в сторону угрозы",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 210638708285575,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aBit",
+											"sid": 185886836046079,
+											"parameters": {
+												"instance-variable": "dangerUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 203367419604299,
+											"parameters": {
+												"instance-variable": "cBitSafe",
+												"comparison": 0,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 670721031645248,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 839953798002146,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"patrol\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 312524149909299,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 805253814332304
+										}
+									],
+									"sid": 814567599563147
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 11: Бит защищён (сейф-зона, скрыт) -> беспечная активность",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 412704997455055,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 109796783025260,
+											"parameters": {
+												"instance-variable": "cBitSafe",
+												"comparison": 4,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 866661796723801,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 954416923075655,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"safeBit\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 488317575616709,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 881190638857630
+										}
+									],
+									"sid": 607446260871276
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 12: шуточное преследование Бита",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 865988236352339,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 121426343538417,
+											"parameters": {
+												"first-value": "random(100)",
+												"comparison": 2,
+												"second-value": "5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 537073206132697,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 567161833003291,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"huntBit\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 851166247808360,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 921868075214646
+										}
+									],
+									"sid": 425303563069100
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 13: праздное блуждание",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 199168031375391,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 827510127447496,
+											"parameters": {
+												"first-value": "random(100)",
+												"comparison": 2,
+												"second-value": "10"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 608142271535906,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 166668267753023,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"idleWander\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 616196670669310,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"walk\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 809905249497123
+										}
+									],
+									"sid": 418792620298312
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 14: базовая активность - праздная анимация",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 143230343447769,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 232584564471859,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 828695273311309,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"idleAnim\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 904874994764978,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 493137400902229
+										}
+									],
+									"sid": 327965448194906
+								},
+								{
+									"eventType": "comment",
+									"text": "старая"
+								},
 								{
 									"eventType": "comment",
 									"text": "Совместное восприятие: прибыл по команде в точку -> Бит близко и есть угроза -> охрана Бита",
@@ -7494,7 +9647,8 @@
 											"sid": 909584140830657
 										}
 									],
-									"sid": 908571586216477
+									"sid": 908571586216477,
+									"disabled": true
 								},
 								{
 									"eventType": "comment",
@@ -7558,7 +9712,8 @@
 											"sid": 508495137620101
 										}
 									],
-									"sid": 178030028601272
+									"sid": 178030028601272,
+									"disabled": true
 								},
 								{
 									"eventType": "comment",
@@ -7591,6 +9746,7 @@
 									],
 									"actions": [],
 									"sid": 748554676070462,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "comment",
@@ -7659,7 +9815,8 @@
 													"sid": 595089522448065
 												}
 											],
-											"sid": 175858312859384
+											"sid": 175858312859384,
+											"disabled": true
 										},
 										{
 											"eventType": "comment",
@@ -7723,7 +9880,8 @@
 													"sid": 502987737717906
 												}
 											],
-											"sid": 894014876327644
+											"sid": 894014876327644,
+											"disabled": true
 										},
 										{
 											"eventType": "comment",
@@ -7778,6 +9936,7 @@
 												}
 											],
 											"sid": 337958292565343,
+											"disabled": true,
 											"children": [
 												{
 													"eventType": "block",
@@ -7800,7 +9959,8 @@
 															"sid": 861230545187619
 														}
 													],
-													"sid": 768705462579209
+													"sid": 768705462579209,
+													"disabled": true
 												}
 											]
 										}
@@ -7878,7 +10038,8 @@
 											"sid": 383544745357917
 										}
 									],
-									"sid": 369702196128048
+									"sid": 369702196128048,
+									"disabled": true
 								},
 								{
 									"eventType": "comment",
@@ -7942,7 +10103,8 @@
 											"sid": 992236913769203
 										}
 									],
-									"sid": 575267916071747
+									"sid": 575267916071747,
+									"disabled": true
 								},
 								{
 									"eventType": "comment",
@@ -7979,7 +10141,8 @@
 											"sid": 293726716041698
 										}
 									],
-									"sid": 899073318712748
+									"sid": 899073318712748,
+									"disabled": true
 								},
 								{
 									"eventType": "comment",
@@ -8044,7 +10207,8 @@
 											"sid": 183267333790874
 										}
 									],
-									"sid": 804258742261521
+									"sid": 804258742261521,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -8099,7 +10263,8 @@
 											"sid": 584964291034080
 										}
 									],
-									"sid": 270388166933363
+									"sid": 270388166933363,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -8144,7 +10309,8 @@
 											"sid": 762929956224197
 										}
 									],
-									"sid": 270697568382011
+									"sid": 270697568382011,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -8189,7 +10355,8 @@
 											"sid": 392821103074099
 										}
 									],
-									"sid": 308760505742470
+									"sid": 308760505742470,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -8234,7 +10401,8 @@
 											"sid": 200648683291610
 										}
 									],
-									"sid": 576935819192040
+									"sid": 576935819192040,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -8269,7 +10437,8 @@
 											"sid": 468401552978893
 										}
 									],
-									"sid": 676517553237854
+									"sid": 676517553237854,
+									"disabled": true
 								}
 							]
 						}
