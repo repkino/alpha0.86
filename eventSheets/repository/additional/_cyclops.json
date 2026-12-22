@@ -15408,7 +15408,7 @@
 						},
 						{
 							"eventType": "comment",
-							"text": "Универсальный слой анимации движения: имя анимации определяется ТОЛЬКО moveType и base.direct. walk -> prio 4 (перебиваемый), run -> prio 11 (рубка). Стояние через cycStop. Работает при любом cAct, пока !cAnimLock.",
+							"text": "УНИВЕРСАЛЬНЫЙ СЛОЙ ЛОКОМОЦИИ (фикс рестарта run)\nrun целится в цель стабильным вектором, walk — по MovingAngle.\nАнимация ставится прямым set-animation ТОЛЬКО при реальной смене имени, чтобы не перезапускать кадр каждый тик.\nПриоритет верхних FSM держит cAnimLock, а не cycanim/cPrio.",
 							"background-color": [
 								0.33,
 								0.73,
@@ -15422,7 +15422,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "base",
-									"sid": 901734513701092,
+									"sid": 800647451919280,
 									"parameters": {
 										"instance-variable": "name",
 										"comparison": 0,
@@ -15432,7 +15432,7 @@
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "aSco",
-									"sid": 174226381566926,
+									"sid": 460576555285256,
 									"parameters": {
 										"instance-variable": "cAnimLock"
 									},
@@ -15440,7 +15440,7 @@
 								}
 							],
 							"actions": [],
-							"sid": 928127438058996,
+							"sid": 211307907321289,
 							"children": [
 								{
 									"eventType": "block",
@@ -15448,7 +15448,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "base",
-											"sid": 689304615798367,
+											"sid": 256131251784343,
 											"parameters": {
 												"instance-variable": "move"
 											}
@@ -15456,60 +15456,157 @@
 									],
 									"actions": [
 										{
-											"callFunction": "cycface",
-											"sid": 739881913831312,
-											"parameters": [
-												"base.mt.MovingAngle",
-												"\"6\""
-											]
-										},
-										{
 											"id": "set-boolean-instvar",
 											"objectClass": "cyclops",
-											"sid": 820094640296356,
+											"sid": 762127263969214,
 											"parameters": {
 												"instance-variable": "stop",
 												"value": "false"
 											}
 										}
 									],
-									"sid": 147997439954411,
+									"sid": 826443662569853,
 									"children": [
 										{
 											"eventType": "block",
 											"conditions": [
 												{
-													"id": "compare-two-values",
-													"objectClass": "System",
-													"sid": 983475922481903,
+													"id": "compare-instance-variable",
+													"objectClass": "cyclops",
+													"sid": 392634646449385,
 													"parameters": {
-														"first-value": "cyclops.AnimationName",
-														"comparison": 1,
-														"second-value": "cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)"
+														"instance-variable": "moveType",
+														"comparison": 0,
+														"value": "\"run\""
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 804461444499118,
+													"parameters": {
+														"instance-variable": "cTargUID",
+														"comparison": 4,
+														"value": "0"
+													}
+												},
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "tUnits",
+													"sid": 589969985171399,
+													"parameters": {
+														"unique-id": "aSco.cTargUID"
 													}
 												}
 											],
 											"actions": [
 												{
-													"id": "set-animation",
-													"objectClass": "cyclops",
-													"sid": 405366601408103,
-													"parameters": {
-														"animation": "cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
-														"from": "beginning"
-													}
-												},
-												{
-													"id": "set-instvar-value",
-													"objectClass": "base",
-													"sid": 512288142715010,
-													"parameters": {
-														"instance-variable": "dirOld",
-														"value": "base.direct"
-													}
+													"callFunction": "cycface",
+													"sid": 473347726553397,
+													"parameters": [
+														"angle(base.X,base.Y,tUnits.X,tUnits.Y)",
+														"\"6\""
+													]
 												}
 											],
-											"sid": 521771086135937
+											"sid": 218203733981375,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 613991802218459,
+															"parameters": {
+																"first-value": "cyclops.AnimationName",
+																"comparison": 1,
+																"second-value": "cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-animation",
+															"objectClass": "cyclops",
+															"sid": 229694118246520,
+															"parameters": {
+																"animation": "cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "base",
+															"sid": 739379378248248,
+															"parameters": {
+																"instance-variable": "dirOld",
+																"value": "base.direct"
+															}
+														}
+													],
+													"sid": 815882170327927
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 664595792427938
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 374142979551680,
+													"parameters": [
+														"base.mt.MovingAngle",
+														"\"6\""
+													]
+												}
+											],
+											"sid": 590420304200746,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 342758631078972,
+															"parameters": {
+																"first-value": "cyclops.AnimationName",
+																"comparison": 1,
+																"second-value": "cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-animation",
+															"objectClass": "cyclops",
+															"sid": 260218995606196,
+															"parameters": {
+																"animation": "cyclops.moveType & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)",
+																"from": "beginning"
+															}
+														},
+														{
+															"id": "set-instvar-value",
+															"objectClass": "base",
+															"sid": 657514767232262,
+															"parameters": {
+																"instance-variable": "dirOld",
+																"value": "base.direct"
+															}
+														}
+													],
+													"sid": 925000679015655
+												}
+											]
 										}
 									]
 								},
@@ -15519,12 +15616,12 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 614298927448923
+											"sid": 573359700779415
 										},
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "cyclops",
-											"sid": 857149595446140,
+											"sid": 824349789090015,
 											"parameters": {
 												"instance-variable": "stop"
 											},
@@ -15533,62 +15630,12 @@
 									],
 									"actions": [
 										{
-											"callFunction": "cycface",
-											"sid": 444610706842592,
-											"parameters": [
-												"aSco.cFaceAngle",
-												"\"8\""
-											]
+											"customAction": "cycStop",
+											"objectClass": "cyclops",
+											"sid": 630295185847301
 										}
 									],
-									"sid": 411007755612253,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-two-values",
-													"objectClass": "System",
-													"sid": 979415478852049,
-													"parameters": {
-														"first-value": "cyclops.AnimationName",
-														"comparison": 1,
-														"second-value": "\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-animation",
-													"objectClass": "cyclops",
-													"sid": 637580599725225,
-													"parameters": {
-														"animation": "\"stop\" & (base.direct=3?1:base.direct=4?0:base.direct=5?7:base.direct)",
-														"from": "beginning"
-													}
-												},
-												{
-													"id": "set-instvar-value",
-													"objectClass": "base",
-													"sid": 124496947988053,
-													"parameters": {
-														"instance-variable": "dirOld",
-														"value": "base.direct"
-													}
-												},
-												{
-													"id": "set-boolean-instvar",
-													"objectClass": "cyclops",
-													"sid": 956067936649892,
-													"parameters": {
-														"instance-variable": "stop",
-														"value": "true"
-													}
-												}
-											],
-											"sid": 748506474184575
-										}
-									]
+									"sid": 769214114980907
 								}
 							]
 						},
