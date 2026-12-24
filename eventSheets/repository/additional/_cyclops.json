@@ -1979,6 +1979,7 @@
 											"id": "set-boolean-instvar",
 											"objectClass": "aSco",
 											"sid": 922142394525271,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "guardBit",
 												"value": "true"
@@ -3087,7 +3088,7 @@
 													"actions": [
 														{
 															"type": "comment",
-															"text": "Единый центр зрения: в охране флага мерим от флага (cGuardPoint), в остальных режимах - от циклопа. Заменить этим действием существующее 'Set tUnits.cycDist' внутри for-each tUnits в cycCheck.",
+															"text": "Единый центр зрения берётся из проекции (cViewX/cViewY): в охране флага - флаг, в погоне и марше - циклоп. Заменить этим действием существующее 'Set tUnits.cycDist' внутри for-each tUnits в cycCheck.",
 															"background-color": [
 																0.49,
 																0.7,
@@ -3098,20 +3099,10 @@
 														{
 															"id": "set-instvar-value",
 															"objectClass": "tUnits",
-															"sid": 465644997530571,
+															"sid": 711833341801934,
 															"parameters": {
 																"instance-variable": "cycDist",
-																"value": "Functions.getIsoDist(aSco.cGuardPoint ? aSco.cWX : base.X, aSco.cGuardPoint ? aSco.cWY : base.Y, tUnits.X, tUnits.Y)"
-															}
-														},
-														{
-															"id": "set-instvar-value",
-															"objectClass": "tUnits",
-															"sid": 323484740056993,
-															"disabled": true,
-															"parameters": {
-																"instance-variable": "cycDist",
-																"value": "Functions.getIsoDist(base.X, base.Y, tUnits.X, tUnits.Y)"
+																"value": "Functions.getIsoDist(aSco.cViewX, aSco.cViewY, tUnits.X, tUnits.Y)"
 															}
 														}
 													],
@@ -3847,17 +3838,7 @@
 						},
 						{
 							"eventType": "comment",
-							"text": "ПРОЕКЦИЯ РЕЖИМА (Стена 3). Вставить в группу cycVision, ВЫШЕ функции cycRescan.\n\ncMode перестаёт быть решением и становится производной от факта владения.\nПисатели cMode теперь: эта функция (вне замка) и владельцы под замком (addCyclops, cycOut, прибытие к сфере).\nГейт NOT cAnimLock на самой функции: пока цепочка FSM держит владение (spawn, grab, grabEnergo, energoYum) - проекция молчит.",
-							"background-color": [
-								0.33,
-								0.73,
-								0.48,
-								1
-							]
-						},
-						{
-							"eventType": "comment",
-							"text": "cViewRad перестаёт быть константой-настройкой и становится живым радиусом: марш к флагу (cGoPoint) -> warlordDist, охрана флага (cGuardPoint) -> cGPRad. Драйвер - факты владения, а не cAct: пока идёт бой у флага (bitDanger/clawsRun), cGuardPoint остаётся true и радиус не скачет.",
+							"text": "ПРОЕКЦИЯ РЕЖИМА, ЦЕНТРА И РАДИУСА ЗРЕНИЯ\n\ncMode - производная от факта владения. cViewX/cViewY - центр зрения, cViewRad - живой радиус. guardBit - тоже проекция: BitVision поставляет цели в bodyguard и при dubleCheck у флага.",
 							"background-color": [
 								0.33,
 								0.73,
@@ -3922,7 +3903,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 408200242663816,
+											"sid": 240693808826213,
 											"parameters": {
 												"instance-variable": "cSferUID",
 												"comparison": 4,
@@ -3932,7 +3913,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 951780500674769,
+											"sid": 540780851880877,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -3942,7 +3923,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 370725872052329,
+											"sid": 363006535708614,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -3952,7 +3933,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 689666608224560,
+											"sid": 337621548140697,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -3962,7 +3943,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 252849790294878,
+											"sid": 940149738639483,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -3972,7 +3953,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 821601045859664,
+											"sid": 735182418433954,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -3982,7 +3963,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 376855692965015,
+											"sid": 300936289621403,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -3994,14 +3975,14 @@
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 821647754381904,
+											"sid": 536661186619017,
 											"parameters": {
 												"variable": "mode",
 												"value": "\"sfer\""
 											}
 										}
 									],
-									"sid": 553327272745408,
+									"sid": 890936466341304,
 									"isOrBlock": true
 								},
 								{
@@ -4010,7 +3991,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "aSco",
-											"sid": 776982704571608,
+											"sid": 128550732986913,
 											"parameters": {
 												"instance-variable": "cGoPoint"
 											}
@@ -4018,7 +3999,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "aSco",
-											"sid": 579861911296972,
+											"sid": 916219336184796,
 											"parameters": {
 												"instance-variable": "cGuardPoint"
 											}
@@ -4026,7 +4007,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 921384501888894,
+											"sid": 385938952815689,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -4036,7 +4017,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 338295243715138,
+											"sid": 694306721605434,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -4046,7 +4027,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 233489057032762,
+											"sid": 765973290771641,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -4058,14 +4039,14 @@
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 873149817037424,
+											"sid": 165466287645566,
 											"parameters": {
 												"variable": "mode",
 												"value": "\"warlord\""
 											}
 										}
 									],
-									"sid": 351754881588491,
+									"sid": 919167104011031,
 									"isOrBlock": true
 								},
 								{
@@ -4074,7 +4055,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 763070521955030,
+											"sid": 626788871919729,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -4086,44 +4067,80 @@
 										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
-											"sid": 522498046796907,
+											"sid": 525521733765304,
 											"parameters": {
 												"variable": "mode",
 												"value": "\"out\""
 											}
 										}
 									],
-									"sid": 233948439788101
+									"sid": 604723222791050
 								},
 								{
 									"eventType": "block",
 									"conditions": [],
 									"actions": [
 										{
-											"type": "comment",
-											"text": "Единственная запись cMode. Залипание невозможно: нет подходящего факта - падает в bodyguard.",
-											"background-color": [
-												0.49,
-												0.7,
-												0.38,
-												1
-											]
-										},
-										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 937080204581378,
+											"sid": 806096162420801,
 											"parameters": {
 												"instance-variable": "cMode",
 												"value": "mode"
 											}
 										}
 									],
-									"sid": 914741643727571
+									"sid": 145612433454962
 								},
 								{
 									"eventType": "comment",
-									"text": "Проекция радиуса зрения. cGPRad и warlordDist - хранилища-настройки, cViewRad - живой радиус для cycCheck.",
+									"text": "Центр зрения. По умолчанию центр - циклоп (марш, погоня, bodyguard). В охране флага центр - флаг. Погоня (bitDanger/clawsRun) центр возвращает циклопу.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "base",
+											"sid": 530597613079840,
+											"parameters": {
+												"instance-variable": "name",
+												"comparison": 0,
+												"value": "\"cyclops\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 205012699601356,
+											"parameters": {
+												"instance-variable": "cViewX",
+												"value": "base.X"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 510907538158853,
+											"parameters": {
+												"instance-variable": "cViewY",
+												"value": "base.Y"
+											}
+										}
+									],
+									"sid": 334061409398302
+								},
+								{
+									"eventType": "comment",
+									"text": "Радиус зрения из хранилищ-настроек: марш - warlordDist, охрана - cGPRad.",
 									"background-color": [
 										0.49,
 										0.7,
@@ -4137,7 +4154,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "aSco",
-											"sid": 457740855936306,
+											"sid": 386671912853590,
 											"parameters": {
 												"instance-variable": "cGoPoint"
 											}
@@ -4147,14 +4164,14 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 123431275698995,
+											"sid": 321316439078640,
 											"parameters": {
 												"instance-variable": "cViewRad",
 												"value": "Self.warlordDist"
 											}
 										}
 									],
-									"sid": 704147334450603
+									"sid": 734562627209722
 								},
 								{
 									"eventType": "block",
@@ -4162,7 +4179,7 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "aSco",
-											"sid": 753543135891626,
+											"sid": 673800987480905,
 											"parameters": {
 												"instance-variable": "cGuardPoint"
 											}
@@ -4172,14 +4189,181 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 602097686672748,
+											"sid": 255186542963156,
 											"parameters": {
 												"instance-variable": "cViewRad",
 												"value": "Self.cGPRad"
 											}
 										}
 									],
-									"sid": 753844631828806
+									"sid": 416505680186027
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 283849410599349,
+											"parameters": {
+												"instance-variable": "cGuardPoint"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 562049625592898,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"guardFlag\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 534070491755537,
+											"parameters": {
+												"instance-variable": "cViewX",
+												"value": "Self.cWX"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 652491200908794,
+											"parameters": {
+												"instance-variable": "cViewY",
+												"value": "Self.cWY"
+											}
+										}
+									],
+									"sid": 604412959359331
+								},
+								{
+									"eventType": "comment",
+									"text": "guardBit - проекция: BitVision поставляет цели в bodyguard ИЛИ в охране флага при dubleCheck (флаг или циклоп внутри cGuardDist от Бита).",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 892515522951481,
+											"parameters": {
+												"instance-variable": "guardBit",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 479168600405504
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 985164648853813,
+											"parameters": {
+												"instance-variable": "cMode",
+												"comparison": 0,
+												"value": "\"bodyguard\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 122952801339927,
+											"parameters": {
+												"instance-variable": "guardBit",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 788547897340933
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 535124348461174,
+											"parameters": {
+												"instance-variable": "cGuardPoint"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 703781841708693,
+											"parameters": {
+												"first-value": "Functions.getIsoDist(aSco.cWX, aSco.cWY, senseDist.X, senseDist.Y)",
+												"comparison": 3,
+												"second-value": "aSco.cGuardDist"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 560623482405703,
+											"parameters": {
+												"instance-variable": "guardBit",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 399283471133722
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 245440825577656,
+											"parameters": {
+												"instance-variable": "cGuardPoint"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 135359217156019,
+											"parameters": {
+												"first-value": "aSco.cDistBit",
+												"comparison": 3,
+												"second-value": "aSco.cGuardDist"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 411902414969228,
+											"parameters": {
+												"instance-variable": "guardBit",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 318944040395809
 								}
 							]
 						}
@@ -4188,7 +4372,7 @@
 				},
 				{
 					"eventType": "comment",
-					"text": "НОВАЯ cycRescan (замена старой целиком: удалить старую функцию cycRescan, вставить эту).\n\nПорядок жёсткий: ИЗМЕРЕНИЕ -> ПРОЕКЦИЯ -> РАДАР -> РЕШЕНИЕ.\ncDistBit и cMode считаются ДО радара и ДО решателя.\nГейт решения переведён на И (было ИЛИ): решатель молчит при отзыве И при замке.",
+					"text": "радар по фактам владения (guardBit), а не по cAct.\n\nПорядок: ИЗМЕРЕНИЕ -> ПРОЕКЦИЯ -> РАДАР -> РЕШЕНИЕ. Радар больше не зависит от решения таблицы: пока идёт бой у флага, guardBit остаётся true и dubleCheck не выключается.",
 					"background-color": [
 						0.33,
 						0.73,
@@ -4234,7 +4418,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "base",
-									"sid": 507882724599581,
+									"sid": 553739763720640,
 									"parameters": {
 										"instance-variable": "name",
 										"comparison": 0,
@@ -4246,18 +4430,18 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "aSco",
-									"sid": 890352450964097,
+									"sid": 795537235380024,
 									"parameters": {
 										"instance-variable": "cDistBit",
 										"value": "Functions.getIsoDist(base.X, base.Y, senseDist.X, senseDist.Y)"
 									}
 								}
 							],
-							"sid": 605346244640316
+							"sid": 963535013623000
 						},
 						{
 							"eventType": "comment",
-							"text": "cycsafe вынесен из-под фильтра base=cyclops: внутри он пикает base.name=Bit, а под чужим пиком эта ветка не срабатывала и cBitSafe всегда оставался 0.",
+							"text": "cycsafe вынесен из-под фильтра base=cyclops: внутри он пикает base.name=Bit.",
 							"background-color": [
 								0.49,
 								0.7,
@@ -4271,18 +4455,18 @@
 							"actions": [
 								{
 									"callFunction": "cycsafe",
-									"sid": 286764690310919
+									"sid": 591458397482840
 								},
 								{
 									"callFunction": "cycModeDerive",
-									"sid": 415208757370178
+									"sid": 642532558991324
 								}
 							],
-							"sid": 836773332023993
+							"sid": 516973873115752
 						},
 						{
 							"eventType": "comment",
-							"text": "Радар: выбор источника целей по cMode, который спроецирован строкой выше.",
+							"text": "Радар: три ветки по фактам владения. bodyguard - BitVision. warlord с guardBit - dubleCheck (своё зрение + BitVision). иначе - singleCheck (своё зрение с центра и радиусом, спроецированными выше).",
 							"background-color": [
 								0.49,
 								0.7,
@@ -4296,7 +4480,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "aSco",
-									"sid": 709152441708367,
+									"sid": 605964675709952,
 									"parameters": {
 										"instance-variable": "cMode",
 										"comparison": 0,
@@ -4307,10 +4491,10 @@
 							"actions": [
 								{
 									"callFunction": "BitCheck",
-									"sid": 818221951458856
+									"sid": 311074869015683
 								}
 							],
-							"sid": 191630009978948
+							"sid": 481837139862799
 						},
 						{
 							"eventType": "block",
@@ -4318,12 +4502,12 @@
 								{
 									"id": "else",
 									"objectClass": "System",
-									"sid": 928032737842894
+									"sid": 355595672552946
 								},
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "aSco",
-									"sid": 985245363030033,
+									"sid": 842813201371735,
 									"parameters": {
 										"instance-variable": "cMode",
 										"comparison": 0,
@@ -4331,37 +4515,25 @@
 									}
 								},
 								{
-									"id": "compare-instance-variable",
+									"id": "is-boolean-instance-variable-set",
 									"objectClass": "aSco",
-									"sid": 349593617971657,
+									"sid": 845676503717090,
 									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"guardFlag\""
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 391460299146138,
-									"parameters": {
-										"instance-variable": "cDistBit",
-										"comparison": 3,
-										"value": "Self.cGuardDist"
+										"instance-variable": "guardBit"
 									}
 								}
 							],
 							"actions": [
 								{
 									"callFunction": "cycCheck",
-									"sid": 448997833504207
+									"sid": 215788567597741
 								},
 								{
 									"callFunction": "BitCheck",
-									"sid": 244811228200152
+									"sid": 947654073536596
 								}
 							],
-							"sid": 671192858979316
+							"sid": 924709514065914
 						},
 						{
 							"eventType": "block",
@@ -4369,57 +4541,20 @@
 								{
 									"id": "else",
 									"objectClass": "System",
-									"sid": 681276082852956
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 123286773760768,
-									"parameters": {
-										"instance-variable": "cMode",
-										"comparison": 0,
-										"value": "\"warlord\""
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 199285210397606,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"guardFlag\""
-									}
+									"sid": 628201284238926
 								}
 							],
 							"actions": [
 								{
 									"callFunction": "cycCheck",
-									"sid": 288695912372977
+									"sid": 135063279993292
 								}
 							],
-							"sid": 676471822809807
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "else",
-									"objectClass": "System",
-									"sid": 223192528320177
-								}
-							],
-							"actions": [
-								{
-									"callFunction": "cycCheck",
-									"sid": 399240538928126
-								}
-							],
-							"sid": 169111056593437
+							"sid": 269880070110567
 						},
 						{
 							"eventType": "comment",
-							"text": "Стена 2: решение. Гейт по И: не отзыв И не замок. Пока цепочка FSM держит владение, решатель не перетирает cAct.",
+							"text": "Стена 2: решение. Гейт по И: не отзыв И не замок.",
 							"background-color": [
 								0.49,
 								0.7,
@@ -4433,7 +4568,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "aSco",
-									"sid": 177926738091227,
+									"sid": 450885313020010,
 									"parameters": {
 										"instance-variable": "cAct",
 										"comparison": 1,
@@ -4443,7 +4578,7 @@
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "aSco",
-									"sid": 844504515181899,
+									"sid": 191107850131994,
 									"parameters": {
 										"instance-variable": "cAnimLock"
 									},
@@ -4453,10 +4588,10 @@
 							"actions": [
 								{
 									"callFunction": "cycDecideTik",
-									"sid": 388466534680896
+									"sid": 646599171501769
 								}
 							],
-							"sid": 378022052116552
+							"sid": 565841955259814
 						}
 					]
 				},
@@ -12699,6 +12834,7 @@
 											"id": "set-boolean-instvar",
 											"objectClass": "aSco",
 											"sid": 206614823763715,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "guardBit",
 												"value": "false"
@@ -13043,6 +13179,7 @@
 											"id": "set-boolean-instvar",
 											"objectClass": "aSco",
 											"sid": 583001016191531,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "guardBit",
 												"value": "true"
@@ -13219,6 +13356,7 @@
 											"id": "set-boolean-instvar",
 											"objectClass": "aSco",
 											"sid": 788939806089454,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "guardBit",
 												"value": "false"
