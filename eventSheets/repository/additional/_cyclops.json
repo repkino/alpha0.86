@@ -2083,6 +2083,24 @@
 											"parameters": [
 												true
 											]
+										},
+										{
+											"type": "comment",
+											"text": "Пауза после спавна. ДОБАВИТЬ последним действием в блок «on animation finished sco \"cyclops\"». cycmid перекроет cAct/cPrio, выставленные выше в этом же блоке.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"callFunction": "cycmid",
+											"sid": 913285381211310,
+											"parameters": [
+												"aSco.cSpawnAnim",
+												"aSco.cSpawnPause"
+											]
 										}
 									],
 									"sid": 187421912732563,
@@ -2421,6 +2439,34 @@
 											"parameters": {
 												"instance-variable": "cAnimLock",
 												"value": "true"
+											}
+										},
+										{
+											"type": "comment",
+											"text": "Отзыв посреди паузы: таймер midAnim гасим, cMidOn снимаем. ДОБАВИТЬ в первый блок действий функции cycOut (там, где гасятся группы).",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 387908729502209,
+											"parameters": {
+												"instance-variable": "cMidOn",
+												"value": "false"
+											}
+										},
+										{
+											"id": "stop-timer",
+											"objectClass": "cyclops",
+											"sid": 465989830432290,
+											"behaviorType": "Timer",
+											"parameters": {
+												"tag": "\"midAnim\""
 											}
 										},
 										{
@@ -8297,7 +8343,7 @@
 						{
 							"id": "on-animation-finished",
 							"objectClass": "cyclops",
-							"sid": 432939539185016,
+							"sid": 725543653193505,
 							"parameters": {
 								"animation": "\"jump\""
 							}
@@ -8307,14 +8353,84 @@
 						{
 							"id": "set-instvar-value",
 							"objectClass": "cyclops",
-							"sid": 225174822604519,
+							"sid": 771473573547202,
 							"parameters": {
 								"instance-variable": "animPriority",
 								"value": "0"
 							}
 						}
 					],
-					"sid": 260264892183405
+					"sid": 388597596191177
+				},
+				{
+					"eventType": "comment",
+					"text": "ВЫХОД ИЗ ПАУЗЫ. Вставить на уровень группы cyclops рядом с блоком «Сброс владения после jump» (НЕ внутрь cycIdle/cycSphere). Таймер снимает cMidOn всегда; решение пересматривается только если пауза ещё жива (cAct=\"midAnim\"). Прерванная пауза (тернии, приказ) таймер доигрывает вхолостую.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-timer",
+							"objectClass": "cyclops",
+							"sid": 849930401108608,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"midAnim\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "base",
+							"sid": 873458081801417,
+							"parameters": {
+								"instance-variable": "name",
+								"comparison": 0,
+								"value": "\"cyclops\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "aSco",
+							"sid": 435293533507581,
+							"parameters": {
+								"instance-variable": "cMidOn",
+								"value": "false"
+							}
+						}
+					],
+					"sid": 758779609790857,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 198283470585742,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"midAnim\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "cycDecideTik",
+									"sid": 460560617302641
+								}
+							],
+							"sid": 766810087062803
+						}
+					]
 				},
 				{
 					"eventType": "comment",
@@ -8975,6 +9091,16 @@
 												"comparison": 1,
 												"value": "\"sferYum\""
 											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 122326404060894,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"midAnim\""
+											}
 										}
 									],
 									"actions": [
@@ -9089,6 +9215,60 @@
 										}
 									],
 									"sid": 728871156118007
+								},
+								{
+									"eventType": "comment",
+									"text": "СТРОКА 7.5 (удержание паузы midAnim, prio 8). Вставить в cycDecideTik МЕЖДУ блоком «Строка 7: сопровождение - Бит отошёл за cFollowDist» и блоком под комментарием «СТРОКА 6.0 (sferYum)...». Строка ничего не пишет: активность уже стоит, cycEnter не нужен. Всё, что выше по шкале (moveToFlag 13, clawsRun 11, bitDanger 10, guardFlag 9, followBit 8.1), перезаписывает cAct - пауза снимается сама, поэтому паузы живут только в отсутствие терний и приказов.",
+									"background-color": [
+										0.4823529411764706,
+										0.7764705882352941,
+										0.8352941176470589,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 385299871908834,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 147405170169777,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"midAnim\""
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 603702150453635,
+											"parameters": {
+												"instance-variable": "cMidOn"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 263132221010193,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 421653896078431
 								},
 								{
 									"eventType": "comment",
@@ -9374,7 +9554,72 @@
 											"sid": 952871833795563
 										}
 									],
-									"sid": 340692202557402
+									"sid": 340692202557402,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 9: рубили, но цель исчезла. Вместо мгновенного midAnim/cycEnter - пауза cycmid с настраиваемой длительностью cWinPause и анимацией cWinAnim.",
+									"background-color": [
+										0.4823529411764706,
+										0.7764705882352941,
+										0.8352941176470589,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 147927577849097,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 815482826676181,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"clawsRun\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 906658948128080,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 3,
+												"value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 643132734445913,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"callFunction": "cycmid",
+											"sid": 971519060359903,
+											"parameters": [
+												"aSco.cWinAnim",
+												"aSco.cWinPause"
+											]
+										}
+									],
+									"sid": 459963859040017
 								},
 								{
 									"eventType": "comment",
@@ -12540,7 +12785,7 @@
 						},
 						{
 							"eventType": "comment",
-							"text": "Прибытие к флагу по дистанции.\nТриггер on-arrived не различает прибытие к флагу и прибытие к цели (бой на марше поднимал охрану флага и дёргал анимацию). Теперь переход - проекция: приказ жив (cGoPoint), зоны флага достигли (isoDist <= cDelta + 24). Срабатывает после любого боя и при перестановке флага.",
+							"text": "Прибытие к флагу по дистанции.\nТриггер on-arrived не различает прибытие к флагу и прибытие к цели (бой на марше поднимал охрану флага и дёргал анимацию). Теперь переход - проекция: приказ жив (cGoPoint), зоны флага достигли (isoDist <= cDelta + 24). Срабатывает после любого боя и при перестановке флага.\nУбраны cAct=\"guardFlag\", cMain и cycEnter: вместо них пауза cycmid. cGuardPoint=true ставим сразу - владение точкой фиксируется, а вход в guardFlag даст таймер паузы (строка 5.2).",
 							"background-color": [
 								0.49,
 								0.7,
@@ -12552,9 +12797,15 @@
 							"eventType": "block",
 							"conditions": [
 								{
+									"id": "on-arrived",
+									"objectClass": "base",
+									"sid": 594094746785934,
+									"behaviorType": "mt"
+								},
+								{
 									"id": "compare-instance-variable",
 									"objectClass": "base",
-									"sid": 108257159702599,
+									"sid": 414042918265493,
 									"parameters": {
 										"instance-variable": "name",
 										"comparison": 0,
@@ -12564,7 +12815,7 @@
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "aSco",
-									"sid": 238616465686076,
+									"sid": 882475175402618,
 									"parameters": {
 										"instance-variable": "cGoPoint"
 									}
@@ -12572,7 +12823,7 @@
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "aSco",
-									"sid": 894270900461791,
+									"sid": 947834868136849,
 									"parameters": {
 										"instance-variable": "cGuardPoint"
 									},
@@ -12581,7 +12832,7 @@
 								{
 									"id": "compare-two-values",
 									"objectClass": "System",
-									"sid": 680075299996330,
+									"sid": 366181577181727,
 									"parameters": {
 										"first-value": "Functions.getIsoDist(base.X, base.Y, aSco.cWX, aSco.cWY)",
 										"comparison": 3,
@@ -12593,7 +12844,7 @@
 								{
 									"id": "set-boolean-instvar",
 									"objectClass": "aSco",
-									"sid": 662649409275012,
+									"sid": 284117197635771,
 									"parameters": {
 										"instance-variable": "cGoPoint",
 										"value": "false"
@@ -12602,7 +12853,7 @@
 								{
 									"id": "set-boolean-instvar",
 									"objectClass": "aSco",
-									"sid": 594332401959669,
+									"sid": 599311358541050,
 									"parameters": {
 										"instance-variable": "cGo",
 										"value": "false"
@@ -12611,7 +12862,8 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "aSco",
-									"sid": 170654118887436,
+									"sid": 546766026247578,
+									"disabled": true,
 									"parameters": {
 										"instance-variable": "cAct",
 										"value": "\"guardFlag\""
@@ -12630,25 +12882,16 @@
 								{
 									"id": "set-boolean-instvar",
 									"objectClass": "aSco",
-									"sid": 108281220954809,
+									"sid": 199233498854749,
 									"parameters": {
 										"instance-variable": "cGuardPoint",
 										"value": "true"
 									}
 								},
 								{
-									"id": "set-instvar-value",
-									"objectClass": "aSco",
-									"sid": 326163344912150,
-									"parameters": {
-										"instance-variable": "cMain",
-										"value": "\"stop\""
-									}
-								},
-								{
 									"id": "set-boolean-instvar",
 									"objectClass": "cycFlag",
-									"sid": 888177997736668,
+									"sid": 360715522670826,
 									"parameters": {
 										"instance-variable": "guardOn",
 										"value": "true"
@@ -12657,7 +12900,7 @@
 								{
 									"id": "start-animation",
 									"objectClass": "cycFlag",
-									"sid": 543670020945901,
+									"sid": 308217578344359,
 									"parameters": {
 										"from": "current-frame"
 									}
@@ -12665,24 +12908,29 @@
 								{
 									"id": "start-animation",
 									"objectClass": "cycFlagIcon",
-									"sid": 842759793497815,
+									"sid": 462973603004093,
 									"parameters": {
 										"from": "current-frame"
 									}
 								},
 								{
 									"callFunction": "baseStop",
-									"sid": 652303323553576,
+									"sid": 583320758788871,
+									"disabled": true,
 									"parameters": [
 										"base.UID"
 									]
 								},
 								{
-									"callFunction": "cycEnter",
-									"sid": 487696926251663
+									"callFunction": "cycmid",
+									"sid": 239789091608831,
+									"parameters": [
+										"aSco.cFlagAnim",
+										"aSco.cFlagPause"
+									]
 								}
 							],
-							"sid": 705734096770976
+							"sid": 987401856859813
 						},
 						{
 							"eventType": "comment",
@@ -13067,6 +13315,171 @@
 							"conditions": [],
 							"actions": [],
 							"sid": 137032958485003
+						},
+						{
+							"eventType": "comment",
+							"text": "ПАУЗА\nЧтобы вставить любую анимацию в паузу, достаточно прописать её имя в aSco.cFlagAnim/cWinAnim/cSpawnAnim.",
+							"background-color": [
+								0.7450980392156863,
+								0.8196078431372549,
+								0.996078431372549,
+								1
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "ПАУЗА midAnim: единственная точка входа для всех пауз (флаг, после боя, спавн). Ставит активность midAnim (prio 8), гасит локомоцию, запускает таймер midAnim, проигрывает анимацию. anim=\"zero\" - анимацию не назначаем, остаётся текущая. Вставить на уровень группы cyclops рядом с функцией cycEnter (НЕ внутрь cycIdle/cycSphere/cycVision: вызов функции из выключенной группы движок блокирует).",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"functionName": "cycmid",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [
+								{
+									"name": "anim",
+									"type": "string",
+									"initialValue": "zero",
+									"comment": "",
+									"sid": 184404806326477
+								},
+								{
+									"name": "sec",
+									"type": "number",
+									"initialValue": "1",
+									"comment": "",
+									"sid": 389744756989132
+								}
+							],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "Снимаем старый таймер: иначе он выстрелит посреди новой паузы и оборвёт её.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"id": "stop-timer",
+									"objectClass": "cyclops",
+									"sid": 231463173341678,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"midAnim\""
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 843948381375956,
+									"parameters": {
+										"instance-variable": "cMidOn",
+										"value": "true"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 862707619033007,
+									"parameters": {
+										"instance-variable": "cAct",
+										"value": "\"midAnim\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 186755504108745,
+									"parameters": {
+										"instance-variable": "cMain",
+										"value": "\"stop\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 170386085080889,
+									"parameters": {
+										"instance-variable": "cPrio",
+										"value": "8"
+									}
+								},
+								{
+									"callFunction": "baseStop",
+									"sid": 563339763232490,
+									"parameters": [
+										"base.UID"
+									]
+								},
+								{
+									"id": "start-timer",
+									"objectClass": "cyclops",
+									"sid": 453372595644346,
+									"behaviorType": "Timer",
+									"parameters": {
+										"duration": "sec",
+										"type": "once",
+										"tag": "\"midAnim\""
+									}
+								},
+								{
+									"callFunction": "cycEnter",
+									"sid": 815427214379890
+								}
+							],
+							"sid": 665884730585850,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "anim=\"zero\" - кадр не меняется, циклоп остаётся в текущей анимации.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 986172491322026,
+											"parameters": {
+												"first-value": "anim",
+												"comparison": 1,
+												"second-value": "\"zero\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-animation",
+											"objectClass": "cyclops",
+											"sid": 885073123402295,
+											"parameters": {
+												"animation": "anim",
+												"from": "beginning"
+											}
+										}
+									],
+									"sid": 971917119815575
+								}
+							]
 						},
 						{
 							"eventType": "comment",
@@ -18126,6 +18539,43 @@
 										},
 										{
 											"eventType": "comment",
+											"text": "СЛОЙ АНИМАЦИИ: ветка паузы. Вставить внутрь блока «Слой анимации (тонкий) - проекция» -> в его последний else-блок (там, где проверка idleAnim и финальный cycface(cFaceAngle,\"8\")) -> ПЕРЕД блоком под комментарием «СЛОЙ АНИМАЦИИ: ветка пережёвывания...». Имя кадра не меняем: пауза держит ту анимацию, которую поставил cycmid.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 711094410403534,
+													"parameters": {
+														"instance-variable": "cAct",
+														"comparison": 0,
+														"value": "\"midAnim\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 824263267739928,
+													"parameters": {
+														"variable": "cycAnimName",
+														"value": "cyclops.AnimationName"
+													}
+												}
+											],
+											"sid": 829199041449905
+										},
+										{
+											"eventType": "comment",
 											"text": "СЛОЙ АНИМАЦИИ: ветка пережёвывания. Вставить в блок «Слой анимации (тонкий) - проекция» ПЕРЕД последним else-блоком (тем, что содержит проверку idleAnim и вызов cycface(cFaceAngle,\"8\")). Так как блок идёт без else, следующий за ним else сам становится «не sferYum» - стойка и cycface в пережёвывании не применяются, кадр eYum не перетирается.",
 											"background-color": [
 												0.49,
@@ -18177,7 +18627,17 @@
 												{
 													"id": "else",
 													"objectClass": "System",
-													"sid": 620787117391856
+													"sid": 588978346818956
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 127727567317309,
+													"parameters": {
+														"instance-variable": "cAct",
+														"comparison": 1,
+														"value": "\"midAnim\""
+													}
 												}
 											],
 											"actions": [
