@@ -11074,6 +11074,16 @@
 										"comparison": 0,
 										"value": "\"sfer\""
 									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 528086697771694,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
 								}
 							],
 							"actions": [
@@ -11098,9 +11108,9 @@
 								},
 								{
 									"callFunction": "pfmt",
-									"sid": 225575689753020,
+									"sid": 935120905883500,
 									"parameters": [
-										"0",
+										"base.UID",
 										"\"cyclops\"",
 										"aSco.cSferX + (aSco.cSferX > base.X ? -70 : 70)",
 										"aSco.cSferY",
@@ -12827,13 +12837,29 @@
 								{
 									"id": "on-arrived",
 									"objectClass": "base",
-									"sid": 594094746785934,
+									"sid": 559330952133100,
 									"behaviorType": "mt"
+								}
+							],
+							"actions": [],
+							"sid": 904903358120757,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-instance-signal",
+									"objectClass": "base",
+									"sid": 592740116177234,
+									"parameters": {
+										"tag": "\"arrived\""
+									}
 								},
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "base",
-									"sid": 414042918265493,
+									"sid": 664647783911050,
 									"parameters": {
 										"instance-variable": "name",
 										"comparison": 0,
@@ -15623,13 +15649,29 @@
 								{
 									"id": "on-arrived",
 									"objectClass": "base",
-									"sid": 419051365042949,
+									"sid": 580143593387250,
 									"behaviorType": "mt"
+								}
+							],
+							"actions": [],
+							"sid": 262698096290655,
+							"disabled": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-instance-signal",
+									"objectClass": "base",
+									"sid": 271742076633935,
+									"parameters": {
+										"tag": "\"arrived\""
+									}
 								},
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "base",
-									"sid": 156276640144471,
+									"sid": 422795426791487,
 									"parameters": {
 										"instance-variable": "name",
 										"comparison": 0,
@@ -15672,6 +15714,7 @@
 									"id": "stop",
 									"objectClass": "base",
 									"sid": 210076930616781,
+									"disabled": true,
 									"behaviorType": "mt"
 								},
 								{
@@ -16137,6 +16180,27 @@
 										}
 									],
 									"sid": 586666459597557
+								},
+								{
+									"eventType": "comment",
+									"text": "ДОБАВИТЬ дочерним блоком в конец блока on animation finished \"eYum3\" (группа cycSphere). Выход из цепочки сразу запускает пересчёт: иначе cAct=\"zero\" ждёт ближайший скан 0.2 с, где cycSphere находит следующую сферу - отсюда stopN на несколько тиков. Вставить ПОСЛЕ блоков установки cMode/guardBit.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"callFunction": "cycRescan",
+											"sid": 290349352315678
+										}
+									],
+									"sid": 401299862975316
 								}
 							]
 						}
@@ -18626,6 +18690,111 @@
 									"sid": 257716761753385
 								},
 								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА ветки ходьбы в блоке «Слой анимации (тонкий) - проекция» (якорь: блок else + base.move -> cycface(base.mt.MovingAngle,\"6\") -> cycAnimName = walk...). MovingAngle обновляется поведением после событий, поэтому в тике выдачи маршрута он нулевой или от прошлого маршрута - один тик с неверным направлением/зеркалом. Направление берётся из цели маршрута base.goX/base.goY (их пишет pfmt при directMT); MovingAngle остаётся фолбэком.",
+									"background-color": [
+										0.33,
+										0.73,
+										0.48,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 971217375150148
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 615853369643185,
+											"parameters": {
+												"instance-variable": "move"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 620653483214075,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-boolean-instance-variable-set",
+													"objectClass": "aTools",
+													"sid": 851012098823955,
+													"parameters": {
+														"instance-variable": "directMT"
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 932586347847092,
+													"parameters": {
+														"first-value": "distance(base.X, base.Y, base.goX, base.goY)",
+														"comparison": 4,
+														"second-value": "10"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 958460779097915,
+													"parameters": [
+														"angle(base.X,base.Y,base.goX,base.goY)",
+														"\"6\""
+													]
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 605355733436524,
+													"parameters": {
+														"variable": "cycAnimName",
+														"value": "\"walk\" & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)"
+													}
+												}
+											],
+											"sid": 275159908330078
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 453713208400949
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycface",
+													"sid": 735168355976035,
+													"parameters": [
+														"base.mt.MovingAngle",
+														"\"6\""
+													]
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 229993377655787,
+													"parameters": {
+														"variable": "cycAnimName",
+														"value": "\"walk\" & (base.direct=2?1:base.direct=3?0:base.direct=4?5:base.direct)"
+													}
+												}
+											],
+											"sid": 955905851201844
+										}
+									]
+								},
+								{
 									"eventType": "block",
 									"conditions": [
 										{
@@ -18661,7 +18830,8 @@
 											}
 										}
 									],
-									"sid": 683730474399327
+									"sid": 683730474399327,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -18692,6 +18862,112 @@
 										}
 									],
 									"sid": 729031649774671
+								},
+								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА блока установки кадра в конце «Слой анимации (тонкий) - проекция» (якорь: блок с условием cyclops.AnimationName <> cycAnimName). При смене направления walkN -> walkM кадр стартует с current-frame, чтобы фаза шага не сбрасывалась; при входе/выходе из ходьбы - с начала, как раньше.",
+									"background-color": [
+										0.33,
+										0.73,
+										0.48,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 336960487298093,
+											"parameters": {
+												"first-value": "cyclops.AnimationName",
+												"comparison": 1,
+												"second-value": "cycAnimName"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 871863630031472,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 967910923864624,
+													"parameters": {
+														"first-value": "left(cyclops.AnimationName,4)",
+														"comparison": 0,
+														"second-value": "\"walk\""
+													}
+												},
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 610109152552872,
+													"parameters": {
+														"first-value": "left(cycAnimName,4)",
+														"comparison": 0,
+														"second-value": "\"walk\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "cyclops",
+													"sid": 294715904701768,
+													"parameters": {
+														"animation": "cycAnimName",
+														"from": "current-frame"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "base",
+													"sid": 325153533708625,
+													"parameters": {
+														"instance-variable": "dirOld",
+														"value": "base.direct"
+													}
+												}
+											],
+											"sid": 841968998100697
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 238708596350357
+												}
+											],
+											"actions": [
+												{
+													"id": "set-animation",
+													"objectClass": "cyclops",
+													"sid": 974708430489761,
+													"parameters": {
+														"animation": "cycAnimName",
+														"from": "beginning"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "base",
+													"sid": 965732075179029,
+													"parameters": {
+														"instance-variable": "dirOld",
+														"value": "base.direct"
+													}
+												}
+											],
+											"sid": 841223088269445
+										}
+									]
 								},
 								{
 									"eventType": "block",
@@ -18727,7 +19003,8 @@
 											}
 										}
 									],
-									"sid": 313455539204150
+									"sid": 313455539204150,
+									"disabled": true
 								}
 							]
 						},
