@@ -2262,6 +2262,15 @@
 											}
 										},
 										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 325874462356666,
+											"parameters": {
+												"group-name": "\"cycIdle\"",
+												"state": "deactivated"
+											}
+										},
+										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
 											"sid": 908784604193778,
@@ -2467,6 +2476,15 @@
 											"behaviorType": "Timer",
 											"parameters": {
 												"tag": "\"midAnim\""
+											}
+										},
+										{
+											"id": "stop-timer",
+											"objectClass": "cyclops",
+											"sid": 150049662712313,
+											"behaviorType": "Timer",
+											"parameters": {
+												"tag": "\"idleCyc\""
 											}
 										},
 										{
@@ -11043,6 +11061,24 @@
 										"instance-variable": "cPrio",
 										"value": "8"
 									}
+								},
+								{
+									"id": "stop-timer",
+									"objectClass": "cyclops",
+									"sid": 583544719263985,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"idleCyc\""
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 874437580768784,
+									"parameters": {
+										"group-name": "\"cycIdle\"",
+										"state": "deactivated"
+									}
 								}
 							],
 							"sid": 782602113152133
@@ -11328,17 +11364,27 @@
 							"sid": 566777583098623
 						},
 						{
+							"eventType": "comment",
+							"text": "ЗАМЕНА ветки cAct=\"idleAnim\" в cycEnter (последний блок else-лестницы). Единственная точка взвода таймера idleCyc. cycEnter зовётся каждый скан, поэтому взвод защищён условием is-timer-running (inverted): таймер - само условие, булевой переменной-стража нет.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
 									"id": "else",
 									"objectClass": "System",
-									"sid": 204723116573543
+									"sid": 229669394767141
 								},
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "aSco",
-									"sid": 807665332538717,
+									"sid": 434648484163045,
 									"parameters": {
 										"instance-variable": "cAct",
 										"comparison": 0,
@@ -11350,14 +11396,95 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "aSco",
-									"sid": 956668818782581,
+									"sid": 482488877626677,
 									"parameters": {
 										"instance-variable": "cPrio",
 										"value": "0"
 									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 242042830646842,
+									"parameters": {
+										"group-name": "\"cycIdle\"",
+										"state": "activated"
+									}
 								}
 							],
-							"sid": 814777803603066
+							"sid": 678758075500687,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-timer-running",
+											"objectClass": "cyclops",
+											"sid": 791057695414400,
+											"behaviorType": "Timer",
+											"parameters": {
+												"tag": "\"idleCyc\""
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "start-timer",
+											"objectClass": "cyclops",
+											"sid": 422971627516549,
+											"behaviorType": "Timer",
+											"parameters": {
+												"duration": "random(2,4)",
+												"type": "once",
+												"tag": "\"idleCyc\""
+											}
+										}
+									],
+									"sid": 823611965672503
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "НОВЫЙ блок В КОНЕЦ else-лестницы cycEnter (сразу после ветки cAct=\"idleAnim\"). Ловит активности первой лестницы (moveToFlag, topAnim, clawsRun, bitDanger, guardFlag, followBit): гасит cycIdle и снимает таймер.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 612040331014110
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-timer",
+									"objectClass": "cyclops",
+									"sid": 357275474595054,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"idleCyc\""
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 544728568748328,
+									"parameters": {
+										"group-name": "\"cycIdle\"",
+										"state": "deactivated"
+									}
+								}
+							],
+							"sid": 508332473646727
 						}
 					]
 				},
@@ -16260,6 +16387,122 @@
 					"description": "",
 					"isActiveOnStart": false,
 					"children": [
+						{
+							"eventType": "comment",
+							"text": "IDLE по таймеру idleCyc. Вставить в группу cycIdle. Взвод таймера - не здесь: он в cycEnter (ветка cAct=\"idleAnim\") под условием is-timer-running. Здесь только срабатывание: одна анимация - одно срабатывание, затем перевзвод. Старые блоки на уровне cyclops УДАЛИТЬ.",
+							"background-color": [
+								0.33,
+								0.73,
+								0.48,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-timer",
+									"objectClass": "cyclops",
+									"sid": 708492557561440,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"idleCyc\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 769841136563812,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 294338336046033,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"idleAnim\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 489794865476802,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 107666714223142,
+											"parameters": {
+												"first-value": "random(10)",
+												"comparison": 2,
+												"second-value": "5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "cycanim",
+											"sid": 604953628453557,
+											"parameters": [
+												"\"idle1\"",
+												"0",
+												"\"beginning\""
+											]
+										}
+									],
+									"sid": 329951069290048
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 635683414145520
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "cycanim",
+											"sid": 817988798698897,
+											"parameters": [
+												"\"idle2\"",
+												"0",
+												"\"beginning\""
+											]
+										}
+									],
+									"sid": 808663588212863
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "start-timer",
+											"objectClass": "cyclops",
+											"sid": 382777129120910,
+											"behaviorType": "Timer",
+											"parameters": {
+												"duration": "random(4,8)",
+												"type": "once",
+												"tag": "\"idleCyc\""
+											}
+										}
+									],
+									"sid": 867032982509485,
+									"disabled": true
+								}
+							]
+						},
 						{
 							"eventType": "comment",
 							"text": "Штатный выход из FSM. Единственная точка снятия замка - здесь. При отзыве циклопа выход идёт через cycOut, эта ветка не срабатывает.",
