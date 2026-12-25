@@ -4895,6 +4895,25 @@
 								},
 								{
 									"type": "comment",
+									"text": "ДОБАВИТЬ в блок «Стена 1: измерение. Только присваивания, без развилок.» (условие base.name=cyclops): дистанция до охраняемой точки. base пикнут именно здесь, поэтому выражение с base.X корректно. Нужна строке 14.1 (idle в охране флага).",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 544731040193052,
+									"parameters": {
+										"instance-variable": "cDistGP",
+										"value": "Functions.getIsoDist(base.X, base.Y, aSco.cWX, aSco.cWY)"
+									}
+								},
+								{
+									"type": "comment",
 									"text": "Публикации радаров - значения одного скана, а не состояние. aBit.tUnitUID сбрасывается здесь, как aSco.tUnitUID: раньше его сброс жил внутри BitCheck под условиями на юнитов, и когда живых целей не оставалось, там оставался UID убитой тернии. Резолвер при guardBit брал его и вёл циклопа к юниту в банке (север).",
 									"background-color": [
 										0.49,
@@ -9087,6 +9106,122 @@
 											"sid": 309965802565068
 										}
 									]
+								},
+								{
+									"eventType": "comment",
+									"text": "СТРОКА 14.1 (idle в охране флага). Вставить ПОСЛЕ блока «Строка 5: цель есть, но далеко -> бежим к ней (bitDanger)» и ПЕРЕД блоком «Строка 5.2: охрана флага (warlord/guardFlag)...». Причина: в охране флага cMode=\"warlord\" (проекция от cGuardPoint), строка 14 (требует bodyguard) там не срабатывает, а 5.2 каждый скан перебивала бы idle. Строка стоит ВЫШЕ 5.2 и перепроверяется каждый скан: пока условия целы - циклоп отдыхает (cycEnter каждый скан, как и у guardFlag); ушёл с поста / враг / сфера - условие теряется и 5.2 возвращает охрану. Условия cAct<>midAnim и cAct<>sferYum - чтобы пауза и пережёвывание не срывались.",
+									"background-color": [
+										0.4823529411764706,
+										0.7764705882352941,
+										0.8352941176470589,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 461801173691561,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 241511526853159,
+											"parameters": {
+												"instance-variable": "cGuardPoint"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 252807847646128,
+											"parameters": {
+												"instance-variable": "cTargUID",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 491216925237725,
+											"parameters": {
+												"instance-variable": "cSferUID",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 666118345605463,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"midAnim\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 546492185745863,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"sferYum\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 433931570054302,
+											"parameters": {
+												"instance-variable": "cDistGP",
+												"comparison": 3,
+												"value": "aSco.cGPRad"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 475892398427491,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 629450709299940,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"idleAnim\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 705816560358059,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"stop\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 999188989615972
+										}
+									],
+									"sid": 846537296087260
 								},
 								{
 									"eventType": "comment",
@@ -16520,17 +16655,16 @@
 										{
 											"id": "start-timer",
 											"objectClass": "cyclops",
-											"sid": 382777129120910,
+											"sid": 717175343274335,
 											"behaviorType": "Timer",
 											"parameters": {
-												"duration": "random(4,8)",
+												"duration": "random(3,5)",
 												"type": "once",
 												"tag": "\"idleCyc\""
 											}
 										}
 									],
-									"sid": 867032982509485,
-									"disabled": true
+									"sid": 867032982509485
 								}
 							]
 						},
