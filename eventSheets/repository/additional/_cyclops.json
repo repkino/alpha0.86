@@ -2237,18 +2237,9 @@
 										{
 											"id": "set-group-active",
 											"objectClass": "System",
-											"sid": 367111627725729,
+											"sid": 702784042879935,
 											"parameters": {
-												"group-name": "\"cycMain\"",
-												"state": "deactivated"
-											}
-										},
-										{
-											"id": "set-group-active",
-											"objectClass": "System",
-											"sid": 369535517675336,
-											"parameters": {
-												"group-name": "\"cycSecond\"",
+												"group-name": "\"cycSphere\"",
 												"state": "deactivated"
 											}
 										},
@@ -3844,876 +3835,923 @@
 									"sid": 142197575534739
 								}
 							]
+						}
+					],
+					"sid": 383101195657091
+				},
+				{
+					"eventType": "comment",
+					"text": "ПРОЕКЦИЯ РЕЖИМА, ЦЕНТРА, РАДИУСА И guardBit. \ncMode - производная от факта владения. cViewX/cViewY - центр зрения, cViewRad - живой радиус. guardBit - тоже проекция: BitVision поставляет цели в bodyguard и при dubleCheck у флага.\nДобавлено: радиус по активности (bitDanger/clawsRun -> cViewRadBase). В марше бой больше не упирается в warlordDist: цель не теряется на выходе за 80. Из sfer-строки убран cSferUID - режим sfer определяется активностью, иначе остаточный UID вешал режим.",
+					"background-color": [
+						0.33,
+						0.73,
+						0.48,
+						1
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "ОДИН ГЛАЗ: радиус зрения циклопа один на все состояния. Состояние меняет только ЦЕНТР (флаг в guardFlag, иначе циклоп) и сужает радиус в марше (warlordDist). Ветки cGuardPoint -> cGPRad и активности (bitDanger/clawsRun -> warlordRunLimit) убраны: они давали скачок радиуса на переходе guardFlag -> bitDanger, цель выпадала на следующем пульсе, отсюда остановки через 0.2 с.",
+					"background-color": [
+						0.33,
+						0.73,
+						0.48,
+						1
+					]
+				},
+				{
+					"functionName": "cycModeDerive",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "aSco",
+							"sid": 444015189962548,
+							"parameters": {
+								"instance-variable": "cyclops"
+							}
 						},
 						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "aSco",
+							"sid": 342057900646327,
+							"parameters": {
+								"instance-variable": "cAnimLock"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 291336791071811,
+					"children": [
+						{
 							"eventType": "comment",
-							"text": "ПРОЕКЦИЯ РЕЖИМА, ЦЕНТРА, РАДИУСА И guardBit. \ncMode - производная от факта владения. cViewX/cViewY - центр зрения, cViewRad - живой радиус. guardBit - тоже проекция: BitVision поставляет цели в bodyguard и при dubleCheck у флага.\nДобавлено: радиус по активности (bitDanger/clawsRun -> cViewRadBase). В марше бой больше не упирается в warlordDist: цель не теряется на выходе за 80. Из sfer-строки убран cSferUID - режим sfer определяется активностью, иначе остаточный UID вешал режим.",
+							"text": "Плоский список: каждая строка перезаписывает mode, поэтому чем ниже строка - тем важнее. Порядок значимости: warlord -> sfer -> out, всё непоименованное падает в bodyguard. Никаких else и вложенности: список читается сверху вниз.",
 							"background-color": [
-								0.33,
-								0.73,
-								0.48,
+								0.49,
+								0.7,
+								0.38,
 								1
 							]
 						},
 						{
-							"eventType": "comment",
-							"text": "ОДИН ГЛАЗ: радиус зрения циклопа один на все состояния. Состояние меняет только ЦЕНТР (флаг в guardFlag, иначе циклоп) и сужает радиус в марше (warlordDist). Ветки cGuardPoint -> cGPRad и активности (bitDanger/clawsRun -> warlordRunLimit) убраны: они давали скачок радиуса на переходе guardFlag -> bitDanger, цель выпадала на следующем пульсе, отсюда остановки через 0.2 с.",
-							"background-color": [
-								0.33,
-								0.73,
-								0.48,
-								1
-							]
+							"eventType": "variable",
+							"name": "mode",
+							"type": "string",
+							"initialValue": "bodyguard",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 177098889466612
 						},
 						{
-							"functionName": "cycModeDerive",
-							"functionDescription": "",
-							"functionCategory": "",
-							"functionReturnType": "none",
-							"functionCopyPicked": false,
-							"functionIsAsync": false,
-							"functionParameters": [],
-							"eventType": "function-block",
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 592792212922956,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sfer\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 294628033891063,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGo\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 195358643627921,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGrab\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 286356858050006,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGrabEnergo\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 432176498003540,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferYum\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 135475010979037,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"topAnim\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 465604643899444,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"sfer\""
+									}
+								}
+							],
+							"sid": 363658466095927,
+							"disabled": true,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
 							"conditions": [
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "aSco",
-									"sid": 172171319686078,
+									"sid": 942863240907054,
 									"parameters": {
-										"instance-variable": "cyclops"
+										"instance-variable": "cGoPoint"
 									}
 								},
 								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "aSco",
-									"sid": 788593085146917,
+									"sid": 683714863108132,
 									"parameters": {
-										"instance-variable": "cAnimLock"
-									},
-									"isInverted": true
+										"instance-variable": "cGuardPoint"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 360874873360263,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"moveToFlag\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 217500182932913,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"guardFlag\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 735251287194208,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"backToFlag\""
+									}
 								}
 							],
-							"actions": [],
-							"sid": 659385224747273,
-							"children": [
+							"actions": [
 								{
-									"eventType": "comment",
-									"text": "Плоский список: каждая строка перезаписывает mode, поэтому чем ниже строка - тем важнее. Порядок значимости: warlord -> sfer -> out, всё непоименованное падает в bodyguard. Никаких else и вложенности: список читается сверху вниз.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "variable",
-									"name": "mode",
-									"type": "string",
-									"initialValue": "bodyguard",
-									"comment": "",
-									"isStatic": false,
-									"isConstant": false,
-									"sid": 716859585773592
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 531675202573442,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sfer\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 552993033032827,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sferGo\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 994731866228790,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sferGrab\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 183721370251931,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sferGrabEnergo\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 105700888248962,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sferYum\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 127128863220745,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"topAnim\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 680183963029681,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"sfer\""
-											}
-										}
-									],
-									"sid": 103942614547493,
-									"disabled": true,
-									"isOrBlock": true
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 428899949292021,
-											"parameters": {
-												"instance-variable": "cGoPoint"
-											}
-										},
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 970041715944048,
-											"parameters": {
-												"instance-variable": "cGuardPoint"
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 565769351036077,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"moveToFlag\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 475465787799336,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"guardFlag\""
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 920750946211580,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"backToFlag\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 485702787644786,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"warlord\""
-											}
-										}
-									],
-									"sid": 239549000250649,
-									"disabled": true,
-									"isOrBlock": true
-								},
-								{
-									"eventType": "comment",
-									"text": "ЗАМЕНА. Два OR-блока в cycModeDerive заменяются плоским списком одиночных блоков. Причина: при cAct=\"sfer\" cMode оставался \"bodyguard\", значит OR-блок не отрабатывал, из-за чего строка 6 таблицы пересрабатывала каждый скан, cycEnter вызывался каждый скан и pfmt переиздавался (дребезг walk0/stop0, движения нет). Строки идут сверху вниз и перезаписывают mode: чем ниже, тем важнее. Удалить оба OR-блока и вставить этот список на их место (выше блока cAct=\"out\" и выше cMode = mode).",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 728629862088712,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sfer\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 953372605009587,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"sfer\""
-											}
-										}
-									],
-									"sid": 470967150217519
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 908413175643765,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sferGo\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 686453302393737,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"sfer\""
-											}
-										}
-									],
-									"sid": 340190864385247
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 216453821151223,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sferGrab\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 712059960455159,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"sfer\""
-											}
-										}
-									],
-									"sid": 634224568662740
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 766338317347550,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sferGrabEnergo\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 178037461856509,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"sfer\""
-											}
-										}
-									],
-									"sid": 605426399271664
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 440443277594925,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"sferYum\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 872781020010508,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"sfer\""
-											}
-										}
-									],
-									"sid": 554758583624838
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 253793760590043,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"topAnim\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 854835519926311,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"sfer\""
-											}
-										}
-									],
-									"sid": 401475892295556
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 156564952205964,
-											"parameters": {
-												"instance-variable": "cGoPoint"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 606373203015205,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"warlord\""
-											}
-										}
-									],
-									"sid": 980023927642128
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 662604289680926,
-											"parameters": {
-												"instance-variable": "cGuardPoint"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 458782926182749,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"warlord\""
-											}
-										}
-									],
-									"sid": 657083488549800
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 225254119124420,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"moveToFlag\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 833208193518534,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"warlord\""
-											}
-										}
-									],
-									"sid": 910857650149079
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 706121484854110,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"guardFlag\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 725698161215729,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"warlord\""
-											}
-										}
-									],
-									"sid": 239596762601868
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 348533848028619,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"backToFlag\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 977124790594572,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"warlord\""
-											}
-										}
-									],
-									"sid": 168990708460579
-								},
-								{
-									"eventType": "comment",
-									"text": ""
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 185472132359548,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"out\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-eventvar-value",
-											"objectClass": "System",
-											"sid": 709535390145225,
-											"parameters": {
-												"variable": "mode",
-												"value": "\"out\""
-											}
-										}
-									],
-									"sid": 253845161359818
-								},
-								{
-									"eventType": "block",
-									"conditions": [],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 256358140945699,
-											"parameters": {
-												"instance-variable": "cMode",
-												"value": "mode"
-											}
-										}
-									],
-									"sid": 130892215047151
-								},
-								{
-									"eventType": "comment",
-									"text": "Центр зрения: по умолчанию циклоп, в охране флага - флаг.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "base",
-											"sid": 231252977118485,
-											"parameters": {
-												"instance-variable": "name",
-												"comparison": 0,
-												"value": "\"cyclops\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 491872458483122,
-											"parameters": {
-												"instance-variable": "cViewX",
-												"value": "base.X"
-											}
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 520710555239281,
-											"parameters": {
-												"instance-variable": "cViewY",
-												"value": "base.Y"
-											}
-										}
-									],
-									"sid": 718821076168450
-								},
-								{
-									"eventType": "comment",
-									"text": "Радиус зрения - один на все состояния (warlordRunLimit = глаз циклопа). Марш сужает его до warlordDist.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 288723679284810,
-											"parameters": {
-												"instance-variable": "cViewRad",
-												"value": "Self.warlordRunLimit"
-											}
-										}
-									],
-									"sid": 929559760757673
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 454199409020969,
-											"parameters": {
-												"instance-variable": "cGoPoint"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 251714704394136,
-											"parameters": {
-												"instance-variable": "cViewRad",
-												"value": "Self.warlordDist"
-											}
-										}
-									],
-									"sid": 896653810683910
-								},
-								{
-									"eventType": "comment",
-									"text": "Проекция радиуса: охрана флага - cGPRad. Вставить в cycModeDerive ПОСЛЕ блока cGoPoint -> cViewRad = warlordDist и ПЕРЕД блоком центра зрения.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 581542023542486,
-											"parameters": {
-												"instance-variable": "cGuardPoint"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 253864395789874,
-											"parameters": {
-												"instance-variable": "cViewRad",
-												"value": "Self.cGPRad"
-											}
-										}
-									],
-									"sid": 300742556524664
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 606586793792817,
-											"parameters": {
-												"instance-variable": "cGuardPoint"
-											}
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 720652082210687,
-											"disabled": true,
-											"parameters": {
-												"instance-variable": "cAct",
-												"comparison": 0,
-												"value": "\"guardFlag\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 133476137936865,
-											"parameters": {
-												"instance-variable": "cViewX",
-												"value": "Self.cWX"
-											}
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 855037976756689,
-											"parameters": {
-												"instance-variable": "cViewY",
-												"value": "Self.cWY"
-											}
-										}
-									],
-									"sid": 463186077280139
-								},
-								{
-									"eventType": "comment",
-									"text": "guardBit - проекция владения.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [],
-									"actions": [
-										{
-											"id": "set-boolean-instvar",
-											"objectClass": "aSco",
-											"sid": 645069374020168,
-											"parameters": {
-												"instance-variable": "guardBit",
-												"value": "false"
-											}
-										}
-									],
-									"sid": 480947996923510
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "aSco",
-											"sid": 123689137567900,
-											"parameters": {
-												"instance-variable": "cMode",
-												"comparison": 0,
-												"value": "\"bodyguard\""
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-boolean-instvar",
-											"objectClass": "aSco",
-											"sid": 673722122402755,
-											"parameters": {
-												"instance-variable": "guardBit",
-												"value": "true"
-											}
-										}
-									],
-									"sid": 940972229899330
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 629191787567295,
-											"parameters": {
-												"instance-variable": "cGuardPoint"
-											}
-										},
-										{
-											"id": "compare-two-values",
-											"objectClass": "System",
-											"sid": 948018525326400,
-											"parameters": {
-												"first-value": "Functions.getIsoDist(aSco.cWX, aSco.cWY, senseDist.X, senseDist.Y)",
-												"comparison": 3,
-												"second-value": "aSco.cGuardDist"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-boolean-instvar",
-											"objectClass": "aSco",
-											"sid": 618276631388836,
-											"parameters": {
-												"instance-variable": "guardBit",
-												"value": "true"
-											}
-										}
-									],
-									"sid": 545118485241501
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "is-boolean-instance-variable-set",
-											"objectClass": "aSco",
-											"sid": 219082452160158,
-											"parameters": {
-												"instance-variable": "cGuardPoint"
-											}
-										},
-										{
-											"id": "compare-two-values",
-											"objectClass": "System",
-											"sid": 540611638092168,
-											"parameters": {
-												"first-value": "aSco.cDistBit",
-												"comparison": 3,
-												"second-value": "aSco.cGuardDist"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-boolean-instvar",
-											"objectClass": "aSco",
-											"sid": 378127401712794,
-											"parameters": {
-												"instance-variable": "guardBit",
-												"value": "true"
-											}
-										}
-									],
-									"sid": 255139185810607
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 394457454582451,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"warlord\""
+									}
 								}
+							],
+							"sid": 328911293540722,
+							"disabled": true,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "comment",
+							"text": "ЗАМЕНА. Два OR-блока в cycModeDerive заменяются плоским списком одиночных блоков. Причина: при cAct=\"sfer\" cMode оставался \"bodyguard\", значит OR-блок не отрабатывал, из-за чего строка 6 таблицы пересрабатывала каждый скан, cycEnter вызывался каждый скан и pfmt переиздавался (дребезг walk0/stop0, движения нет). Строки идут сверху вниз и перезаписывают mode: чем ниже, тем важнее. Удалить оба OR-блока и вставить этот список на их место (выше блока cAct=\"out\" и выше cMode = mode).",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
 							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 467257216548951,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sfer\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 418989423410533,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"sfer\""
+									}
+								}
+							],
+							"sid": 687277565164248
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 886609282748792,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGo\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 376335548039075,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"sfer\""
+									}
+								}
+							],
+							"sid": 144671070114059
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 770646166076124,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGrab\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 213256036330063,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"sfer\""
+									}
+								}
+							],
+							"sid": 927616157315707
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 729952496841725,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferGrabEnergo\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 847586080328387,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"sfer\""
+									}
+								}
+							],
+							"sid": 639440164803694
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 392648800985989,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"sferYum\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 232269076762953,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"sfer\""
+									}
+								}
+							],
+							"sid": 736443253072046
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 793511448299772,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"topAnim\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 997182200072225,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"sfer\""
+									}
+								}
+							],
+							"sid": 377163777716308
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 494732982450556,
+									"parameters": {
+										"instance-variable": "cGoPoint"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 162588694026716,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"warlord\""
+									}
+								}
+							],
+							"sid": 183638724643131
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 714895145513810,
+									"parameters": {
+										"instance-variable": "cGuardPoint"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 107757119260382,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"warlord\""
+									}
+								}
+							],
+							"sid": 554933748859305
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 682187516322552,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"moveToFlag\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 661724993733603,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"warlord\""
+									}
+								}
+							],
+							"sid": 401253228465386
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 863659389919655,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"guardFlag\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 545267534576997,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"warlord\""
+									}
+								}
+							],
+							"sid": 578138527973063
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 395628892528008,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"backToFlag\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 727446600816249,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"warlord\""
+									}
+								}
+							],
+							"sid": 426693919557312
+						},
+						{
+							"eventType": "comment",
+							"text": ""
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 412495069067206,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"out\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 749515487112657,
+									"parameters": {
+										"variable": "mode",
+										"value": "\"out\""
+									}
+								}
+							],
+							"sid": 177033654136765
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 443856397696338,
+									"parameters": {
+										"instance-variable": "cMode",
+										"value": "mode"
+									}
+								}
+							],
+							"sid": 770620435347881
+						},
+						{
+							"eventType": "comment",
+							"text": "Центр зрения: по умолчанию циклоп, в охране флага - флаг.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 274101193478301,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 296228032605272,
+									"parameters": {
+										"instance-variable": "cViewX",
+										"value": "base.X"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 819666869611506,
+									"parameters": {
+										"instance-variable": "cViewY",
+										"value": "base.Y"
+									}
+								}
+							],
+							"sid": 814644449701020
+						},
+						{
+							"eventType": "comment",
+							"text": "Радиус зрения - один на все состояния (warlordRunLimit = глаз циклопа). Марш сужает его до warlordDist.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 372715044715543,
+									"parameters": {
+										"instance-variable": "cViewRad",
+										"value": "Self.warlordRunLimit"
+									}
+								}
+							],
+							"sid": 621947187529309
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 164171529511924,
+									"parameters": {
+										"instance-variable": "cGoPoint"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 753081969301069,
+									"parameters": {
+										"instance-variable": "cViewRad",
+										"value": "Self.warlordDist"
+									}
+								}
+							],
+							"sid": 267729122922474
+						},
+						{
+							"eventType": "comment",
+							"text": "Проекция радиуса: охрана флага - cGPRad. Вставить в cycModeDerive ПОСЛЕ блока cGoPoint -> cViewRad = warlordDist и ПЕРЕД блоком центра зрения.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 573459630347223,
+									"parameters": {
+										"instance-variable": "cGuardPoint"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 234903842420785,
+									"parameters": {
+										"instance-variable": "cViewRad",
+										"value": "Self.cGPRad"
+									}
+								}
+							],
+							"sid": 812043143900739
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 181538526787754,
+									"parameters": {
+										"instance-variable": "cGuardPoint"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 473371748901412,
+									"disabled": true,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"guardFlag\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 448224556161921,
+									"parameters": {
+										"instance-variable": "cViewX",
+										"value": "Self.cWX"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 394101402785295,
+									"parameters": {
+										"instance-variable": "cViewY",
+										"value": "Self.cWY"
+									}
+								}
+							],
+							"sid": 194948099226375
+						},
+						{
+							"eventType": "comment",
+							"text": "guardBit - проекция владения.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 815354564661941,
+									"parameters": {
+										"instance-variable": "guardBit",
+										"value": "false"
+									}
+								}
+							],
+							"sid": 741521232209898
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 702070213329942,
+									"parameters": {
+										"instance-variable": "cMode",
+										"comparison": 0,
+										"value": "\"bodyguard\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 711695825288283,
+									"parameters": {
+										"instance-variable": "guardBit",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 297352428328715
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 959201159501730,
+									"parameters": {
+										"instance-variable": "cGuardPoint"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 544937905981714,
+									"parameters": {
+										"first-value": "Functions.getIsoDist(aSco.cWX, aSco.cWY, senseDist.X, senseDist.Y)",
+										"comparison": 3,
+										"second-value": "aSco.cGuardDist"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 123371754406809,
+									"parameters": {
+										"instance-variable": "guardBit",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 921409084966484
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 888709858577103,
+									"parameters": {
+										"instance-variable": "cGuardPoint"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 702281158951069,
+									"parameters": {
+										"first-value": "aSco.cDistBit",
+										"comparison": 3,
+										"second-value": "aSco.cGuardDist"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 417414828392156,
+									"parameters": {
+										"instance-variable": "guardBit",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 436773649603968
+						},
+						{
+							"eventType": "comment",
+							"text": "guardBit для сферы: циклоп в радиусе близости к Биту при подходе к сфере. Вставить в cycModeDerive ПОСЛЕ блока cGuardPoint + aSco.cDistBit <= aSco.cGuardDist -> guardBit=true. В условиях aSco, не Self (Self в compare-two-values не резолвится).",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 829565577942850,
+									"parameters": {
+										"instance-variable": "cMode",
+										"comparison": 0,
+										"value": "\"sfer\""
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 827244504606914,
+									"parameters": {
+										"first-value": "aSco.cDistBit",
+										"comparison": 3,
+										"second-value": "aSco.cGuardDist"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "aSco",
+									"sid": 311273063900913,
+									"parameters": {
+										"instance-variable": "guardBit",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 787251561185157
 						}
-					],
-					"sid": 383101195657091
+					]
 				},
 				{
 					"eventType": "comment",
@@ -4887,6 +4925,14 @@
 										"comparison": 0,
 										"value": "\"bodyguard\""
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 941764449163805,
+									"parameters": {
+										"instance-variable": "guardBit"
+									}
 								}
 							],
 							"actions": [
@@ -4896,6 +4942,45 @@
 								}
 							],
 							"sid": 108702559420916
+						},
+						{
+							"eventType": "comment",
+							"text": "ЗАМЕНА второй ветки радара в cycRescan. Условие cMode=\"warlord\" убрано: ветка ловит любой режим с guardBit (warlord и sfer). Первая ветка по cMode=\"bodyguard\" остаётся выше, третья (else -> cycCheck) не меняется.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 175159216086255
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aSco",
+									"sid": 799213659877179,
+									"parameters": {
+										"instance-variable": "guardBit"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "cycCheck",
+									"sid": 662432043837395
+								},
+								{
+									"callFunction": "BitCheck",
+									"sid": 869583658641819
+								}
+							],
+							"sid": 270111810192815
 						},
 						{
 							"eventType": "block",
@@ -4934,7 +5019,8 @@
 									"sid": 544552980159117
 								}
 							],
-							"sid": 726376462882802
+							"sid": 726376462882802,
+							"disabled": true
 						},
 						{
 							"eventType": "block",
@@ -8829,6 +8915,16 @@
 											"parameters": {
 												"instance-variable": "cGuardPoint"
 											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 842664729336168,
+											"parameters": {
+												"instance-variable": "cSferUID",
+												"comparison": 3,
+												"value": "0"
+											}
 										}
 									],
 									"actions": [
@@ -8875,6 +8971,84 @@
 										0.8352941176470589,
 										1
 									]
+								},
+								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА блока под комментарием «Строка 6: цели нет, но есть сфера -> подход к сфере (sfer)». Гейт по cAct вместо cMode: при охране флага cMode=\"warlord\" (проекция от cGuardPoint), и старый гейт пересрабатывал каждый скан.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 364027540318683,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 283614477902143,
+											"parameters": {
+												"instance-variable": "cSferUID",
+												"comparison": 4,
+												"value": "0"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 892057361266142,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"sfer\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 443586703339784,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 773385219687353,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"sfer\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 124930527818473,
+											"parameters": {
+												"instance-variable": "cMain",
+												"value": "\"arriv\""
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 586890197526330
+										}
+									],
+									"sid": 688178539376008
 								},
 								{
 									"eventType": "block",
@@ -8942,7 +9116,8 @@
 											"sid": 920306661867835
 										}
 									],
-									"sid": 343393770852885
+									"sid": 343393770852885,
+									"disabled": true
 								},
 								{
 									"eventType": "comment",
@@ -9628,7 +9803,8 @@
 									"sid": 101812094991431
 								}
 							],
-							"sid": 798771083839842
+							"sid": 798771083839842,
+							"disabled": true
 						},
 						{
 							"eventType": "comment",
@@ -11468,6 +11644,15 @@
 												"instance-variable": "move"
 											},
 											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 847438208988794,
+											"parameters": {
+												"instance-variable": "cAnimLock"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -12225,6 +12410,34 @@
 											"parameters": {
 												"instance-variable": "cSferUID",
 												"value": "-1"
+											}
+										},
+										{
+											"type": "comment",
+											"text": "Прерывание цепочки сферы приказом: снять замок анимации и погасить группу цепочки.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 157660648900357,
+											"parameters": {
+												"instance-variable": "cAnimLock",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 795813150343674,
+											"parameters": {
+												"group-name": "\"cycSphere\"",
+												"state": "deactivated"
 											}
 										},
 										{
@@ -14125,6 +14338,7 @@
 										}
 									],
 									"sid": 276278724141996,
+									"disabled": true,
 									"children": [
 										{
 											"eventType": "comment",
@@ -14174,7 +14388,8 @@
 													"sid": 668888698903128
 												}
 											],
-											"sid": 388626045320560
+											"sid": 388626045320560,
+											"disabled": true
 										},
 										{
 											"eventType": "block",
@@ -14200,7 +14415,8 @@
 													"sid": 509777205692229
 												}
 											],
-											"sid": 532628264816145
+											"sid": 532628264816145,
+											"disabled": true
 										}
 									]
 								},
@@ -15303,7 +15519,75 @@
 									}
 								}
 							],
-							"sid": 935147075201656
+							"sid": 935147075201656,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "ДОБАВИТЬ в конец блока on animation finished \"eYum3\" (группа cycSphere, якорь «завершение анимаций со сферой»). Восстановление cMode: после цепочки он оставался \"sfer\"/\"zero\", и таблица не находила ни одной строки - циклоп зависал. guardBit=true в ветке bodyguard: без него резолвер берёт цель по cycVision, который в bodyguard выключен.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "aSco",
+											"sid": 431464200096529,
+											"parameters": {
+												"instance-variable": "cGuardPoint"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 878793372607840,
+											"parameters": {
+												"instance-variable": "cMode",
+												"value": "\"warlord\""
+											}
+										}
+									],
+									"sid": 216166139826946
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 286046844587873
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 551488693625342,
+											"parameters": {
+												"instance-variable": "cMode",
+												"value": "\"bodyguard\""
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "aSco",
+											"sid": 992201605240739,
+											"parameters": {
+												"instance-variable": "guardBit",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 586666459597557
+								}
+							]
 						}
 					],
 					"sid": 263505856157542
