@@ -37,6 +37,10 @@
 		},
 		{
 			"eventType": "comment",
+			"text": "Дополнение к ТЗ, реакция на угрозу которая пересекла внешний радиус Бита или ближе, но не видна за препятствием.\n\nВводим cTargRank - индекс опасности юнита. Для начала будем брать его из tUnits.rank\nНизкой опасности cTargRank=1\nОпасные cTargRank=2\nОчень опасные cTargRank=3 и выше\n\ncPrio -> 7.8\ncBitSafe=0, cTargRank=1 и выше, охрана Бита или двойное сканирование - патруль в радиусе Бита.\n\ncPrio -> 6\ncBitSafe=1, cTargRank=2 и выше, охрана Бита или двойное сканирование с флагом в радиусе Бита - патруль в радиусе Бита.\n\ncPrio -> 3\ncBitSafe=1 и все остальные условия угрозы - реакция на опасность (подпрыгивает и поворачивается к угрозе в stop), с поворотом к цели, пока состояние не изменится."
+		},
+		{
+			"eventType": "comment",
 			"text": "\nзрение Бита. Работает для способностей, реагирующих на обнаружение противников. ",
 			"background-color": [
 				0.7450980392156863,
@@ -107,6 +111,24 @@
 									}
 								},
 								{
+									"id": "compare-x",
+									"objectClass": "tUnits",
+									"sid": 228957644881920,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "0"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "tUnits",
+									"sid": 303904352533575,
+									"parameters": {
+										"instance-variable": "uHide"
+									},
+									"isInverted": true
+								},
+								{
 									"id": "is-boolean-instance-variable-set",
 									"objectClass": "tUnits",
 									"sid": 539778637978170,
@@ -123,15 +145,6 @@
 										"instance-variable": "hp",
 										"comparison": 4,
 										"value": "0"
-									}
-								},
-								{
-									"id": "compare-x",
-									"objectClass": "tUnits",
-									"sid": 871040024607033,
-									"parameters": {
-										"comparison": 4,
-										"x-co-ordinate": "0"
 									}
 								},
 								{
@@ -2672,7 +2685,7 @@
 										{
 											"id": "compare-x",
 											"objectClass": "tUnits",
-											"sid": 912361972931443,
+											"sid": 104448085544720,
 											"parameters": {
 												"comparison": 4,
 												"x-co-ordinate": "0"
@@ -2681,7 +2694,16 @@
 										{
 											"id": "is-boolean-instance-variable-set",
 											"objectClass": "tUnits",
-											"sid": 802606631107410,
+											"sid": 593463825437722,
+											"parameters": {
+												"instance-variable": "uHide"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "tUnits",
+											"sid": 414658191659160,
 											"parameters": {
 												"instance-variable": "destroyed"
 											},
@@ -11745,6 +11767,130 @@
 									"sid": 954604348193927
 								}
 							]
+						},
+						{
+							"eventType": "comment",
+							"text": "столкновение с искрой",
+							"background-color": [
+								0.7450980392156863,
+								0.8196078431372549,
+								0.996078431372549,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "shad",
+									"sid": 599862180166730,
+									"parameters": {
+										"object": "eSparkle"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "shad",
+									"sid": 383218663960493,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "cyclops",
+									"sid": 300071092265641,
+									"parameters": {
+										"object": "eSparkle"
+									}
+								},
+								{
+									"id": "is-visible",
+									"objectClass": "eSparkle",
+									"sid": 741916657176964
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "eSparkle",
+									"sid": 322487610826006,
+									"parameters": {
+										"instance-variable": "energy",
+										"comparison": 5,
+										"value": "70"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "eSparkle",
+									"sid": 967361765889201,
+									"parameters": {
+										"instance-variable": "energyOld",
+										"value": "Self.energy"
+									}
+								},
+								{
+									"id": "stop-all-timers",
+									"objectClass": "eSparkle",
+									"sid": 867184017117114,
+									"behaviorType": "Timer"
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 742489750349612,
+									"parameters": {
+										"instance-variable": "energoAdd",
+										"value": "eSparkle.energy-50"
+									}
+								},
+								{
+									"customAction": "cycEnergo",
+									"objectClass": "aSco",
+									"sid": 346626776582733
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "eSparkle",
+									"sid": 537768279671070,
+									"parameters": {
+										"instance-variable": "energy",
+										"value": "49"
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "eSparkle",
+									"sid": 405926349319319,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								},
+								{
+									"id": "start-timer",
+									"objectClass": "eSparkle",
+									"sid": 991118547852338,
+									"behaviorType": "Timer",
+									"parameters": {
+										"duration": "aGame.eSparklePuls",
+										"type": "once",
+										"tag": "\"puls\""
+									}
+								},
+								{
+									"customAction": "sparkles",
+									"objectClass": "aaa",
+									"sid": 540950013322865,
+									"parameters": [
+										"eSparkle.UID"
+									]
+								}
+							],
+							"sid": 190622664777175
 						}
 					],
 					"sid": 158007851139896
