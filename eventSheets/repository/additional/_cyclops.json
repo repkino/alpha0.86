@@ -7802,17 +7802,27 @@
 							"sid": 341539066489755
 						},
 						{
+							"eventType": "comment",
+							"text": "ПЕРЕНОС IDLE, шаг 1: ветка cAct=\"idleWander\" в cycEnter получает включение cycIdle, рядом добавляется ветка cAct=\"bitObsess\" (её не было - она проваливалась в финальный else, который гасил cycIdle). Заменить существующий блок «else + aSco.cAct=\"idleWander\"» (в else-лестнице между huntBit и idleAnim) двумя блоками ниже.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
 									"id": "else",
 									"objectClass": "System",
-									"sid": 828855615591135
+									"sid": 653307783029193
 								},
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "aSco",
-									"sid": 783141752156078,
+									"sid": 767828630783871,
 									"parameters": {
 										"instance-variable": "cAct",
 										"comparison": 0,
@@ -7824,14 +7834,64 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "aSco",
-									"sid": 296642915210691,
+									"sid": 148731275732917,
 									"parameters": {
 										"instance-variable": "cPrio",
 										"value": "1"
 									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 104371747952962,
+									"parameters": {
+										"group-name": "\"cycIdle\"",
+										"state": "activated"
+									}
 								}
 							],
-							"sid": 566777583098623
+							"sid": 955891270259804
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 207907742011614
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 449938920824085,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"bitObsess\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 313089411182546,
+									"parameters": {
+										"instance-variable": "cPrio",
+										"value": "5"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 863520017996081,
+									"parameters": {
+										"group-name": "\"cycIdle\"",
+										"state": "activated"
+									}
+								}
+							],
+							"sid": 913693037763026
 						},
 						{
 							"eventType": "comment",
@@ -8521,499 +8581,6 @@
 						}
 					],
 					"sid": 803177630165021
-				},
-				{
-					"eventType": "comment",
-					"text": "ИСПОЛНИТЕЛЬ idleWander: переиздаёт маршрут к сохранённой точке, если база встала (коллизия, стоп). Точка статична - маршрут выдаётся один раз при запуске, здесь только страж. Группа ВСЕГДА активна (isActiveOnStart), гейт по cAct=\"idleWander\" внутри блока: записей set-group-active нет, правило 'одна запись на группу в тик' не задето.",
-					"background-color": [
-						0.49,
-						0.7,
-						0.38,
-						1
-					]
-				},
-				{
-					"eventType": "group",
-					"disabled": false,
-					"title": "cycWander",
-					"description": "",
-					"isActiveOnStart": true,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "every-x-seconds",
-									"objectClass": "System",
-									"sid": 792185539279362,
-									"parameters": {
-										"interval-seconds": "0.2"
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "base",
-									"sid": 158752031877686,
-									"parameters": {
-										"instance-variable": "name",
-										"comparison": 0,
-										"value": "\"cyclops\""
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 373870263214431,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"idleWander\""
-									}
-								},
-								{
-									"id": "is-moving",
-									"objectClass": "base",
-									"sid": 449621703029990,
-									"behaviorType": "mt",
-									"isInverted": true
-								},
-								{
-									"id": "is-boolean-instance-variable-set",
-									"objectClass": "base",
-									"sid": 351355724161409,
-									"parameters": {
-										"instance-variable": "jump"
-									},
-									"isInverted": true
-								}
-							],
-							"actions": [
-								{
-									"callFunction": "pfmt",
-									"sid": 981789126213336,
-									"parameters": [
-										"base.UID",
-										"\"cyclops\"",
-										"aSco.cWanderX",
-										"aSco.cWanderY",
-										"1",
-										"1",
-										"1",
-										"\"zero\"",
-										"-1",
-										"30",
-										"0"
-									]
-								}
-							],
-							"sid": 311007769686721
-						}
-					],
-					"sid": 196273837895687
-				},
-				{
-					"eventType": "comment",
-					"text": "BitObsession: прибытие на вершину. Пока cWanderIdx<5 - просто шагаем дальше (маршрут выдаст cycObsess на тике остановки). На последней вершине круг замкнут - пауза 1с и возврат к решателю. Вставить на уровень группы cyclops рядом с блоком прибытия idleWander.",
-					"background-color": [
-						0.49,
-						0.7,
-						0.38,
-						1
-					]
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-instance-signal",
-							"objectClass": "base",
-							"sid": 244506340162805,
-							"parameters": {
-								"tag": "\"arrived\""
-							}
-						},
-						{
-							"id": "compare-instance-variable",
-							"objectClass": "base",
-							"sid": 336296438601850,
-							"parameters": {
-								"instance-variable": "name",
-								"comparison": 0,
-								"value": "\"cyclops\""
-							}
-						},
-						{
-							"id": "compare-instance-variable",
-							"objectClass": "aSco",
-							"sid": 795800707286403,
-							"parameters": {
-								"instance-variable": "cAct",
-								"comparison": 0,
-								"value": "\"bitObsess\""
-							}
-						}
-					],
-					"actions": [],
-					"sid": 473794236067101,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 898123786078550,
-									"parameters": {
-										"instance-variable": "cWanderIdx",
-										"comparison": 5,
-										"value": "5"
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "stop-timer",
-									"objectClass": "cyclops",
-									"sid": 781910947782378,
-									"behaviorType": "Timer",
-									"parameters": {
-										"tag": "\"idleWander\""
-									}
-								},
-								{
-									"callFunction": "cycmid",
-									"sid": 607256391702659,
-									"parameters": [
-										"\"zero\"",
-										"1"
-									]
-								}
-							],
-							"sid": 658704813229029
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "else",
-									"objectClass": "System",
-									"sid": 946963979792214
-								}
-							],
-							"actions": [
-								{
-									"id": "set-instvar-value",
-									"objectClass": "aSco",
-									"sid": 297602937804616,
-									"parameters": {
-										"instance-variable": "cWanderIdx",
-										"value": "aSco.cWanderIdx+1"
-									}
-								}
-							],
-							"sid": 809363835991683
-						}
-					]
-				},
-				{
-					"eventType": "comment",
-					"text": "BitObsession: страховочный таймаут. Тег тот же idleWander, что у блуждания, различаем по cAct. Вставить рядом.",
-					"background-color": [
-						0.49,
-						0.7,
-						0.38,
-						1
-					]
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-timer",
-							"objectClass": "cyclops",
-							"sid": 957302731129739,
-							"behaviorType": "Timer",
-							"parameters": {
-								"tag": "\"idleWander\""
-							}
-						},
-						{
-							"id": "compare-instance-variable",
-							"objectClass": "base",
-							"sid": 683458799128930,
-							"parameters": {
-								"instance-variable": "name",
-								"comparison": 0,
-								"value": "\"cyclops\""
-							}
-						},
-						{
-							"id": "compare-instance-variable",
-							"objectClass": "aSco",
-							"sid": 121220771719621,
-							"parameters": {
-								"instance-variable": "cAct",
-								"comparison": 0,
-								"value": "\"bitObsess\""
-							}
-						}
-					],
-					"actions": [
-						{
-							"customAction": "cycHalt",
-							"objectClass": "cyclops",
-							"sid": 236880765235076
-						}
-					],
-					"sid": 429987299348287
-				},
-				{
-					"eventType": "comment",
-					"text": "ИСПОЛНИТЕЛЬ bitObsess: ведёт циклопа по шестиугольнику вокруг Бита. Точка = senseDist + (300*cos(idx*60), 150*sin(idx*60)). Вершина, легшая на zoneStop, пропускается (idx+1). Группа ВСЕГДА активна, гейт по cAct внутри - записей set-group-active нет.",
-					"background-color": [
-						0.49,
-						0.7,
-						0.38,
-						1
-					]
-				},
-				{
-					"eventType": "group",
-					"disabled": false,
-					"title": "cycObsess",
-					"description": "",
-					"isActiveOnStart": true,
-					"children": [
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "every-x-seconds",
-									"objectClass": "System",
-									"sid": 548510608029576,
-									"parameters": {
-										"interval-seconds": "0.2"
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "base",
-									"sid": 680453369898697,
-									"parameters": {
-										"instance-variable": "name",
-										"comparison": 0,
-										"value": "\"cyclops\""
-									}
-								},
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aSco",
-									"sid": 245799609953458,
-									"parameters": {
-										"instance-variable": "cAct",
-										"comparison": 0,
-										"value": "\"bitObsess\""
-									}
-								},
-								{
-									"id": "is-moving",
-									"objectClass": "base",
-									"sid": 632335581281393,
-									"behaviorType": "mt",
-									"isInverted": true
-								},
-								{
-									"id": "is-boolean-instance-variable-set",
-									"objectClass": "base",
-									"sid": 648254267634010,
-									"parameters": {
-										"instance-variable": "jump"
-									},
-									"isInverted": true
-								}
-							],
-							"actions": [
-								{
-									"id": "set-instvar-value",
-									"objectClass": "aSco",
-									"sid": 288602943086116,
-									"parameters": {
-										"instance-variable": "cWanderX",
-										"value": "senseDist.X + 300*cos(aSco.cWanderIdx*60)"
-									}
-								},
-								{
-									"id": "set-instvar-value",
-									"objectClass": "aSco",
-									"sid": 803699862442861,
-									"parameters": {
-										"instance-variable": "cWanderY",
-										"value": "senseDist.Y + 150*sin(aSco.cWanderIdx*60)"
-									}
-								}
-							],
-							"sid": 985127633451884,
-							"children": [
-								{
-									"eventType": "variable",
-									"name": "zoneHit",
-									"type": "boolean",
-									"initialValue": "false",
-									"comment": "",
-									"isStatic": false,
-									"isConstant": false,
-									"sid": 266803942272460
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "for-each",
-											"objectClass": "System",
-											"sid": 570970044668655,
-											"parameters": {
-												"object": "zoneStop"
-											}
-										}
-									],
-									"actions": [],
-									"sid": 311847493937589,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-two-values",
-													"objectClass": "System",
-													"sid": 594808857198053,
-													"parameters": {
-														"first-value": "Functions.getIsoDist(aSco.cWanderX, aSco.cWanderY, zoneStop.X, zoneStop.Y)",
-														"comparison": 2,
-														"second-value": "60"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "set-boolean-eventvar",
-													"objectClass": "System",
-													"sid": 761143779073729,
-													"parameters": {
-														"variable": "zoneHit",
-														"value": "true"
-													}
-												}
-											],
-											"sid": 343642752750268
-										}
-									]
-								},
-								{
-									"eventType": "comment",
-									"text": "Вершина занята zoneStop - пропускаем, следующая попытка на следующем тике. Если вершины кончились (idx вышел за 5) - завершаем круг.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "compare-boolean-eventvar",
-											"objectClass": "System",
-											"sid": 542787028885049,
-											"parameters": {
-												"variable": "zoneHit"
-											}
-										}
-									],
-									"actions": [
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 137387168392322,
-											"parameters": {
-												"instance-variable": "cWanderIdx",
-												"value": "aSco.cWanderIdx+1"
-											}
-										}
-									],
-									"sid": 172649352881798,
-									"children": [
-										{
-											"eventType": "block",
-											"conditions": [
-												{
-													"id": "compare-instance-variable",
-													"objectClass": "aSco",
-													"sid": 975028715784037,
-													"parameters": {
-														"instance-variable": "cWanderIdx",
-														"comparison": 4,
-														"value": "5"
-													}
-												}
-											],
-											"actions": [
-												{
-													"id": "stop-timer",
-													"objectClass": "cyclops",
-													"sid": 929997665514841,
-													"behaviorType": "Timer",
-													"parameters": {
-														"tag": "\"idleWander\""
-													}
-												},
-												{
-													"callFunction": "cycmid",
-													"sid": 740686308077954,
-													"parameters": [
-														"\"zero\"",
-														"1"
-													]
-												}
-											],
-											"sid": 383068851834965
-										}
-									]
-								},
-								{
-									"eventType": "block",
-									"conditions": [
-										{
-											"id": "else",
-											"objectClass": "System",
-											"sid": 286706607605937
-										}
-									],
-									"actions": [
-										{
-											"callFunction": "pfmt",
-											"sid": 782175287422362,
-											"parameters": [
-												"base.UID",
-												"\"cyclops\"",
-												"aSco.cWanderX",
-												"aSco.cWanderY",
-												"1",
-												"1",
-												"1",
-												"\"zero\"",
-												"-1",
-												"30",
-												"0"
-											]
-										}
-									],
-									"sid": 175592449744006
-								}
-							]
-						}
-					],
-					"sid": 674430461229616
 				},
 				{
 					"eventType": "comment",
@@ -12621,12 +12188,22 @@
 							]
 						},
 						{
+							"eventType": "comment",
+							"text": "ПЕРЕНОС IDLE, шаг 2: обработчик таймера idleCyc в группе cycIdle. Заменить существующий блок «on-timer cyclops idleCyc + base.name=cyclops» целиком. Добавлена третья ветка - bitObsess: дедлайн круга, cycHalt. Таймер теперь один на всё (тег idleCyc).",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
 									"id": "on-timer",
 									"objectClass": "cyclops",
-									"sid": 708492557561440,
+									"sid": 704158587685509,
 									"behaviorType": "Timer",
 									"parameters": {
 										"tag": "\"idleCyc\""
@@ -12635,7 +12212,7 @@
 								{
 									"id": "compare-instance-variable",
 									"objectClass": "base",
-									"sid": 769841136563812,
+									"sid": 740717229422808,
 									"parameters": {
 										"instance-variable": "name",
 										"comparison": 0,
@@ -12644,7 +12221,7 @@
 								}
 							],
 							"actions": [],
-							"sid": 489794865476802,
+							"sid": 111694773835009,
 							"children": [
 								{
 									"eventType": "block",
@@ -12652,7 +12229,7 @@
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 265448006363606,
+											"sid": 341901230819291,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -12664,13 +12241,13 @@
 										{
 											"customAction": "idleChoose",
 											"objectClass": "cyclops",
-											"sid": 228483076224484,
+											"sid": 827373677795477,
 											"parameters": [
 												"\"timerIdle\""
 											]
 										}
 									],
-									"sid": 782240259884259
+									"sid": 177352317787416
 								},
 								{
 									"eventType": "block",
@@ -12678,12 +12255,12 @@
 										{
 											"id": "else",
 											"objectClass": "System",
-											"sid": 558416897137973
+											"sid": 232393884739515
 										},
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
-											"sid": 199674172633668,
+											"sid": 946572433591588,
 											"parameters": {
 												"instance-variable": "cAct",
 												"comparison": 0,
@@ -12695,18 +12272,46 @@
 										{
 											"customAction": "cycHalt",
 											"objectClass": "cyclops",
-											"sid": 844908633225035
+											"sid": 879728283119102
 										},
 										{
 											"customAction": "idleChoose",
 											"objectClass": "cyclops",
-											"sid": 462786603142079,
+											"sid": 792309829689476,
 											"parameters": [
 												"\"timerWander\""
 											]
 										}
 									],
-									"sid": 942001360365952
+									"sid": 861693414931028
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 156356769685960
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 123438271375197,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"bitObsess\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"customAction": "cycHalt",
+											"objectClass": "cyclops",
+											"sid": 743229418798680
+										}
+									],
+									"sid": 757984150933255
 								}
 							]
 						},
@@ -12988,36 +12593,20 @@
 									],
 									"actions": [
 										{
-											"id": "append-text",
-											"objectClass": "help",
-											"sid": 816659141130354,
-											"parameters": {
-												"text": "2"
-											}
-										},
-										{
 											"id": "stop-timer",
 											"objectClass": "cyclops",
 											"sid": 882269208928908,
+											"disabled": true,
 											"behaviorType": "Timer",
 											"parameters": {
 												"tag": "\"idleCyc\""
 											}
 										},
 										{
-											"callFunction": "cycanim",
-											"sid": 538727480584686,
-											"disabled": true,
-											"parameters": [
-												"\"happy\"",
-												"0",
-												"\"beginning\""
-											]
-										},
-										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
 											"sid": 989969332316467,
+											"disabled": true,
 											"parameters": {
 												"instance-variable": "cAnimReq",
 												"value": "\"happy\""
@@ -13027,9 +12616,31 @@
 											"id": "start-timer",
 											"objectClass": "cyclops",
 											"sid": 353685286956062,
+											"disabled": true,
 											"behaviorType": "Timer",
 											"parameters": {
 												"duration": "random(1,3)",
+												"type": "once",
+												"tag": "\"idleCyc\""
+											}
+										},
+										{
+											"customAction": "cycHalt",
+											"objectClass": "cyclops",
+											"sid": 570224520888768
+										},
+										{
+											"customAction": "BitObsession",
+											"objectClass": "cyclops",
+											"sid": 492091774983947
+										},
+										{
+											"id": "start-timer",
+											"objectClass": "cyclops",
+											"sid": 789554343758120,
+											"behaviorType": "Timer",
+											"parameters": {
+												"duration": "random(4,6)",
 												"type": "once",
 												"tag": "\"idleCyc\""
 											}
@@ -13987,6 +13598,399 @@
 								}
 							],
 							"sid": 190622664777175
+						},
+						{
+							"eventType": "comment",
+							"text": "ПЕРЕНОС IDLE, шаг 3: в КОНЕЦ группы cycIdle (после блока «столкновение с искрой») вставить четыре события. Внутри: прибытие idleWander, прибытие bitObsess, исполнитель блуждания, исполнитель обегания. Тега idleWander больше нет - дедлайн на idleCyc.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-instance-signal",
+									"objectClass": "base",
+									"sid": 110776687808061,
+									"parameters": {
+										"tag": "\"arrived\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 661237914054477,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 804199705877196,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 134555812333599,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"idleWander\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "cycmid",
+											"sid": 787723185708036,
+											"parameters": [
+												"\"zero\"",
+												"1"
+											]
+										}
+									],
+									"sid": 496438768863712
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 489971894354835
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 493020219767781,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"bitObsess\""
+											}
+										}
+									],
+									"actions": [],
+									"sid": 634377262556356,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 654104405449290,
+													"parameters": {
+														"instance-variable": "cWanderIdx",
+														"comparison": 5,
+														"value": "5"
+													}
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "cycmid",
+													"sid": 608733495237970,
+													"parameters": [
+														"\"zero\"",
+														"1"
+													]
+												}
+											],
+											"sid": 309571475197531
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 949594516854923
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "aSco",
+													"sid": 412767402027926,
+													"parameters": {
+														"instance-variable": "cWanderIdx",
+														"value": "aSco.cWanderIdx+1"
+													}
+												}
+											],
+											"sid": 970457927345691
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 515399363201607,
+									"parameters": {
+										"interval-seconds": "0.2"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 103924837174908,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								},
+								{
+									"id": "is-moving",
+									"objectClass": "base",
+									"sid": 365749528820120,
+									"behaviorType": "mt",
+									"isInverted": true
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 651404864948400,
+									"parameters": {
+										"instance-variable": "jump"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 521459752238218,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 662681044192623,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"idleWander\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "pfmt",
+											"sid": 443475508605600,
+											"parameters": [
+												"base.UID",
+												"\"cyclops\"",
+												"aSco.cWanderX",
+												"aSco.cWanderY",
+												"1",
+												"1",
+												"1",
+												"\"zero\"",
+												"-1",
+												"30",
+												"0"
+											]
+										}
+									],
+									"sid": 760211331300453
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 167668456063729
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 711804403740897,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"bitObsess\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 246645214651934,
+											"parameters": {
+												"instance-variable": "cWanderX",
+												"value": "senseDist.X + 300*cos(aSco.cWanderIdx*60)"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 948130695387414,
+											"parameters": {
+												"instance-variable": "cWanderY",
+												"value": "senseDist.Y + 150*sin(aSco.cWanderIdx*60)"
+											}
+										}
+									],
+									"sid": 709887412958974,
+									"children": [
+										{
+											"eventType": "variable",
+											"name": "zoneHit",
+											"type": "boolean",
+											"initialValue": "false",
+											"comment": "",
+											"isStatic": false,
+											"isConstant": false,
+											"sid": 586044449566636
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "for-each",
+													"objectClass": "System",
+													"sid": 233862004089537,
+													"parameters": {
+														"object": "zoneStop"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 953468325692441,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-two-values",
+															"objectClass": "System",
+															"sid": 532488284156484,
+															"parameters": {
+																"first-value": "Functions.getIsoDist(aSco.cWanderX, aSco.cWanderY, zoneStop.X, zoneStop.Y)",
+																"comparison": 2,
+																"second-value": "60"
+															}
+														}
+													],
+													"actions": [
+														{
+															"id": "set-boolean-eventvar",
+															"objectClass": "System",
+															"sid": 400875379887507,
+															"parameters": {
+																"variable": "zoneHit",
+																"value": "true"
+															}
+														}
+													],
+													"sid": 234920304903110
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 587301352946018,
+													"parameters": {
+														"variable": "zoneHit"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "aSco",
+													"sid": 192960062218998,
+													"parameters": {
+														"instance-variable": "cWanderIdx",
+														"value": "aSco.cWanderIdx+1"
+													}
+												}
+											],
+											"sid": 468322139189168,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "compare-instance-variable",
+															"objectClass": "aSco",
+															"sid": 147234887477035,
+															"parameters": {
+																"instance-variable": "cWanderIdx",
+																"comparison": 4,
+																"value": "5"
+															}
+														}
+													],
+													"actions": [
+														{
+															"callFunction": "cycmid",
+															"sid": 420809278124642,
+															"parameters": [
+																"\"zero\"",
+																"1"
+															]
+														}
+													],
+													"sid": 271602757971832
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 489238726702410
+												}
+											],
+											"actions": [
+												{
+													"callFunction": "pfmt",
+													"sid": 109545568877406,
+													"parameters": [
+														"base.UID",
+														"\"cyclops\"",
+														"aSco.cWanderX",
+														"aSco.cWanderY",
+														"1",
+														"1",
+														"1",
+														"\"zero\"",
+														"-1",
+														"30",
+														"0"
+													]
+												}
+											],
+											"sid": 396716032888572
+										}
+									]
+								}
+							]
 						}
 					],
 					"sid": 158007851139896
