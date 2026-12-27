@@ -2099,6 +2099,15 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
+											"sid": 134063222989106,
+											"parameters": {
+												"instance-variable": "cAnimReq",
+												"value": "\"zero\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
 											"sid": 321268132907847,
 											"parameters": {
 												"instance-variable": "cPrio",
@@ -5042,7 +5051,40 @@
 							}
 						}
 					],
-					"sid": 388597596191177
+					"sid": 388597596191177,
+					"disabled": true
+				},
+				{
+					"eventType": "comment",
+					"text": "Сброс запроса после доигранной анимации: кадр падает в stopN, следующее имя стартует с начала (сеттер кадра сравнивает AnimationName, поэтому одинаковое имя само не перезапустится). Вставить на уровень группы cyclops рядом с блоком on-animation-finished cyclops \"jump\".",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-any-animation-finished",
+							"objectClass": "cyclops",
+							"sid": 465545305387408
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 967070363436162,
+							"parameters": {
+								"instance-variable": "cAnimReq",
+								"value": "\"zero\""
+							}
+						}
+					],
+					"sid": 611520650307864
 				},
 				{
 					"eventType": "comment",
@@ -5689,6 +5731,26 @@
 												"comparison": 3,
 												"value": "aSco.cGPRad"
 											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 117139235458436,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"idleWander\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 632870307773922,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"bitObsess\""
+											}
 										}
 									],
 									"actions": [
@@ -5775,6 +5837,26 @@
 												"instance-variable": "cAct",
 												"comparison": 1,
 												"value": "\"midAnim\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 647997494201921,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"idleWander\""
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 356315935858959,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 1,
+												"value": "\"bitObsess\""
 											}
 										}
 									],
@@ -6374,6 +6456,52 @@
 								},
 								{
 									"eventType": "comment",
+									"text": "УДЕРЖАНИЕ bitObsess (prio 5). Вставить ПОСЛЕ блока «СТРОКА 10.2 (патруль, prio 6)» и ПЕРЕД «СТРОКА 10.3 (реакция на опасность, prio 3)». Прерывают всё, что выше 5: patrol 7.8/6, sfer 7, followBit 8.1, guardFlag 9, bitDanger 10, moveToFlag 13, clawsRun 11, midAnim 8. Не прерывают reactStill 3 и idleAnim 0.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 950576721086564,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 180056936233453,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"bitObsess\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 325692045211370,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 497207686188228
+								},
+								{
+									"eventType": "comment",
 									"text": "СТРОКА 10.3 (реакция на опасность, prio 3). Вставить в cycDecideTik СРАЗУ ПОСЛЕ строки 10.2 (патруль, prio 6) и ВЫШЕ отключённых строк 11/12/13. Ловит остаток: Бит защищён, владения нет (или ранг 1 при защищённом Бите уже съеден строкой 10.2) - циклоп просто поворачивается к угрозе.",
 									"background-color": [
 										0.49,
@@ -6719,6 +6847,52 @@
 										}
 									],
 									"sid": 327965448194906
+								},
+								{
+									"eventType": "comment",
+									"text": "УДЕРЖАНИЕ idleWander (prio 1). Вставить ПЕРЕД блоком «Строка 14: базовая активность - праздная анимация» (после отключённых строк 11/12/13). Прерывает всё, что выше 1: reactStill 3, patrol 6/7.8, sfer 7, followBit 8.1, guardFlag 9, clawsRun 11.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 605606900604308,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 946083224043903,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"idleWander\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 832505515974521,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 990978190903880
 								}
 							]
 						}
@@ -7789,7 +7963,7 @@
 								{
 									"id": "start-timer",
 									"objectClass": "cyclops",
-									"sid": 936887189394565,
+									"sid": 596631684396687,
 									"behaviorType": "Timer",
 									"parameters": {
 										"duration": "random(2,4)",
@@ -7832,38 +8006,31 @@
 										{
 											"id": "set-instvar-value",
 											"objectClass": "aSco",
-											"sid": 747548228764966,
+											"sid": 494537474636791,
 											"parameters": {
 												"instance-variable": "energoUp",
 												"value": "0"
 											}
 										},
 										{
-											"callFunction": "cycanim",
-											"sid": 619147807264089,
-											"disabled": true,
-											"parameters": [
-												"\"happy\"",
-												"0",
-												"\"beginning\""
-											]
-										},
-										{
-											"id": "set-instvar-value",
-											"objectClass": "aSco",
-											"sid": 593333072429300,
+											"id": "stop-timer",
+											"objectClass": "cyclops",
+											"sid": 265976529076721,
+											"behaviorType": "Timer",
 											"parameters": {
-												"instance-variable": "cMidAnim",
-												"value": "\"happy\""
+												"tag": "\"idleCyc\""
 											}
 										},
 										{
-											"callFunction": "cycmid",
-											"sid": 639014550004437,
-											"parameters": [
-												"\"happy\"",
-												"1.6"
-											]
+											"id": "start-timer",
+											"objectClass": "cyclops",
+											"sid": 204080510003930,
+											"behaviorType": "Timer",
+											"parameters": {
+												"duration": "0.1",
+												"type": "once",
+												"tag": "\"idleCyc\""
+											}
 										}
 									],
 									"sid": 988916111149730
@@ -8443,6 +8610,410 @@
 						}
 					],
 					"sid": 196273837895687
+				},
+				{
+					"eventType": "comment",
+					"text": "BitObsession: прибытие на вершину. Пока cWanderIdx<5 - просто шагаем дальше (маршрут выдаст cycObsess на тике остановки). На последней вершине круг замкнут - пауза 1с и возврат к решателю. Вставить на уровень группы cyclops рядом с блоком прибытия idleWander.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-instance-signal",
+							"objectClass": "base",
+							"sid": 244506340162805,
+							"parameters": {
+								"tag": "\"arrived\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "base",
+							"sid": 336296438601850,
+							"parameters": {
+								"instance-variable": "name",
+								"comparison": 0,
+								"value": "\"cyclops\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "aSco",
+							"sid": 795800707286403,
+							"parameters": {
+								"instance-variable": "cAct",
+								"comparison": 0,
+								"value": "\"bitObsess\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 473794236067101,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 898123786078550,
+									"parameters": {
+										"instance-variable": "cWanderIdx",
+										"comparison": 5,
+										"value": "5"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "stop-timer",
+									"objectClass": "cyclops",
+									"sid": 781910947782378,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"idleWander\""
+									}
+								},
+								{
+									"callFunction": "cycmid",
+									"sid": 607256391702659,
+									"parameters": [
+										"\"zero\"",
+										"1"
+									]
+								}
+							],
+							"sid": 658704813229029
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 946963979792214
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 297602937804616,
+									"parameters": {
+										"instance-variable": "cWanderIdx",
+										"value": "aSco.cWanderIdx+1"
+									}
+								}
+							],
+							"sid": 809363835991683
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "BitObsession: страховочный таймаут. Тег тот же idleWander, что у блуждания, различаем по cAct. Вставить рядом.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-timer",
+							"objectClass": "cyclops",
+							"sid": 957302731129739,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"idleWander\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "base",
+							"sid": 683458799128930,
+							"parameters": {
+								"instance-variable": "name",
+								"comparison": 0,
+								"value": "\"cyclops\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "aSco",
+							"sid": 121220771719621,
+							"parameters": {
+								"instance-variable": "cAct",
+								"comparison": 0,
+								"value": "\"bitObsess\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"customAction": "cycHalt",
+							"objectClass": "cyclops",
+							"sid": 236880765235076
+						}
+					],
+					"sid": 429987299348287
+				},
+				{
+					"eventType": "comment",
+					"text": "ИСПОЛНИТЕЛЬ bitObsess: ведёт циклопа по шестиугольнику вокруг Бита. Точка = senseDist + (300*cos(idx*60), 150*sin(idx*60)). Вершина, легшая на zoneStop, пропускается (idx+1). Группа ВСЕГДА активна, гейт по cAct внутри - записей set-group-active нет.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "group",
+					"disabled": false,
+					"title": "cycObsess",
+					"description": "",
+					"isActiveOnStart": true,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-x-seconds",
+									"objectClass": "System",
+									"sid": 548510608029576,
+									"parameters": {
+										"interval-seconds": "0.2"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 680453369898697,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 245799609953458,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"bitObsess\""
+									}
+								},
+								{
+									"id": "is-moving",
+									"objectClass": "base",
+									"sid": 632335581281393,
+									"behaviorType": "mt",
+									"isInverted": true
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 648254267634010,
+									"parameters": {
+										"instance-variable": "jump"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 288602943086116,
+									"parameters": {
+										"instance-variable": "cWanderX",
+										"value": "senseDist.X + 300*cos(aSco.cWanderIdx*60)"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 803699862442861,
+									"parameters": {
+										"instance-variable": "cWanderY",
+										"value": "senseDist.Y + 150*sin(aSco.cWanderIdx*60)"
+									}
+								}
+							],
+							"sid": 985127633451884,
+							"children": [
+								{
+									"eventType": "variable",
+									"name": "zoneHit",
+									"type": "boolean",
+									"initialValue": "false",
+									"comment": "",
+									"isStatic": false,
+									"isConstant": false,
+									"sid": 266803942272460
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for-each",
+											"objectClass": "System",
+											"sid": 570970044668655,
+											"parameters": {
+												"object": "zoneStop"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 311847493937589,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 594808857198053,
+													"parameters": {
+														"first-value": "Functions.getIsoDist(aSco.cWanderX, aSco.cWanderY, zoneStop.X, zoneStop.Y)",
+														"comparison": 2,
+														"second-value": "60"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-boolean-eventvar",
+													"objectClass": "System",
+													"sid": 761143779073729,
+													"parameters": {
+														"variable": "zoneHit",
+														"value": "true"
+													}
+												}
+											],
+											"sid": 343642752750268
+										}
+									]
+								},
+								{
+									"eventType": "comment",
+									"text": "Вершина занята zoneStop - пропускаем, следующая попытка на следующем тике. Если вершины кончились (idx вышел за 5) - завершаем круг.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 542787028885049,
+											"parameters": {
+												"variable": "zoneHit"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 137387168392322,
+											"parameters": {
+												"instance-variable": "cWanderIdx",
+												"value": "aSco.cWanderIdx+1"
+											}
+										}
+									],
+									"sid": 172649352881798,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "aSco",
+													"sid": 975028715784037,
+													"parameters": {
+														"instance-variable": "cWanderIdx",
+														"comparison": 4,
+														"value": "5"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "stop-timer",
+													"objectClass": "cyclops",
+													"sid": 929997665514841,
+													"behaviorType": "Timer",
+													"parameters": {
+														"tag": "\"idleWander\""
+													}
+												},
+												{
+													"callFunction": "cycmid",
+													"sid": 740686308077954,
+													"parameters": [
+														"\"zero\"",
+														"1"
+													]
+												}
+											],
+											"sid": 383068851834965
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 286706607605937
+										}
+									],
+									"actions": [
+										{
+											"callFunction": "pfmt",
+											"sid": 782175287422362,
+											"parameters": [
+												"base.UID",
+												"\"cyclops\"",
+												"aSco.cWanderX",
+												"aSco.cWanderY",
+												"1",
+												"1",
+												"1",
+												"\"zero\"",
+												"-1",
+												"30",
+												"0"
+											]
+										}
+									],
+									"sid": 175592449744006
+								}
+							]
+						}
+					],
+					"sid": 674430461229616
 				},
 				{
 					"eventType": "comment",
@@ -11787,10 +12358,25 @@
 									"id": "add-to-instvar",
 									"objectClass": "aSco",
 									"sid": 981654548076298,
+									"disabled": true,
 									"parameters": {
 										"instance-variable": "energo",
 										"value": "obj.energoBall"
 									}
+								},
+								{
+									"id": "add-to-instvar",
+									"objectClass": "aSco",
+									"sid": 722155938704723,
+									"parameters": {
+										"instance-variable": "energoAdd",
+										"value": "obj.energoBall"
+									}
+								},
+								{
+									"customAction": "cycEnergo",
+									"objectClass": "aSco",
+									"sid": 242040575481362
 								},
 								{
 									"id": "set-instvar-value",
@@ -12269,7 +12855,78 @@
 							"eventType": "custom-ace-block",
 							"conditions": [],
 							"actions": [],
-							"sid": 280799432150059
+							"sid": 280799432150059,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "ЗАПУСК BitObsession: круг из 6 точек (шестиугольник R=300, по Y сжатие 0.5 - изометрия) вокруг Бита (senseDist). Номер вершины в cWanderIdx, точку и pfmt выдаёт исполнитель cycObsess на первом же тике остановки, поэтому здесь только состояние.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 562761192297876,
+											"parameters": {
+												"instance-variable": "cWanderIdx",
+												"value": "0"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 214884323834695,
+											"parameters": {
+												"instance-variable": "cAct",
+												"value": "\"bitObsess\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 611244772351068,
+											"parameters": {
+												"instance-variable": "cPrio",
+												"value": "5"
+											}
+										},
+										{
+											"callFunction": "cycEnter",
+											"sid": 704755194910895
+										},
+										{
+											"type": "comment",
+											"text": "Страховка: круг не должен длиться вечно. Тег таймера тот же idleWander, состояния различаем по cAct.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "start-timer",
+											"objectClass": "cyclops",
+											"sid": 717048223625865,
+											"behaviorType": "Timer",
+											"parameters": {
+												"duration": "12",
+												"type": "once",
+												"tag": "\"idleWander\""
+											}
+										}
+									],
+									"sid": 339877447391801
+								}
+							]
 						},
 						{
 							"eventType": "comment",
@@ -12331,6 +12988,14 @@
 									],
 									"actions": [
 										{
+											"id": "append-text",
+											"objectClass": "help",
+											"sid": 816659141130354,
+											"parameters": {
+												"text": "2"
+											}
+										},
+										{
 											"id": "stop-timer",
 											"objectClass": "cyclops",
 											"sid": 882269208928908,
@@ -12342,11 +13007,21 @@
 										{
 											"callFunction": "cycanim",
 											"sid": 538727480584686,
+											"disabled": true,
 											"parameters": [
 												"\"happy\"",
 												"0",
 												"\"beginning\""
 											]
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "aSco",
+											"sid": 989969332316467,
+											"parameters": {
+												"instance-variable": "cAnimReq",
+												"value": "\"happy\""
+											}
 										},
 										{
 											"id": "start-timer",
@@ -12360,8 +13035,7 @@
 											}
 										}
 									],
-									"sid": 309986713829422,
-									"disabled": true
+									"sid": 309986713829422
 								},
 								{
 									"eventType": "comment",
@@ -12376,6 +13050,11 @@
 								{
 									"eventType": "block",
 									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 687740507575664
+										},
 										{
 											"id": "compare-instance-variable",
 											"objectClass": "aSco",
@@ -12660,6 +13339,15 @@
 																}
 															],
 															"actions": [
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "aSco",
+																	"sid": 737063061499507,
+																	"parameters": {
+																		"instance-variable": "cAnimReq",
+																		"value": "\"idle1\""
+																	}
+																},
 																{
 																	"callFunction": "cycanim",
 																	"sid": 914557529147359,
@@ -13836,6 +14524,15 @@
 								{
 									"id": "set-instvar-value",
 									"objectClass": "aSco",
+									"sid": 535265832560891,
+									"parameters": {
+										"instance-variable": "cAnimReq",
+										"value": "\"zero\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
 									"sid": 836678214436046,
 									"parameters": {
 										"instance-variable": "cAct",
@@ -14188,7 +14885,69 @@
 											}
 										}
 									],
-									"sid": 257716761753385
+									"sid": 257716761753385,
+									"disabled": true
+								},
+								{
+									"eventType": "comment",
+									"text": "ЗАМЕНА ранга в слое-проекции: было else + cAct=\"idleAnim\" + left(AnimationName,4)=\"idle\" + playing, стало - один запрос cAnimReq. Условие cPrio<=6: запрос рисуется только в idle-классе (0..6), бой/пауза/сфера его не видят.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 824676002184435
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 634541023627359,
+											"parameters": {
+												"instance-variable": "cPrio",
+												"comparison": 3,
+												"value": "6"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 721896542197888,
+											"parameters": {
+												"instance-variable": "cAnimReq",
+												"comparison": 1,
+												"value": "\"zero\""
+											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 748141301744890,
+											"parameters": {
+												"instance-variable": "move"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 805693482010451,
+											"parameters": {
+												"variable": "cycAnimName",
+												"value": "aSco.cAnimReq"
+											}
+										}
+									],
+									"sid": 891422593088652
 								},
 								{
 									"eventType": "comment",
