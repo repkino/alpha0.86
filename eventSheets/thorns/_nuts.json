@@ -7804,6 +7804,152 @@
 							"text": "костыль для замерших цыплят"
 						},
 						{
+							"eventType": "comment",
+							"text": "ЯКОРЬ: _nuts -> группа chick -> функция pulsChick -> блок «chickBase.fsm = noWay» (там, где move-at-angle для zoneStop и zoneStopTh). ЗАМЕНА БЛОКА ЦЕЛИКОМ: добавлен толчок из vegaRoad.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "chickBase",
+									"sid": 290647013080540,
+									"parameters": {
+										"instance-variable": "fsm",
+										"comparison": 0,
+										"value": "\"noWay\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 512181460253526,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "chickBase",
+											"sid": 295661758572462,
+											"parameters": {
+												"object": "zoneStop"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "move-at-angle",
+											"objectClass": "chickBase",
+											"sid": 904983934143973,
+											"parameters": {
+												"angle": "angle(zoneStop.X,zoneStop.Y,Self.X,Self.Y)",
+												"distance": "random(5,20)"
+											}
+										}
+									],
+									"sid": 824602506481648
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "chickBase",
+											"sid": 475588526352334,
+											"parameters": {
+												"object": "zoneStopTh"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "move-at-angle",
+											"objectClass": "chickBase",
+											"sid": 878092465834861,
+											"parameters": {
+												"angle": "angle(zoneStopTh.X,zoneStopTh.Y,Self.X,Self.Y)",
+												"distance": "random(7,33)"
+											}
+										}
+									],
+									"sid": 397504023560258
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "chickBase",
+											"sid": 529832443188247,
+											"parameters": {
+												"object": "vegaRoad"
+											}
+										}
+									],
+									"actions": [
+										{
+											"type": "comment",
+											"text": "Толчок из дороги вдвое сильнее штатного pushOut: именно он один и создаёт равновесие с MT — отсюда бег на месте.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "move-at-angle",
+											"objectClass": "chickBase",
+											"sid": 889027670812522,
+											"parameters": {
+												"angle": "angle(vegaRoad.X,vegaRoad.Y,Self.X,Self.Y)",
+												"distance": "random(18,44)"
+											}
+										}
+									],
+									"sid": 438739375724398
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "chickBase",
+											"sid": 173233542584843,
+											"parameters": {
+												"instance-variable": "hunt",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "chickBase",
+											"sid": 228714774497494,
+											"parameters": {
+												"instance-variable": "patrol",
+												"value": "true"
+											}
+										},
+										{
+											"callFunction": "chickAct",
+											"sid": 930607874128989,
+											"parameters": [
+												"chickBase.UID"
+											]
+										}
+									],
+									"sid": 908975038062767
+								}
+							]
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -7819,6 +7965,7 @@
 							],
 							"actions": [],
 							"sid": 119405100034159,
+							"disabled": true,
 							"children": [
 								{
 									"eventType": "block",
@@ -7843,7 +7990,8 @@
 											}
 										}
 									],
-									"sid": 356943582486146
+									"sid": 356943582486146,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -7868,7 +8016,8 @@
 											}
 										}
 									],
-									"sid": 759355608977475
+									"sid": 759355608977475,
+									"disabled": true
 								},
 								{
 									"eventType": "block",
@@ -7900,7 +8049,8 @@
 											]
 										}
 									],
-									"sid": 371043006823635
+									"sid": 371043006823635,
+									"disabled": true
 								}
 							]
 						},
@@ -9292,6 +9442,32 @@
 									]
 								},
 								{
+									"type": "comment",
+									"text": "Замена вызова smt в ветке патруля вокруг героя: точка выбирается функцией chickTgt с проверкой попадания внутрь препятствия.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"callFunction": "chickTgt",
+									"sid": 402990111346555,
+									"disabled": true,
+									"parameters": [
+										"chickBase.UID",
+										"basis.X",
+										"basis.Y",
+										"400",
+										"200"
+									]
+								},
+								{
+									"type": "comment",
+									"text": ""
+								},
+								{
 									"id": "set-instvar-value",
 									"objectClass": "chickBase",
 									"sid": 179455477828091,
@@ -9399,6 +9575,32 @@
 									]
 								},
 								{
+									"type": "comment",
+									"text": "Замена вызова smt в ветке патруля вокруг себя.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"callFunction": "chickTgt",
+									"sid": 341277363041020,
+									"disabled": true,
+									"parameters": [
+										"chickBase.UID",
+										"chickBase.X",
+										"chickBase.Y",
+										"280",
+										"140"
+									]
+								},
+								{
+									"type": "comment",
+									"text": ""
+								},
+								{
 									"id": "set-instvar-value",
 									"objectClass": "chickBase",
 									"sid": 937416794550408,
@@ -9432,6 +9634,350 @@
 							"sid": 933352432978681
 						}
 					]
+				},
+				{
+					"eventType": "comment",
+					"text": "механика избегания патрулирования внутрь vegaRoad, отключена как малоэффективная"
+				},
+				{
+					"eventType": "comment",
+					"text": " Выбор точки патруля с проверкой: точка, попавшая внутрь препятствия (vegaRoad / zoneStop / zoneStopTh), отбрасывается и перевыбирается. Проверка — два противоположных луча из проверяемой точки: если точка внутри препятствия, оба упрутся в его стенки.",
+					"background-color": [
+						0.33,
+						0.73,
+						0.48,
+						1
+					]
+				},
+				{
+					"functionName": "chickTgt",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "uid",
+							"type": "number",
+							"initialValue": "-1",
+							"comment": "",
+							"sid": 690909635238829
+						},
+						{
+							"name": "cx",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 103251937411130
+						},
+						{
+							"name": "cy",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 196964980942293
+						},
+						{
+							"name": "rx",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 781355904100007
+						},
+						{
+							"name": "ry",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 984160987703348
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [
+						{
+							"id": "pick-by-unique-id",
+							"objectClass": "chickBase",
+							"sid": 574455295900205,
+							"parameters": {
+								"unique-id": "uid"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 370130535053408,
+					"disabled": true,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "tX",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 160679356084506
+						},
+						{
+							"eventType": "variable",
+							"name": "tY",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 475997416698989
+						},
+						{
+							"eventType": "variable",
+							"name": "tAng",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 195642004640947
+						},
+						{
+							"eventType": "variable",
+							"name": "tRad",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 390878259468301
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 274554812245955,
+									"parameters": {
+										"count": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 613640746176800,
+									"parameters": {
+										"variable": "tX",
+										"value": "clamp(cx + random(-rx, rx), 110, LayoutWidth-110)"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 495909547377282,
+									"parameters": {
+										"variable": "tY",
+										"value": "clamp(cy + random(-ry, ry), 110, LayoutHeight-110)"
+									}
+								}
+							],
+							"sid": 464155527655830,
+							"disabled": true,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Ближайшая дорога. Если дорог нет - блок не выполняется, точка остаётся как есть.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "pick-nearestfurthest",
+											"objectClass": "vegaRoad",
+											"sid": 195157333338324,
+											"parameters": {
+												"which": "nearest",
+												"x": "tX",
+												"y": "tY"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 677273470181541,
+									"disabled": true,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Точка ближе 200 (в изометрии) - отодвигаем на тот же радиус от центра дороги. Без лучей.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-two-values",
+													"objectClass": "System",
+													"sid": 218353497944847,
+													"parameters": {
+														"first-value": "distance(vegaRoad.X, vegaRoad.Y, tX, tY)",
+														"comparison": 2,
+														"second-value": "220*Functions.getIsoArray(int(angle(vegaRoad.X,vegaRoad.Y,tX,tY)))"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 886917119952928,
+													"parameters": {
+														"variable": "tAng",
+														"value": "angle(vegaRoad.X, vegaRoad.Y, tX, tY)"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 280538618350826,
+													"parameters": {
+														"variable": "tRad",
+														"value": "220*Functions.getIsoArray(int(tAng))"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 182571570153056,
+													"parameters": {
+														"variable": "tX",
+														"value": "vegaRoad.X + cos(tAng)*tRad"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 595790362233088,
+													"parameters": {
+														"variable": "tY",
+														"value": "vegaRoad.Y + sin(tAng)*tRad"
+													}
+												}
+											],
+											"sid": 196370810694056,
+											"disabled": true
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"callFunction": "smt",
+									"sid": 546120415531555,
+									"parameters": [
+										"uid",
+										"tX",
+										"tY"
+									]
+								}
+							],
+							"sid": 887620035739575,
+							"disabled": true
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "анти-залипание",
+					"background-color": [
+						0.4627450980392157,
+						0.8901960784313725,
+						0.996078431372549,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "chickBase",
+							"sid": 589216120464434,
+							"parameters": {
+								"object": "vegaRoad"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "chickBase",
+							"sid": 332772363565534,
+							"parameters": {
+								"instance-variable": "patrol"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "patrolChick",
+							"sid": 790078889317229,
+							"parameters": [
+								"chickBase.UID"
+							]
+						}
+					],
+					"sid": 738069237975057
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "chickBase",
+							"sid": 473141358811032,
+							"parameters": {
+								"object": "vegaRoad"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "chickBase",
+							"sid": 641676096486578,
+							"parameters": {
+								"instance-variable": "patrol"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 887806821103439,
+							"parameters": {
+								"interval-seconds": "0.1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "patrolChick",
+							"sid": 804607161648522,
+							"parameters": [
+								"chickBase.UID"
+							]
+						}
+					],
+					"sid": 473562714375475
 				},
 				{
 					"eventType": "comment",
@@ -9619,6 +10165,58 @@
 							"text": "перекрытие любого из двух типов стен = застрял, отпускаем в костыль pulsChick (fsm = noWay)"
 						},
 						{
+							"eventType": "comment",
+							"text": "ЯКОРЬ: _nuts -> группа chick -> блок «noWay в directMT» -> OR-блок с перекрытием zoneStop / zoneStopTh. ЗАМЕНА БЛОКА ЦЕЛИКОМ: добавлен vegaRoad.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "chickBase",
+									"sid": 645581295359810,
+									"parameters": {
+										"object": "zoneStop"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "chickBase",
+									"sid": 808854234723271,
+									"parameters": {
+										"object": "zoneStopTh"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "chickBase",
+									"sid": 651887873139153,
+									"parameters": {
+										"object": "vegaRoad"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "chickBase",
+									"sid": 173721948991906,
+									"parameters": {
+										"instance-variable": "fsm",
+										"value": "\"noWay\""
+									}
+								}
+							],
+							"sid": 171011706455684,
+							"isOrBlock": true
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -9650,6 +10248,7 @@
 								}
 							],
 							"sid": 738209805925433,
+							"disabled": true,
 							"isOrBlock": true
 						},
 						{
@@ -13077,6 +13676,7 @@
 									"id": "set-boolean-instvar",
 									"objectClass": "chickBase",
 									"sid": 807521258480466,
+									"disabled": true,
 									"parameters": {
 										"instance-variable": "swirl",
 										"value": "true"
@@ -13204,6 +13804,7 @@
 									"id": "set-boolean-instvar",
 									"objectClass": "chickBase",
 									"sid": 441180193297185,
+									"disabled": true,
 									"parameters": {
 										"instance-variable": "swirl",
 										"value": "true"
@@ -13256,7 +13857,7 @@
 								{
 									"id": "on-tweens-finished",
 									"objectClass": "tChick",
-									"sid": 775816448401732,
+									"sid": 848326916604820,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"explode\""
@@ -13265,9 +13866,25 @@
 								{
 									"id": "pick-by-unique-id",
 									"objectClass": "tChick",
-									"sid": 122074764645389,
+									"sid": 881312663694686,
 									"parameters": {
 										"unique-id": "chickBase.chickUID"
+									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "tChick",
+									"sid": 423118302114184,
+									"parameters": {
+										"instance-variable": "onL"
+									}
+								},
+								{
+									"id": "is-animation-playing",
+									"objectClass": "tChick",
+									"sid": 368501632082094,
+									"parameters": {
+										"animation": "\"swirl\""
 									}
 								}
 							],
@@ -13275,7 +13892,7 @@
 								{
 									"id": "set-animation",
 									"objectClass": "tChick",
-									"sid": 569452169174610,
+									"sid": 546744600315640,
 									"parameters": {
 										"animation": "\"swirl\"",
 										"from": "beginning"
@@ -13284,7 +13901,7 @@
 								{
 									"id": "tween-two-properties",
 									"objectClass": "tChick",
-									"sid": 989227901857618,
+									"sid": 945054620501708,
 									"behaviorType": "Tween",
 									"parameters": {
 										"tags": "\"shrink\"",
@@ -13300,7 +13917,7 @@
 									}
 								}
 							],
-							"sid": 649372024758372
+							"sid": 717816979234221
 						},
 						{
 							"eventType": "comment",
@@ -13463,12 +14080,12 @@
 							],
 							"actions": [
 								{
-									"id": "set-animation",
-									"objectClass": "tChick",
-									"sid": 840312604313747,
+									"id": "set-boolean-instvar",
+									"objectClass": "chickBase",
+									"sid": 691967999043378,
 									"parameters": {
-										"animation": "\"swirl\"",
-										"from": "beginning"
+										"instance-variable": "swirl",
+										"value": "true"
 									}
 								},
 								{
@@ -13487,6 +14104,15 @@
 									"parameters": {
 										"instance-variable": "stateAth",
 										"value": "\"swirl\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "tChick",
+									"sid": 487119459416064,
+									"parameters": {
+										"animation": "\"swirl\"",
+										"from": "beginning"
 									}
 								},
 								{
@@ -13839,16 +14465,6 @@
 											"id": "else",
 											"objectClass": "System",
 											"sid": 666380666030834
-										},
-										{
-											"id": "compare-instance-variable",
-											"objectClass": "chickBase",
-											"sid": 461940694822794,
-											"parameters": {
-												"instance-variable": "scaleCoeff",
-												"comparison": 2,
-												"value": "0.4"
-											}
 										}
 									],
 									"actions": [
@@ -13892,6 +14508,12 @@
 												"seconds": "0",
 												"use-timescale": false
 											}
+										},
+										{
+											"id": "stop-all-tweens",
+											"objectClass": "tChick",
+											"sid": 310448935532050,
+											"behaviorType": "Tween"
 										},
 										{
 											"id": "unpin",

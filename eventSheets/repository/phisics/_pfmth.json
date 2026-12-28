@@ -846,9 +846,74 @@
 									"conditions": [],
 									"actions": [
 										{
+											"type": "comment",
+											"text": "Порядок важен: travelAng считается ПОСЛЕ targetAng. Раньше он читал ещё нулевой targetAng, и сторона обхода выходила от угла 0.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 789397072625495,
+											"parameters": {
+												"variable": "targetAng",
+												"value": "angle(startX, startY, targetX, targetY)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 134097680405242,
+											"parameters": {
+												"variable": "targetDist",
+												"value": "distance(startX, startY, targetX, targetY)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 714679880006227,
+											"parameters": {
+												"variable": "travelAng",
+												"value": "distance(ath.prevTargX, ath.prevTargY, startX, startY) > 5 ? angle(ath.prevTargX, ath.prevTargY, startX, startY) : targetAng"
+											}
+										},
+										{
+											"type": "comment",
+											"text": "Пускаем луч чуть из-за спины, чтобы пробить коллизию, если мы уже внутри",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "cast-ray",
+											"objectClass": "ath",
+											"sid": 105902444098514,
+											"behaviorType": "losPfmt",
+											"parameters": {
+												"from-x": "startX - cos(targetAng)*10",
+												"from-y": "startY - sin(targetAng)*10",
+												"to-x": "targetX",
+												"to-y": "targetY",
+												"use-collision-cells": true
+											}
+										},
+										{
+											"type": "comment",
+											"text": ""
+										},
+										{
 											"id": "set-eventvar-value",
 											"objectClass": "System",
 											"sid": 991392810998567,
+											"disabled": true,
 											"parameters": {
 												"variable": "targetAng",
 												"value": "angle(startX, startY, targetX, targetY)"
@@ -858,6 +923,7 @@
 											"id": "set-eventvar-value",
 											"objectClass": "System",
 											"sid": 840409016880376,
+											"disabled": true,
 											"parameters": {
 												"variable": "targetDist",
 												"value": "distance(startX, startY, targetX, targetY)"
@@ -867,6 +933,7 @@
 											"id": "set-eventvar-value",
 											"objectClass": "System",
 											"sid": 974499448317611,
+											"disabled": true,
 											"parameters": {
 												"variable": "travelAng",
 												"value": "distance(ath.prevTargX, ath.prevTargY, startX, startY) > 5 ? angle(ath.prevTargX, ath.prevTargY, startX, startY) : targetAng"
@@ -880,6 +947,7 @@
 											"id": "cast-ray",
 											"objectClass": "ath",
 											"sid": 511788790073201,
+											"disabled": true,
 											"behaviorType": "losPfmt",
 											"parameters": {
 												"from-x": "startX - cos(targetAng)*10",
@@ -993,9 +1061,78 @@
 											],
 											"actions": [
 												{
+													"type": "comment",
+													"text": "hitDist больше не берётся от центра дороги (это сотни пикселей и ломало scanStep/lDist/rDist). Ставим 0 — это значит 'мы внутри препятствия', и срабатывает штатный отскок.",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 727803125704586,
+													"parameters": {
+														"variable": "mainUID",
+														"value": "vegaRoad.UID"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 225858796151822,
+													"parameters": {
+														"variable": "hitDist",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 130788592761550,
+													"parameters": {
+														"variable": "lRayAng",
+														"value": "targetAng"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 959385195767286,
+													"parameters": {
+														"variable": "rRayAng",
+														"value": "targetAng"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 231184357083639,
+													"parameters": {
+														"variable": "lDist",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-eventvar-value",
+													"objectClass": "System",
+													"sid": 706439455241263,
+													"parameters": {
+														"variable": "rDist",
+														"value": "0"
+													}
+												},
+												{
+													"type": "comment",
+													"text": ""
+												},
+												{
 													"id": "set-eventvar-value",
 													"objectClass": "System",
 													"sid": 308771415930465,
+													"disabled": true,
 													"parameters": {
 														"variable": "mainUID",
 														"value": "vegaRoad.UID"
@@ -1005,6 +1142,7 @@
 													"id": "set-eventvar-value",
 													"objectClass": "System",
 													"sid": 957564861304920,
+													"disabled": true,
 													"parameters": {
 														"variable": "hitDist",
 														"value": "distance(startX, startY, vegaRoad.X, vegaRoad.Y)"
@@ -1014,6 +1152,7 @@
 													"id": "set-eventvar-value",
 													"objectClass": "System",
 													"sid": 423904070304339,
+													"disabled": true,
 													"parameters": {
 														"variable": "lRayAng",
 														"value": "targetAng"
@@ -1023,6 +1162,7 @@
 													"id": "set-eventvar-value",
 													"objectClass": "System",
 													"sid": 469535119945587,
+													"disabled": true,
 													"parameters": {
 														"variable": "rRayAng",
 														"value": "targetAng"
@@ -1032,6 +1172,7 @@
 													"id": "set-eventvar-value",
 													"objectClass": "System",
 													"sid": 807825350804544,
+													"disabled": true,
 													"parameters": {
 														"variable": "lDist",
 														"value": "hitDist"
@@ -1041,6 +1182,7 @@
 													"id": "set-eventvar-value",
 													"objectClass": "System",
 													"sid": 370383343574852,
+													"disabled": true,
 													"parameters": {
 														"variable": "rDist",
 														"value": "hitDist"
@@ -1072,7 +1214,18 @@
 														{
 															"id": "compare-eventvar",
 															"objectClass": "System",
-															"sid": 565504858951360,
+															"sid": 332045626109619,
+															"parameters": {
+																"variable": "hitDist",
+																"comparison": 2,
+																"value": "12"
+															}
+														},
+														{
+															"id": "compare-eventvar",
+															"objectClass": "System",
+															"sid": 371023161327807,
+															"disabled": true,
 															"parameters": {
 																"variable": "hitDist",
 																"comparison": 2,
@@ -1901,7 +2054,248 @@
 																			}
 																		}
 																	],
-																	"sid": 790491871798663
+																	"sid": 790491871798663,
+																	"disabled": true
+																},
+																{
+																	"eventType": "comment",
+																	"text": "ЯКОРЬ: _pfmth -> pathScanAth -> scanPathAth -> блок анализа «Обе стороны свободны. Считаем реальную длину пути (A* эвристика)». ЗАМЕНА БЛОКА ЦЕЛИКОМ с дочерними ветками. Сторона обхода пишется в ath.huntSide и переиспользуется на повторных сканах — качели у торцов vegaRoad прекращаются. Новая переменная не нужна.",
+																	"background-color": [
+																		0.49,
+																		0.7,
+																		0.38,
+																		1
+																	]
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 291690530721250,
+																			"parameters": {
+																				"variable": "lState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		},
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 358910853963697,
+																			"parameters": {
+																				"variable": "rState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"type": "comment",
+																			"text": "Обе стороны свободны. Стоимости считаем всегда — они нужны только при первом контакте с препятствием.",
+																			"background-color": [
+																				0.49,
+																				0.7,
+																				0.38,
+																				1
+																			]
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 148299330054890,
+																			"parameters": {
+																				"variable": "costL",
+																				"value": "lDist + distance(startX + cos(lRayAng - scanStep) * lDist, startY + sin(lRayAng - scanStep) * lDist, targetX, targetY) + abs(anglediff(travelAng, lRayAng - scanStep)) * 2"
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 418393032212007,
+																			"parameters": {
+																				"variable": "costR",
+																				"value": "rDist + distance(startX + cos(rRayAng + scanStep) * rDist, startY + sin(rRayAng + scanStep) * rDist, targetX, targetY) + abs(anglediff(travelAng, rRayAng + scanStep)) * 2"
+																			}
+																		}
+																	],
+																	"sid": 835865869745002,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-instance-variable",
+																					"objectClass": "ath",
+																					"sid": 548988514267747,
+																					"parameters": {
+																						"instance-variable": "huntSide",
+																						"comparison": 1,
+																						"value": "0"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"type": "comment",
+																					"text": "Сторона уже выбрана для этого препятствия — держимся её. Стоимости не пересматриваем.",
+																					"background-color": [
+																						0.49,
+																						0.7,
+																						0.38,
+																						1
+																					]
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 955084507666220,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "ath.huntSide = -1 ? lRayAng - scanStep : rRayAng + scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 966128389661798,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "ath.huntSide = -1 ? lDist : rDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 237457886928058,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "ath.huntSide"
+																					}
+																				}
+																			],
+																			"sid": 293765606531395
+																		},
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "else",
+																					"objectClass": "System",
+																					"sid": 998036284729407
+																				}
+																			],
+																			"actions": [],
+																			"sid": 715801073320212,
+																			"children": [
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "compare-two-values",
+																							"objectClass": "System",
+																							"sid": 326816731551996,
+																							"parameters": {
+																								"first-value": "costL",
+																								"comparison": 2,
+																								"second-value": "costR"
+																							}
+																						}
+																					],
+																					"actions": [
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 667580853264103,
+																							"parameters": {
+																								"variable": "finalAng",
+																								"value": "lRayAng - scanStep"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 424536718223491,
+																							"parameters": {
+																								"variable": "finalDist",
+																								"value": "lDist"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 836489321818694,
+																							"parameters": {
+																								"variable": "pushDir",
+																								"value": "-1"
+																							}
+																						},
+																						{
+																							"id": "set-instvar-value",
+																							"objectClass": "ath",
+																							"sid": 518714039301463,
+																							"parameters": {
+																								"instance-variable": "huntSide",
+																								"value": "-1"
+																							}
+																						}
+																					],
+																					"sid": 908738397737001
+																				},
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "else",
+																							"objectClass": "System",
+																							"sid": 451249307489957
+																						}
+																					],
+																					"actions": [
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 684867705630544,
+																							"parameters": {
+																								"variable": "finalAng",
+																								"value": "rRayAng + scanStep"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 824880123033917,
+																							"parameters": {
+																								"variable": "finalDist",
+																								"value": "rDist"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 332088056440172,
+																							"parameters": {
+																								"variable": "pushDir",
+																								"value": "1"
+																							}
+																						},
+																						{
+																							"id": "set-instvar-value",
+																							"objectClass": "ath",
+																							"sid": 809328213928054,
+																							"parameters": {
+																								"instance-variable": "huntSide",
+																								"value": "1"
+																							}
+																						}
+																					],
+																					"sid": 304753909463753
+																				}
+																			]
+																		}
+																	]
 																},
 																{
 																	"eventType": "comment",
@@ -2099,12 +2493,69 @@
 											"actions": [
 												{
 													"type": "comment",
+													"text": "Путь чист. Сбрасываем память стороны обхода — следующее препятствие можно обходить любой стороной.",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "ath",
+													"sid": 776787025298245,
+													"parameters": {
+														"instance-variable": "huntSide",
+														"value": "0"
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "ath",
+													"sid": 889610872363974,
+													"parameters": {
+														"instance-variable": "move",
+														"value": "true"
+													}
+												},
+												{
+													"id": "set-boolean-instvar",
+													"objectClass": "ath",
+													"sid": 895190901229575,
+													"parameters": {
+														"instance-variable": "startMove",
+														"value": "true"
+													}
+												},
+												{
+													"id": "instance-signal",
+													"objectClass": "ath",
+													"sid": 195207238190343,
+													"parameters": {
+														"tag": "\"startMove\""
+													}
+												},
+												{
+													"id": "move-to-position",
+													"objectClass": "ath",
+													"sid": 479076524184522,
+													"behaviorType": "mt",
+													"parameters": {
+														"x": "ath.goX",
+														"y": "ath.goY",
+														"mode": "direct"
+													}
+												},
+												{
+													"type": "comment",
 													"text": "Путь чист. Идем напрямую к цели."
 												},
 												{
 													"id": "set-boolean-instvar",
 													"objectClass": "ath",
 													"sid": 693641110935412,
+													"disabled": true,
 													"parameters": {
 														"instance-variable": "move",
 														"value": "true"
@@ -2114,6 +2565,7 @@
 													"id": "set-boolean-instvar",
 													"objectClass": "ath",
 													"sid": 603519520762640,
+													"disabled": true,
 													"parameters": {
 														"instance-variable": "startMove",
 														"value": "true"
@@ -2123,6 +2575,7 @@
 													"id": "instance-signal",
 													"objectClass": "ath",
 													"sid": 872569744676355,
+													"disabled": true,
 													"parameters": {
 														"tag": "\"startMove\""
 													}
@@ -2131,6 +2584,7 @@
 													"id": "move-to-position",
 													"objectClass": "ath",
 													"sid": 279993673934652,
+													"disabled": true,
 													"behaviorType": "mt",
 													"parameters": {
 														"x": "ath.goX",

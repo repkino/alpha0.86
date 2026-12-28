@@ -3302,6 +3302,7 @@
 											"id": "set-eventvar-value",
 											"objectClass": "System",
 											"sid": 923732845711112,
+											"disabled": true,
 											"parameters": {
 												"variable": "travelAng",
 												"value": "distance(basis.prevTargX, basis.prevTargY, startX, startY) > 5 ? angle(basis.prevTargX, basis.prevTargY, startX, startY) : targetAng"
@@ -3311,6 +3312,7 @@
 											"id": "set-eventvar-value",
 											"objectClass": "System",
 											"sid": 351346789886269,
+											"disabled": true,
 											"parameters": {
 												"variable": "targetAng",
 												"value": "angle(startX, startY, targetX, targetY)"
@@ -3320,6 +3322,7 @@
 											"id": "set-eventvar-value",
 											"objectClass": "System",
 											"sid": 735314105416001,
+											"disabled": true,
 											"parameters": {
 												"variable": "targetDist",
 												"value": "distance(startX, startY, targetX, targetY)"
@@ -3333,6 +3336,67 @@
 											"id": "cast-ray",
 											"objectClass": "basis",
 											"sid": 237825478183347,
+											"disabled": true,
+											"behaviorType": "losPfmt",
+											"parameters": {
+												"from-x": "startX - cos(targetAng)*10",
+												"from-y": "startY - sin(targetAng)*10",
+												"to-x": "targetX",
+												"to-y": "targetY",
+												"use-collision-cells": true
+											}
+										},
+										{
+											"type": "comment",
+											"text": "Порядок важен: travelAng считается ПОСЛЕ targetAng. Раньше он читал ещё нулевой targetAng и сторона обхода выбиралась от угла 0 — отсюда самый длинный путь.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 238367228293508,
+											"parameters": {
+												"variable": "targetAng",
+												"value": "angle(startX, startY, targetX, targetY)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 169461220797391,
+											"parameters": {
+												"variable": "targetDist",
+												"value": "distance(startX, startY, targetX, targetY)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 556269799432885,
+											"parameters": {
+												"variable": "travelAng",
+												"value": "distance(basis.prevTargX, basis.prevTargY, startX, startY) > 5 ? angle(basis.prevTargX, basis.prevTargY, startX, startY) : targetAng"
+											}
+										},
+										{
+											"type": "comment",
+											"text": "Пускаем луч чуть из-за спины, чтобы пробить коллизию, если мы уже внутри",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "cast-ray",
+											"objectClass": "basis",
+											"sid": 278630975312773,
 											"behaviorType": "losPfmt",
 											"parameters": {
 												"from-x": "startX - cos(targetAng)*10",
@@ -3359,6 +3423,25 @@
 												{
 													"type": "comment",
 													"text": "Препятствие на линии. Запоминаем его UID и дистанцию."
+												},
+												{
+													"type": "comment",
+													"text": "Сброс памяти стороны при смене препятствия. Вставлять ПЕРВЫМ действием в блоке ray-intersected, ДО записи basis.bypassUID.",
+													"background-color": [
+														0.49,
+														0.7,
+														0.38,
+														1
+													]
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "basis",
+													"sid": 192990581398231,
+													"parameters": {
+														"instance-variable": "bypassSide",
+														"value": "basis.bypassUID = basis.losPfmt.HitUID ? basis.bypassSide : 0"
+													}
 												},
 												{
 													"id": "set-eventvar-value",
@@ -3449,7 +3532,18 @@
 														{
 															"id": "compare-eventvar",
 															"objectClass": "System",
-															"sid": 424606951807493,
+															"sid": 886674721417706,
+															"parameters": {
+																"variable": "hitDist",
+																"comparison": 2,
+																"value": "12"
+															}
+														},
+														{
+															"id": "compare-eventvar",
+															"objectClass": "System",
+															"sid": 794394775923473,
+															"disabled": true,
 															"parameters": {
 																"variable": "hitDist",
 																"comparison": 2,
@@ -4290,6 +4384,7 @@
 																		}
 																	],
 																	"sid": 241592017626708,
+																	"disabled": true,
 																	"children": [
 																		{
 																			"eventType": "block",
@@ -4334,7 +4429,8 @@
 																					}
 																				}
 																			],
-																			"sid": 909505449018627
+																			"sid": 909505449018627,
+																			"disabled": true
 																		},
 																		{
 																			"eventType": "block",
@@ -4374,7 +4470,248 @@
 																					}
 																				}
 																			],
-																			"sid": 920354947695045
+																			"sid": 920354947695045,
+																			"disabled": true
+																		}
+																	]
+																},
+																{
+																	"eventType": "comment",
+																	"text": "ЯКОРЬ: _pfmt -> путь найден -> scanPath -> блок анализа результатов «Обе стороны свободны. Считаем реальную длину пути (A* эвристика)». ЗАМЕНА БЛОКА ЦЕЛИКОМ вместе с дочерними ветками. Сторона обхода запоминается в basis.bypassSide и переиспользуется на повторных сканах у того же препятствия — качели на торцах прекращаются.",
+																	"background-color": [
+																		0.49,
+																		0.7,
+																		0.38,
+																		1
+																	]
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 701597531657698,
+																			"parameters": {
+																				"variable": "lState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		},
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 329398537928089,
+																			"parameters": {
+																				"variable": "rState",
+																				"comparison": 0,
+																				"value": "1"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"type": "comment",
+																			"text": "Обе стороны свободны. Стоимости считаем всегда — нужны только при первом контаксе с препятствием.",
+																			"background-color": [
+																				0.49,
+																				0.7,
+																				0.38,
+																				1
+																			]
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 580151448893620,
+																			"parameters": {
+																				"variable": "costL",
+																				"value": "lDist + distance(startX + cos(lRayAng - scanStep) * lDist, startY + sin(lRayAng - scanStep) * lDist, targetX, targetY) + abs(anglediff(travelAng, lRayAng - scanStep)) * 2"
+																			}
+																		},
+																		{
+																			"id": "set-eventvar-value",
+																			"objectClass": "System",
+																			"sid": 990625413937123,
+																			"parameters": {
+																				"variable": "costR",
+																				"value": "rDist + distance(startX + cos(rRayAng + scanStep) * rDist, startY + sin(rRayAng + scanStep) * rDist, targetX, targetY) + abs(anglediff(travelAng, rRayAng + scanStep)) * 2"
+																			}
+																		}
+																	],
+																	"sid": 241470474421153,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "compare-instance-variable",
+																					"objectClass": "basis",
+																					"sid": 903460992257433,
+																					"parameters": {
+																						"instance-variable": "bypassSide",
+																						"comparison": 1,
+																						"value": "0"
+																					}
+																				}
+																			],
+																			"actions": [
+																				{
+																					"type": "comment",
+																					"text": "Сторона уже выбрана ранее для этого же препятствия — держимся её, стоимости не пересматриваем.",
+																					"background-color": [
+																						0.49,
+																						0.7,
+																						0.38,
+																						1
+																					]
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 738595316993004,
+																					"parameters": {
+																						"variable": "finalAng",
+																						"value": "basis.bypassSide = -1 ? lRayAng - scanStep : rRayAng + scanStep"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 663913171699581,
+																					"parameters": {
+																						"variable": "finalDist",
+																						"value": "basis.bypassSide = -1 ? lDist : rDist"
+																					}
+																				},
+																				{
+																					"id": "set-eventvar-value",
+																					"objectClass": "System",
+																					"sid": 863902602556988,
+																					"parameters": {
+																						"variable": "pushDir",
+																						"value": "basis.bypassSide"
+																					}
+																				}
+																			],
+																			"sid": 476031883595758
+																		},
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "else",
+																					"objectClass": "System",
+																					"sid": 212244175413799
+																				}
+																			],
+																			"actions": [],
+																			"sid": 146122896525045,
+																			"children": [
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "compare-two-values",
+																							"objectClass": "System",
+																							"sid": 242784115426337,
+																							"parameters": {
+																								"first-value": "costL",
+																								"comparison": 2,
+																								"second-value": "costR"
+																							}
+																						}
+																					],
+																					"actions": [
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 435666821152953,
+																							"parameters": {
+																								"variable": "finalAng",
+																								"value": "lRayAng - scanStep"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 582578701693730,
+																							"parameters": {
+																								"variable": "finalDist",
+																								"value": "lDist"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 345220110157807,
+																							"parameters": {
+																								"variable": "pushDir",
+																								"value": "-1"
+																							}
+																						},
+																						{
+																							"id": "set-instvar-value",
+																							"objectClass": "basis",
+																							"sid": 477119611728662,
+																							"parameters": {
+																								"instance-variable": "bypassSide",
+																								"value": "-1"
+																							}
+																						}
+																					],
+																					"sid": 153358452914227
+																				},
+																				{
+																					"eventType": "block",
+																					"conditions": [
+																						{
+																							"id": "else",
+																							"objectClass": "System",
+																							"sid": 860414720153613
+																						}
+																					],
+																					"actions": [
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 132312168869853,
+																							"parameters": {
+																								"variable": "finalAng",
+																								"value": "rRayAng + scanStep"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 164152244793349,
+																							"parameters": {
+																								"variable": "finalDist",
+																								"value": "rDist"
+																							}
+																						},
+																						{
+																							"id": "set-eventvar-value",
+																							"objectClass": "System",
+																							"sid": 219010532817189,
+																							"parameters": {
+																								"variable": "pushDir",
+																								"value": "1"
+																							}
+																						},
+																						{
+																							"id": "set-instvar-value",
+																							"objectClass": "basis",
+																							"sid": 552164366353176,
+																							"parameters": {
+																								"instance-variable": "bypassSide",
+																								"value": "1"
+																							}
+																						}
+																					],
+																					"sid": 347525636471168
+																				}
+																			]
 																		}
 																	]
 																},
