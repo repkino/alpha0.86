@@ -1435,6 +1435,15 @@
 											}
 										},
 										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 804996247186183,
+											"parameters": {
+												"instance-variable": "stalkerTarget",
+												"value": "false"
+											}
+										},
+										{
 											"id": "set-instvar-value",
 											"objectClass": "cyclops",
 											"sid": 371211026790207,
@@ -1798,6 +1807,70 @@
 											}
 										},
 										{
+											"type": "comment",
+											"text": "Спавн циклопа: чистим следы перехвата и выставляем цель для сталкера. Вставить в блок on-animation-finished sco \"cyclops\" -> (base.name=cyclops + shad.name=cyclops), рядом с действием aSco.cyclops = true.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 624475027396204,
+											"parameters": {
+												"instance-variable": "flyOver",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 956579947483287,
+											"parameters": {
+												"instance-variable": "getKick",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 722831337787498,
+											"parameters": {
+												"instance-variable": "controlMove",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 382023576859230,
+											"parameters": {
+												"instance-variable": "intersept",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 305420898005763,
+											"parameters": {
+												"instance-variable": "seqMove",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 347016158851116,
+											"parameters": {
+												"instance-variable": "stalkerTarget",
+												"value": "true"
+											}
+										},
+										{
 											"id": "set-collisions-enabled",
 											"objectClass": "cyclops",
 											"sid": 246289971747477,
@@ -2145,6 +2218,61 @@
 											"id": "set-boolean-instvar",
 											"objectClass": "base",
 											"sid": 900910090079168,
+											"parameters": {
+												"instance-variable": "seqMove",
+												"value": "false"
+											}
+										},
+										{
+											"type": "comment",
+											"text": "Отзыв циклопа: гасим цель сталкера и следы перехвата. Вставить в первый блок действий cycOut (рядом с гашением cycVision/cycSphere/cycIdle и cMidOn=false).",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 516061640278215,
+											"parameters": {
+												"instance-variable": "stalkerTarget",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 199208928765015,
+											"parameters": {
+												"instance-variable": "flyOver",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 330027975838809,
+											"parameters": {
+												"instance-variable": "getKick",
+												"value": "false"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 962088945031824,
+											"parameters": {
+												"instance-variable": "controlMove",
+												"value": "true"
+											}
+										},
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "base",
+											"sid": 199101734119408,
 											"parameters": {
 												"instance-variable": "seqMove",
 												"value": "false"
@@ -4431,7 +4559,8 @@
 									}
 								}
 							],
-							"sid": 787251561185157
+							"sid": 787251561185157,
+							"disabled": true
 						}
 					]
 				},
@@ -5511,6 +5640,52 @@
 									"isStatic": false,
 									"isConstant": false,
 									"sid": 353857015913476
+								},
+								{
+									"eventType": "comment",
+									"text": "Строка 1.5: пока циклоп в полёте (boom), таблица решений молчит. Вставить ПЕРЕД блоком «Строка 2: Бит ушёл дальше радиуса зрения».",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 428170257913287,
+											"parameters": {
+												"variable": "cycTaken"
+											},
+											"isInverted": true
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aSco",
+											"sid": 961937080106024,
+											"parameters": {
+												"instance-variable": "cAct",
+												"comparison": 0,
+												"value": "\"boom\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 123667958699344,
+											"parameters": {
+												"variable": "cycTaken",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 916498010832078
 								},
 								{
 									"eventType": "comment",
@@ -7220,6 +7395,105 @@
 							]
 						},
 						{
+							"eventType": "comment",
+							"text": "Ветка boom в cycEnter. Вставить ПЕРЕД блоком cAct=\"moveToFlag\" (первый блок else-лестницы): cycEnter остаётся единственным писателем cPrio и групп, поэтому вход в boom их не трогает.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "aSco",
+									"sid": 702633415272655,
+									"parameters": {
+										"instance-variable": "cAct",
+										"comparison": 0,
+										"value": "\"boom\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "aSco",
+									"sid": 251112979217229,
+									"parameters": {
+										"instance-variable": "cPrio",
+										"value": "14.2"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 593492554991146,
+									"parameters": {
+										"group-name": "\"cycRun\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 153644401190961,
+									"parameters": {
+										"group-name": "\"cycBGuard\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 838583766835069,
+									"parameters": {
+										"group-name": "\"cycPGuard\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 416130096273604,
+									"parameters": {
+										"group-name": "\"cycWGuard\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 802230784286981,
+									"parameters": {
+										"group-name": "\"cycSphere\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 860856439726814,
+									"parameters": {
+										"group-name": "\"cycIdle\"",
+										"state": "deactivated"
+									}
+								},
+								{
+									"id": "instance-signal",
+									"objectClass": "cyclops",
+									"sid": 956880664885599,
+									"parameters": {
+										"tag": "\"emaOut\""
+									}
+								}
+							],
+							"sid": 117581036813157
+						},
+						{
 							"eventType": "block",
 							"conditions": [
 								{
@@ -8500,6 +8774,15 @@
 									}
 								},
 								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 984886952259368,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
+								},
+								{
 									"id": "compare-instance-variable",
 									"objectClass": "aSco",
 									"sid": 448689512962866,
@@ -8600,6 +8883,15 @@
 										"comparison": 0,
 										"value": "\"cyclops\""
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 120765188518058,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
 								},
 								{
 									"id": "compare-instance-variable",
@@ -8803,6 +9095,15 @@
 									}
 								},
 								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 514861483327451,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
+								},
+								{
 									"id": "compare-instance-variable",
 									"objectClass": "aSco",
 									"sid": 606740253673650,
@@ -8894,6 +9195,15 @@
 										"comparison": 0,
 										"value": "\"cyclops\""
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 541801263100775,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
 								},
 								{
 									"id": "is-boolean-instance-variable-set",
@@ -9276,13 +9586,34 @@
 							"functionIsAsync": false,
 							"functionParameters": [],
 							"eventType": "custom-ace-block",
-							"conditions": [],
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 607575719073189,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								}
+							],
 							"actions": [],
 							"sid": 829322108721231,
 							"children": [
 								{
 									"eventType": "block",
-									"conditions": [],
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 959299214443833,
+											"parameters": {
+												"instance-variable": "flyOver"
+											},
+											"isInverted": true
+										}
+									],
 									"actions": [
 										{
 											"id": "set-instvar-value",
@@ -9342,6 +9673,20 @@
 											"id": "stop-animation",
 											"objectClass": "cycFlag",
 											"sid": 947221101731473
+										},
+										{
+											"type": "comment",
+											"text": "Выталкивание флага из zoneStop (ближайшая сторона bbox). Вставить в блок действий custom action flag (aSco) ПОСЛЕ set-position cycFlag (Mouse.X, Mouse.Y) и ДО customAction goToPoint.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"callFunction": "flagFix",
+											"sid": 104484309908234
 										},
 										{
 											"customAction": "goToPoint",
@@ -9412,6 +9757,356 @@
 												}
 											],
 											"sid": 867152769405871
+										}
+									]
+								}
+							]
+						},
+						{
+							"eventType": "comment",
+							"text": "flagFix: выталкивает cycFlag из zoneStop по ближайшей стороне bbox. Вызывать из custom action flag (aSco) ПОСЛЕ set-position cycFlag и ДО goToPoint. Обновляет aSco.cWX/cWY и позицию cycFlag.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
+							"functionName": "flagFix",
+							"functionDescription": "",
+							"functionCategory": "",
+							"functionReturnType": "none",
+							"functionCopyPicked": false,
+							"functionIsAsync": false,
+							"functionParameters": [],
+							"eventType": "function-block",
+							"conditions": [],
+							"actions": [],
+							"sid": 597237101969708,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "Один проход выталкивает флаг за пределы одной zoneStop. repeat 8 - страховка от нескольких зон подряд.",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "repeat",
+											"objectClass": "System",
+											"sid": 105514169886825,
+											"parameters": {
+												"count": "8"
+											}
+										}
+									],
+									"actions": [],
+									"sid": 109266607129190,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "is-overlapping-another-object",
+													"objectClass": "cycFlag",
+													"sid": 608102928118319,
+													"parameters": {
+														"object": "zoneStop"
+													}
+												}
+											],
+											"actions": [],
+											"sid": 381804333688021,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "pick-nearestfurthest",
+															"objectClass": "zoneStop",
+															"sid": 771951017444114,
+															"parameters": {
+																"which": "nearest",
+																"x": "cycFlag.X",
+																"y": "cycFlag.Y"
+															}
+														}
+													],
+													"actions": [],
+													"sid": 651088926838796,
+													"children": [
+														{
+															"eventType": "variable",
+															"name": "fxL",
+															"type": "number",
+															"initialValue": "0",
+															"comment": "",
+															"isStatic": false,
+															"isConstant": false,
+															"sid": 135972284867171
+														},
+														{
+															"eventType": "variable",
+															"name": "fxR",
+															"type": "number",
+															"initialValue": "0",
+															"comment": "",
+															"isStatic": false,
+															"isConstant": false,
+															"sid": 820095296171893
+														},
+														{
+															"eventType": "variable",
+															"name": "fxT",
+															"type": "number",
+															"initialValue": "0",
+															"comment": "",
+															"isStatic": false,
+															"isConstant": false,
+															"sid": 273438674738147
+														},
+														{
+															"eventType": "variable",
+															"name": "fxB",
+															"type": "number",
+															"initialValue": "0",
+															"comment": "",
+															"isStatic": false,
+															"isConstant": false,
+															"sid": 149944859215283
+														},
+														{
+															"eventType": "block",
+															"conditions": [],
+															"actions": [
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 236185603029680,
+																	"parameters": {
+																		"variable": "fxL",
+																		"value": "cycFlag.BBoxLeft - zoneStop.BBoxLeft"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 157880429634580,
+																	"parameters": {
+																		"variable": "fxR",
+																		"value": "zoneStop.BBoxRight - cycFlag.BBoxRight"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 359049190033689,
+																	"parameters": {
+																		"variable": "fxT",
+																		"value": "cycFlag.BBoxTop - zoneStop.BBoxTop"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 277754546006069,
+																	"parameters": {
+																		"variable": "fxB",
+																		"value": "zoneStop.BBoxBottom - cycFlag.BBoxBottom"
+																	}
+																}
+															],
+															"sid": 494959788665866
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 921788538695187,
+																	"parameters": {
+																		"first-value": "fxL",
+																		"comparison": 3,
+																		"second-value": "fxR"
+																	}
+																},
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 157543166987698,
+																	"parameters": {
+																		"first-value": "fxL",
+																		"comparison": 3,
+																		"second-value": "fxT"
+																	}
+																},
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 429417486129536,
+																	"parameters": {
+																		"first-value": "fxL",
+																		"comparison": 3,
+																		"second-value": "fxB"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "aSco",
+																	"sid": 700571928059979,
+																	"parameters": {
+																		"instance-variable": "cWX",
+																		"value": "cycFlag.X - fxL - 8"
+																	}
+																},
+																{
+																	"id": "set-position",
+																	"objectClass": "cycFlag",
+																	"sid": 551467603767161,
+																	"parameters": {
+																		"x": "aSco.cWX",
+																		"y": "aSco.cWY"
+																	}
+																}
+															],
+															"sid": 870861162094274
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "else",
+																	"objectClass": "System",
+																	"sid": 237427565901210
+																},
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 828355246581454,
+																	"parameters": {
+																		"first-value": "fxR",
+																		"comparison": 3,
+																		"second-value": "fxT"
+																	}
+																},
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 251007657741316,
+																	"parameters": {
+																		"first-value": "fxR",
+																		"comparison": 3,
+																		"second-value": "fxB"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "aSco",
+																	"sid": 670299652381743,
+																	"parameters": {
+																		"instance-variable": "cWX",
+																		"value": "cycFlag.X + fxR + 8"
+																	}
+																},
+																{
+																	"id": "set-position",
+																	"objectClass": "cycFlag",
+																	"sid": 751131136018549,
+																	"parameters": {
+																		"x": "aSco.cWX",
+																		"y": "aSco.cWY"
+																	}
+																}
+															],
+															"sid": 721583666919613
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "else",
+																	"objectClass": "System",
+																	"sid": 578202352407442
+																},
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 679123679709841,
+																	"parameters": {
+																		"first-value": "fxT",
+																		"comparison": 3,
+																		"second-value": "fxB"
+																	}
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "aSco",
+																	"sid": 516841877998768,
+																	"parameters": {
+																		"instance-variable": "cWY",
+																		"value": "cycFlag.Y - fxT - 8"
+																	}
+																},
+																{
+																	"id": "set-position",
+																	"objectClass": "cycFlag",
+																	"sid": 864413311135523,
+																	"parameters": {
+																		"x": "aSco.cWX",
+																		"y": "aSco.cWY"
+																	}
+																}
+															],
+															"sid": 470206484398813
+														},
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "else",
+																	"objectClass": "System",
+																	"sid": 681716725238611
+																}
+															],
+															"actions": [
+																{
+																	"id": "set-instvar-value",
+																	"objectClass": "aSco",
+																	"sid": 541785172462135,
+																	"parameters": {
+																		"instance-variable": "cWY",
+																		"value": "cycFlag.Y + fxB + 8"
+																	}
+																},
+																{
+																	"id": "set-position",
+																	"objectClass": "cycFlag",
+																	"sid": 693384791525434,
+																	"parameters": {
+																		"x": "aSco.cWX",
+																		"y": "aSco.cWY"
+																	}
+																}
+															],
+															"sid": 104510692057252
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -9740,6 +10435,15 @@
 									}
 								},
 								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 775329778764164,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
+								},
+								{
 									"id": "pick-by-unique-id",
 									"objectClass": "tUnits",
 									"sid": 552701836020571,
@@ -9853,6 +10557,15 @@
 										"comparison": 0,
 										"value": "\"cyclops\""
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 233478919643634,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
 								},
 								{
 									"id": "is-boolean-instance-variable-set",
@@ -10078,6 +10791,15 @@
 										"comparison": 0,
 										"value": "\"cyclops\""
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 657498686564501,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [],
@@ -10273,6 +10995,15 @@
 									}
 								},
 								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 545058298863253,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
+								},
+								{
 									"id": "compare-instance-variable",
 									"objectClass": "basis",
 									"sid": 477966899236359,
@@ -10423,13 +11154,34 @@
 							"functionIsAsync": false,
 							"functionParameters": [],
 							"eventType": "custom-ace-block",
-							"conditions": [],
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "base",
+									"sid": 151540692190895,
+									"parameters": {
+										"instance-variable": "name",
+										"comparison": 0,
+										"value": "\"cyclops\""
+									}
+								}
+							],
 							"actions": [],
 							"sid": 558323203319555,
 							"children": [
 								{
 									"eventType": "block",
-									"conditions": [],
+									"conditions": [
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 176635783346564,
+											"parameters": {
+												"instance-variable": "flyOver"
+											},
+											"isInverted": true
+										}
+									],
 									"actions": [
 										{
 											"id": "set-instvar-value",
@@ -11194,6 +11946,7 @@
 													"id": "compare-boolean-eventvar",
 													"objectClass": "System",
 													"sid": 361249324511993,
+													"disabled": true,
 													"parameters": {
 														"variable": "targVis"
 													}
@@ -11276,6 +12029,91 @@
 													"sid": 654812800009729
 												}
 											]
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 742979828463993
+										},
+										{
+											"id": "compare-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 193187274584545,
+											"parameters": {
+												"variable": "targVis"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-eventvar",
+											"objectClass": "System",
+											"sid": 851235217487099,
+											"parameters": {
+												"variable": "targVis",
+												"value": "false"
+											}
+										}
+									],
+									"sid": 270976622667337,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "cyclops",
+													"sid": 442348165098535,
+													"parameters": {
+														"instance-variable": "moveType",
+														"comparison": 0,
+														"value": "\"run\""
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-instvar-value",
+													"objectClass": "cyclops",
+													"sid": 418626791311100,
+													"parameters": {
+														"instance-variable": "moveType",
+														"value": "\"walk\""
+													}
+												},
+												{
+													"callFunction": "baseStop",
+													"sid": 855288763810665,
+													"parameters": [
+														"basis.UID"
+													]
+												},
+												{
+													"customAction": "ema",
+													"objectClass": "cyclops",
+													"sid": 319551597602279,
+													"parameters": [
+														"\"questExc\""
+													]
+												},
+												{
+													"customAction": "emananta",
+													"objectClass": "cyclops",
+													"customActionObjectClass": "person",
+													"sid": 990436635887151,
+													"disabled": true,
+													"parameters": [
+														"\"3dot\"",
+														"\"cyclops\""
+													]
+												}
+											],
+											"sid": 730360223982619
 										}
 									]
 								}
@@ -12100,6 +12938,15 @@
 										"comparison": 0,
 										"value": "\"cyclops\""
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 463905695974603,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
 								},
 								{
 									"id": "compare-instance-variable",
@@ -14091,6 +14938,15 @@
 												"comparison": 0,
 												"value": "\"idleWander\""
 											}
+										},
+										{
+											"id": "is-boolean-instance-variable-set",
+											"objectClass": "base",
+											"sid": 326432125619931,
+											"parameters": {
+												"instance-variable": "flyOver"
+											},
+											"isInverted": true
 										}
 									],
 									"actions": [
@@ -14730,6 +15586,15 @@
 										"comparison": 2,
 										"value": "20"
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "base",
+									"sid": 190172817718221,
+									"parameters": {
+										"instance-variable": "flyOver"
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [
@@ -14744,6 +15609,496 @@
 							"sid": 908095938140491
 						}
 					]
+				},
+				{
+					"eventType": "comment",
+					"text": "БРОСОК СТАЛКЕРОМ: вход в активность boom (prio 14.2). Вставить на уровень группы cyclops, рядом с cycCom. Пока цель несёт перехватчик (base.flyOver), циклоп сам не движется, не принимает приказы и не ест сферы.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "base",
+							"sid": 847933684222498,
+							"parameters": {
+								"instance-variable": "name",
+								"comparison": 0,
+								"value": "\"cyclops\""
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "base",
+							"sid": 793176591271020,
+							"parameters": {
+								"instance-variable": "flyOver"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "aSco",
+							"sid": 625586033187102,
+							"parameters": {
+								"instance-variable": "cAct",
+								"comparison": 1,
+								"value": "\"boom\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 775282531053170,
+							"parameters": {
+								"instance-variable": "cAct",
+								"value": "\"boom\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 497452697023177,
+							"parameters": {
+								"instance-variable": "cPrio",
+								"value": "14.2"
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "aSco",
+							"sid": 981912262139669,
+							"parameters": {
+								"instance-variable": "cAnimLock",
+								"value": "true"
+							}
+						},
+						{
+							"id": "stop-timer",
+							"objectClass": "cyclops",
+							"sid": 568895228070051,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"idleCyc\""
+							}
+						},
+						{
+							"id": "stop-timer",
+							"objectClass": "cyclops",
+							"sid": 363026317435041,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"midAnim\""
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "aSco",
+							"sid": 387858724672314,
+							"parameters": {
+								"instance-variable": "cMidOn",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 387769175497822,
+							"parameters": {
+								"instance-variable": "cMidAnim",
+								"value": "\"zero\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 777161750387208,
+							"parameters": {
+								"instance-variable": "cSferUID",
+								"value": "-1"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 825824735865589,
+							"parameters": {
+								"instance-variable": "cSferX",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 304050074403191,
+							"parameters": {
+								"instance-variable": "cSferY",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 647111865110008,
+							"parameters": {
+								"instance-variable": "cAnimReq",
+								"value": "\"zero\""
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "base",
+							"sid": 198389560421770,
+							"parameters": {
+								"instance-variable": "seqMove",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 861375883299829,
+							"parameters": {
+								"group-name": "\"cycSphere\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-group-active",
+							"objectClass": "System",
+							"sid": 774423213283345,
+							"parameters": {
+								"group-name": "\"cycIdle\"",
+								"state": "deactivated"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "cyclops",
+							"sid": 943289389326588,
+							"parameters": {
+								"animation": "\"jump\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"callFunction": "cycEnter",
+							"sid": 430173357696917
+						}
+					],
+					"sid": 549186266274057,
+					"disabled": true
+				},
+				{
+					"eventType": "comment",
+					"text": "БРОСОК СТАЛКЕРОМ: вход в boom (prio 14.2) по сигналу, а не опросом flyOver. Сигнал шлёт _stalker в блоке «добавить режим полёта над препятствиями» сразу после base.flyOver = true. Вставить на уровень группы cyclops, рядом с cycCom.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-instance-signal",
+							"objectClass": "base",
+							"sid": 777952768704488,
+							"parameters": {
+								"tag": "\"boomOn\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "base",
+							"sid": 690132786403301,
+							"parameters": {
+								"instance-variable": "name",
+								"comparison": 0,
+								"value": "\"cyclops\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "aSco",
+							"sid": 882342826187959,
+							"parameters": {
+								"instance-variable": "cAnimLock",
+								"value": "true"
+							}
+						},
+						{
+							"id": "stop-timer",
+							"objectClass": "cyclops",
+							"sid": 477562691367962,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"idleCyc\""
+							}
+						},
+						{
+							"id": "stop-timer",
+							"objectClass": "cyclops",
+							"sid": 453603394054687,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"midAnim\""
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "aSco",
+							"sid": 789213816048111,
+							"parameters": {
+								"instance-variable": "cMidOn",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 903178847245172,
+							"parameters": {
+								"instance-variable": "cMidAnim",
+								"value": "\"zero\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 137208551563635,
+							"parameters": {
+								"instance-variable": "cSferUID",
+								"value": "-1"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 496978556187773,
+							"parameters": {
+								"instance-variable": "cSferX",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 885338754047245,
+							"parameters": {
+								"instance-variable": "cSferY",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 898587276830792,
+							"parameters": {
+								"instance-variable": "cAnimReq",
+								"value": "\"zero\""
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "base",
+							"sid": 522730735345797,
+							"parameters": {
+								"instance-variable": "seqMove",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 633015649045161,
+							"parameters": {
+								"instance-variable": "cAct",
+								"value": "\"boom\""
+							}
+						},
+						{
+							"callFunction": "cycEnter",
+							"sid": 760285754918172
+						}
+					],
+					"sid": 111490276058116
+				},
+				{
+					"eventType": "comment",
+					"text": "БРОСОК СТАЛКЕРОМ: выход из boom по приземлению (flyOver снят страховками сталкера). Ставим рядом с блоком входа в boom.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "base",
+							"sid": 780763437283771,
+							"parameters": {
+								"instance-variable": "name",
+								"comparison": 0,
+								"value": "\"cyclops\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "aSco",
+							"sid": 809511167426264,
+							"parameters": {
+								"instance-variable": "cAct",
+								"comparison": 0,
+								"value": "\"boom\""
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "base",
+							"sid": 977240955147775,
+							"parameters": {
+								"instance-variable": "flyOver"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "aSco",
+							"sid": 534447648428585,
+							"parameters": {
+								"instance-variable": "cAnimLock",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 986119843340422,
+							"parameters": {
+								"instance-variable": "cAct",
+								"value": "\"zero\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 628307309840550,
+							"parameters": {
+								"instance-variable": "cPrio",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "base",
+							"sid": 222667353212638,
+							"parameters": {
+								"instance-variable": "intersept",
+								"value": "false"
+							}
+						},
+						{
+							"callFunction": "cycRescan",
+							"sid": 167801443770040
+						}
+					],
+					"sid": 392595687455375,
+					"disabled": true
+				},
+				{
+					"eventType": "comment",
+					"text": "БРОСОК СТАЛКЕРОМ: выход из boom по сигналу приземления. Сигнал шлют три страховки _stalker рядом с base.flyOver = false. Паттерн выхода тот же, что у таймера midAnim: cAct=zero + cycDecideTik. Вставить рядом с блоком входа в boom.",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-instance-signal",
+							"objectClass": "base",
+							"sid": 996749902324327,
+							"parameters": {
+								"tag": "\"boomOff\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "base",
+							"sid": 123970088110687,
+							"parameters": {
+								"instance-variable": "name",
+								"comparison": 0,
+								"value": "\"cyclops\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "aSco",
+							"sid": 132387150390662,
+							"parameters": {
+								"instance-variable": "cAct",
+								"comparison": 0,
+								"value": "\"boom\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-instvar",
+							"objectClass": "aSco",
+							"sid": 719886003846868,
+							"parameters": {
+								"instance-variable": "cAnimLock",
+								"value": "false"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 206934219772029,
+							"parameters": {
+								"instance-variable": "cAct",
+								"value": "\"zero\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "aSco",
+							"sid": 872121181118965,
+							"parameters": {
+								"instance-variable": "cPrio",
+								"value": "0"
+							}
+						},
+						{
+							"callFunction": "cycDecideTik",
+							"sid": 980628024182529
+						}
+					],
+					"sid": 656615810114380
 				},
 				{
 					"eventType": "comment",

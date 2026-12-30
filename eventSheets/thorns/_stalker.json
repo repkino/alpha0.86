@@ -4041,34 +4041,6 @@
 													"sid": 485994864204822
 												}
 											]
-										},
-										{
-											"eventType": "comment",
-											"text": "ДИАГНОСТИКА decide: метка времени. Несколько строк в одном кадре (~16мс) = decide зовётся много раз за тик; разнёс ~200мс = штатный regular-пульс 0.2с.",
-											"background-color": [
-												0.67,
-												0.98,
-												0.79,
-												1
-											]
-										},
-										{
-											"eventType": "block",
-											"conditions": [],
-											"actions": [
-												{
-													"type": "script",
-													"language": "javascript",
-													"script": [
-														"const s = runtime.objects.stalker.getFirstPickedInstance();",
-														"if (s) {",
-														"  console.log('[DECIDE]', performance.now().toFixed(1), 'uid', s.uid, s.instVars.status, s.animationName, 'lr', s.instVars.lookReq, 'fs', s.instVars.firstSeenUID);",
-														"}"
-													]
-												}
-											],
-											"sid": 119258621321182,
-											"disabled": true
 										}
 									],
 									"isOrBlock": true
@@ -7228,6 +7200,14 @@
 							"parameters": {
 								"variable": "respawn"
 							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "stalker",
+							"sid": 602134247972277,
+							"parameters": {
+								"instance-variable": "attack"
+							}
 						}
 					],
 					"actions": [
@@ -8762,54 +8742,55 @@
 											"sid": 383351259469234
 										},
 										{
+											"eventType": "comment",
+											"text": "A (Else). Бита забрал другой перехватчик, сталкер в этот момент в ударе. Раньше стояло условие attack inverted - респаун в окне удара не обрабатывался вообще, и сталкер доигрывал attack -> rotate на поверхности. Теперь ветка срабатывает и в ударе: attack=false снимает блокировку пульса, стоп afterAttack обрывает торжество, статус check уводит в look вместо rotate из удара. ЗАМЕНИТЬ блок [Else + attack inverted] в ветке A целиком.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
 											"eventType": "block",
 											"conditions": [
 												{
 													"id": "else",
 													"objectClass": "System",
-													"sid": 112012790141915
-												},
-												{
-													"id": "is-boolean-instance-variable-set",
-													"objectClass": "stalker",
-													"sid": 971002058682019,
-													"parameters": {
-														"instance-variable": "attack"
-													},
-													"isInverted": true
+													"sid": 266668043569022
 												}
 											],
 											"actions": [
 												{
-													"id": "append-text",
-													"objectClass": "help",
-													"sid": 421602643394269,
+													"id": "set-boolean-instvar",
+													"objectClass": "stalker",
+													"sid": 916256497427247,
 													"parameters": {
-														"text": "\"Else\""
+														"instance-variable": "attack",
+														"value": "false"
 													}
 												},
 												{
-													"type": "comment",
-													"text": "На поверхности и удара нет: гасим ход, сбрасываем найденную цель и даём решателю тик check — найдёт циклопа, пойдёт на него; не найдёт, уйдёт под землю.",
-													"background-color": [
-														0.49,
-														0.7,
-														0.38,
-														1
-													]
+													"id": "stop-timer",
+													"objectClass": "stalker",
+													"sid": 779117376492124,
+													"behaviorType": "Timer",
+													"parameters": {
+														"tag": "\"afterAttack\""
+													}
 												},
 												{
 													"callFunction": "stopThorns",
-													"sid": 323161252065763,
+													"sid": 150991416064221,
 													"parameters": [
 														"stalker.UID",
-														false
+														true
 													]
 												},
 												{
 													"id": "set-instvar-value",
 													"objectClass": "stalker",
-													"sid": 809742313288134,
+													"sid": 515270440197402,
 													"parameters": {
 														"instance-variable": "firstSeenUID",
 														"value": "-1"
@@ -8818,7 +8799,7 @@
 												{
 													"id": "set-boolean-instvar",
 													"objectClass": "stalker",
-													"sid": 723519561322826,
+													"sid": 853615542191574,
 													"parameters": {
 														"instance-variable": "lookReq",
 														"value": "true"
@@ -8827,37 +8808,21 @@
 												{
 													"id": "set-instvar-value",
 													"objectClass": "stalker",
-													"sid": 480036924046586,
+													"sid": 365593320249367,
 													"parameters": {
 														"instance-variable": "status",
 														"value": "\"check\""
 													}
 												},
 												{
-													"id": "append-text",
-													"objectClass": "help",
-													"sid": 710346532765878,
-													"parameters": {
-														"text": "\"S:\"&stalker.status&\" R:\"&stalker.lookReq&\" M:\"&stalker.mainTarg&\" I:\"&interseptor&newline"
-													}
-												},
-												{
 													"callFunction": "stalkerPuls",
-													"sid": 782121533799008,
+													"sid": 607494764659203,
 													"parameters": [
 														"stalker.UID"
 													]
-												},
-												{
-													"id": "append-text",
-													"objectClass": "help",
-													"sid": 356498544845590,
-													"parameters": {
-														"text": "\"S:\"&stalker.status&\" R:\"&stalker.lookReq&\" M:\"&stalker.mainTarg&\" I:\"&interseptor&newline"
-													}
 												}
 											],
-											"sid": 145830704507129
+											"sid": 271236417753604
 										}
 									]
 								},
@@ -11318,6 +11283,14 @@
 											}
 										},
 										{
+											"id": "instance-signal",
+											"objectClass": "base",
+											"sid": 140263707119116,
+											"parameters": {
+												"tag": "\"boomOn\""
+											}
+										},
+										{
 											"id": "start-timer",
 											"objectClass": "base",
 											"sid": 131576574756965,
@@ -11539,6 +11512,14 @@
 							"parameters": [
 								"base.UID"
 							]
+						},
+						{
+							"id": "instance-signal",
+							"objectClass": "base",
+							"sid": 466028561965805,
+							"parameters": {
+								"tag": "\"boomOff\""
+							}
 						}
 					],
 					"sid": 335730267907449
@@ -11632,6 +11613,14 @@
 								"instance-variable": "controlMove",
 								"value": "true"
 							}
+						},
+						{
+							"id": "instance-signal",
+							"objectClass": "base",
+							"sid": 840441165718029,
+							"parameters": {
+								"tag": "\"boomOff\""
+							}
 						}
 					],
 					"sid": 889068047356180
@@ -11700,6 +11689,14 @@
 							"parameters": {
 								"instance-variable": "controlMove",
 								"value": "true"
+							}
+						},
+						{
+							"id": "instance-signal",
+							"objectClass": "base",
+							"sid": 695953201392361,
+							"parameters": {
+								"tag": "\"boomOff\""
 							}
 						}
 					],
