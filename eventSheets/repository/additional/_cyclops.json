@@ -2590,6 +2590,11 @@
 									"conditions": [],
 									"actions": [
 										{
+											"customAction": "cycDeselect",
+											"objectClass": "aSco",
+											"sid": 950242030406725
+										},
+										{
 											"id": "set-position",
 											"objectClass": "boomCloud",
 											"sid": 378768274700623,
@@ -2712,11 +2717,6 @@
 												"variable": "zSort",
 												"value": "true"
 											}
-										},
-										{
-											"customAction": "cycDeselect",
-											"objectClass": "aSco",
-											"sid": 412282256913158
 										},
 										{
 											"customAction": "rpg",
@@ -5588,6 +5588,15 @@
 									"parameters": {
 										"interval-seconds": "0.2"
 									}
+								},
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "aTools",
+									"sid": 778346365968228,
+									"parameters": {
+										"instance-variable": "gamePause"
+									},
+									"isInverted": true
 								}
 							],
 							"actions": [
@@ -9773,6 +9782,16 @@
 							]
 						},
 						{
+							"eventType": "comment",
+							"text": "flagFix (исправлено): выталкивает cycFlag из zoneStop по ближайшей стороне bbox. Прошлая версия выравнивала одноимённые края (левый край флага к левому краю зоны) - флаг оставался внутри. Теперь считаем ПЕРЕКРЫТИЕ до противоположного края и сдвигаем на его величину + зазор. Вызывать из custom action flag (aSco) ПОСЛЕ set-position cycFlag и ДО goToPoint.",
+							"background-color": [
+								0.49,
+								0.7,
+								0.38,
+								1
+							]
+						},
+						{
 							"functionName": "flagFix",
 							"functionDescription": "",
 							"functionCategory": "",
@@ -9786,29 +9805,19 @@
 							"sid": 597237101969708,
 							"children": [
 								{
-									"eventType": "comment",
-									"text": "Один проход выталкивает флаг за пределы одной zoneStop. repeat 8 - страховка от нескольких зон подряд.",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
 									"eventType": "block",
 									"conditions": [
 										{
 											"id": "repeat",
 											"objectClass": "System",
-											"sid": 105514169886825,
+											"sid": 434646251294070,
 											"parameters": {
-												"count": "8"
+												"count": "4"
 											}
 										}
 									],
 									"actions": [],
-									"sid": 109266607129190,
+									"sid": 121605937687821,
 									"children": [
 										{
 											"eventType": "block",
@@ -9816,14 +9825,14 @@
 												{
 													"id": "is-overlapping-another-object",
 													"objectClass": "cycFlag",
-													"sid": 608102928118319,
+													"sid": 516858211452756,
 													"parameters": {
 														"object": "zoneStop"
 													}
 												}
 											],
 											"actions": [],
-											"sid": 381804333688021,
+											"sid": 567129133376916,
 											"children": [
 												{
 													"eventType": "block",
@@ -9831,7 +9840,7 @@
 														{
 															"id": "pick-nearestfurthest",
 															"objectClass": "zoneStop",
-															"sid": 771951017444114,
+															"sid": 223816709264410,
 															"parameters": {
 																"which": "nearest",
 																"x": "cycFlag.X",
@@ -9840,90 +9849,57 @@
 														}
 													],
 													"actions": [],
-													"sid": 651088926838796,
+													"sid": 541713519657037,
 													"children": [
 														{
 															"eventType": "variable",
-															"name": "fxL",
+															"name": "dL",
 															"type": "number",
 															"initialValue": "0",
 															"comment": "",
 															"isStatic": false,
 															"isConstant": false,
-															"sid": 135972284867171
+															"sid": 566432968355643
 														},
 														{
 															"eventType": "variable",
-															"name": "fxR",
+															"name": "dR",
 															"type": "number",
 															"initialValue": "0",
 															"comment": "",
 															"isStatic": false,
 															"isConstant": false,
-															"sid": 820095296171893
+															"sid": 453784481150661
 														},
 														{
 															"eventType": "variable",
-															"name": "fxT",
+															"name": "ddT",
 															"type": "number",
 															"initialValue": "0",
 															"comment": "",
 															"isStatic": false,
 															"isConstant": false,
-															"sid": 273438674738147
+															"sid": 747012801506329
 														},
 														{
 															"eventType": "variable",
-															"name": "fxB",
+															"name": "dB",
 															"type": "number",
 															"initialValue": "0",
 															"comment": "",
 															"isStatic": false,
 															"isConstant": false,
-															"sid": 149944859215283
+															"sid": 461704644585746
 														},
 														{
-															"eventType": "block",
-															"conditions": [],
-															"actions": [
-																{
-																	"id": "set-eventvar-value",
-																	"objectClass": "System",
-																	"sid": 236185603029680,
-																	"parameters": {
-																		"variable": "fxL",
-																		"value": "cycFlag.BBoxLeft - zoneStop.BBoxLeft"
-																	}
-																},
-																{
-																	"id": "set-eventvar-value",
-																	"objectClass": "System",
-																	"sid": 157880429634580,
-																	"parameters": {
-																		"variable": "fxR",
-																		"value": "zoneStop.BBoxRight - cycFlag.BBoxRight"
-																	}
-																},
-																{
-																	"id": "set-eventvar-value",
-																	"objectClass": "System",
-																	"sid": 359049190033689,
-																	"parameters": {
-																		"variable": "fxT",
-																		"value": "cycFlag.BBoxTop - zoneStop.BBoxTop"
-																	}
-																},
-																{
-																	"id": "set-eventvar-value",
-																	"objectClass": "System",
-																	"sid": 277754546006069,
-																	"parameters": {
-																		"variable": "fxB",
-																		"value": "zoneStop.BBoxBottom - cycFlag.BBoxBottom"
-																	}
-																}
-															],
-															"sid": 494959788665866
+															"eventType": "comment",
+															"text": "Гейт: точка origin внутри bbox зоны. Если перекрытие осталось только от висящей вверх маски - не двигаем, выходим из цикла.",
+															"background-color": [
+																0.49,
+																0.7,
+																0.38,
+																1
+															]
 														},
 														{
 															"eventType": "block",
@@ -9931,55 +9907,306 @@
 																{
 																	"id": "compare-two-values",
 																	"objectClass": "System",
-																	"sid": 921788538695187,
+																	"sid": 820061130949293,
 																	"parameters": {
-																		"first-value": "fxL",
-																		"comparison": 3,
-																		"second-value": "fxR"
+																		"first-value": "cycFlag.X",
+																		"comparison": 4,
+																		"second-value": "zoneStop.BBoxLeft"
 																	}
 																},
 																{
 																	"id": "compare-two-values",
 																	"objectClass": "System",
-																	"sid": 157543166987698,
+																	"sid": 709187845591695,
 																	"parameters": {
-																		"first-value": "fxL",
-																		"comparison": 3,
-																		"second-value": "fxT"
+																		"first-value": "cycFlag.X",
+																		"comparison": 2,
+																		"second-value": "zoneStop.BBoxRight"
 																	}
 																},
 																{
 																	"id": "compare-two-values",
 																	"objectClass": "System",
-																	"sid": 429417486129536,
+																	"sid": 525570562711422,
 																	"parameters": {
-																		"first-value": "fxL",
-																		"comparison": 3,
-																		"second-value": "fxB"
+																		"first-value": "cycFlag.Y",
+																		"comparison": 4,
+																		"second-value": "zoneStop.BBoxTop"
+																	}
+																},
+																{
+																	"id": "compare-two-values",
+																	"objectClass": "System",
+																	"sid": 851378197930011,
+																	"parameters": {
+																		"first-value": "cycFlag.Y",
+																		"comparison": 2,
+																		"second-value": "zoneStop.BBoxBottom"
 																	}
 																}
 															],
 															"actions": [
 																{
-																	"id": "set-instvar-value",
-																	"objectClass": "aSco",
-																	"sid": 700571928059979,
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 109918625688089,
 																	"parameters": {
-																		"instance-variable": "cWX",
-																		"value": "cycFlag.X - fxL - 8"
+																		"variable": "dL",
+																		"value": "cycFlag.X - zoneStop.BBoxLeft"
 																	}
 																},
 																{
-																	"id": "set-position",
-																	"objectClass": "cycFlag",
-																	"sid": 551467603767161,
+																	"id": "append-text",
+																	"objectClass": "help",
+																	"sid": 825204928793185,
 																	"parameters": {
-																		"x": "aSco.cWX",
-																		"y": "aSco.cWY"
+																		"text": "dL&newline"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 915283961743858,
+																	"parameters": {
+																		"variable": "dR",
+																		"value": "zoneStop.BBoxRight - cycFlag.X"
+																	}
+																},
+																{
+																	"id": "append-text",
+																	"objectClass": "help",
+																	"sid": 697683527354036,
+																	"parameters": {
+																		"text": "dR&newline"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 685794066902498,
+																	"parameters": {
+																		"variable": "ddT",
+																		"value": "cycFlag.Y - zoneStop.BBoxTop"
+																	}
+																},
+																{
+																	"id": "append-text",
+																	"objectClass": "help",
+																	"sid": 610250942940665,
+																	"parameters": {
+																		"text": "ddT&newline"
+																	}
+																},
+																{
+																	"id": "set-eventvar-value",
+																	"objectClass": "System",
+																	"sid": 462095456562495,
+																	"parameters": {
+																		"variable": "dB",
+																		"value": "zoneStop.BBoxBottom - cycFlag.Y"
+																	}
+																},
+																{
+																	"id": "append-text",
+																	"objectClass": "help",
+																	"sid": 774891763112065,
+																	"parameters": {
+																		"text": "dB&newline"
 																	}
 																}
 															],
-															"sid": 870861162094274
+															"sid": 259720908573047,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 869354190050260,
+																			"parameters": {
+																				"first-value": "dL",
+																				"comparison": 3,
+																				"second-value": "dR"
+																			}
+																		},
+																		{
+																			"id": "compare-eventvar",
+																			"objectClass": "System",
+																			"sid": 312702394623824,
+																			"parameters": {
+																				"variable": "dB",
+																				"comparison": 3,
+																				"value": "dR"
+																			}
+																		},
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 257502644151004,
+																			"parameters": {
+																				"first-value": "dL",
+																				"comparison": 3,
+																				"second-value": "ddT"
+																			}
+																		},
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 896097563479734,
+																			"parameters": {
+																				"first-value": "dL",
+																				"comparison": 3,
+																				"second-value": "dB"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "aSco",
+																			"sid": 678759958338023,
+																			"parameters": {
+																				"instance-variable": "cWX",
+																				"value": "cycFlag.X - dL - 25"
+																			}
+																		},
+																		{
+																			"id": "set-position",
+																			"objectClass": "cycFlag",
+																			"sid": 702326876746450,
+																			"parameters": {
+																				"x": "aSco.cWX",
+																				"y": "aSco.cWY"
+																			}
+																		}
+																	],
+																	"sid": 936859863232459
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "else",
+																			"objectClass": "System",
+																			"sid": 370948010292872
+																		},
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 395076549102522,
+																			"parameters": {
+																				"first-value": "dR",
+																				"comparison": 3,
+																				"second-value": "ddT"
+																			}
+																		},
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 519690484357084,
+																			"parameters": {
+																				"first-value": "dR",
+																				"comparison": 3,
+																				"second-value": "dB"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "aSco",
+																			"sid": 598811923592010,
+																			"parameters": {
+																				"instance-variable": "cWX",
+																				"value": "cycFlag.X + dR + 25"
+																			}
+																		},
+																		{
+																			"id": "set-position",
+																			"objectClass": "cycFlag",
+																			"sid": 283514080863266,
+																			"parameters": {
+																				"x": "aSco.cWX",
+																				"y": "aSco.cWY"
+																			}
+																		}
+																	],
+																	"sid": 472258606069732
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "else",
+																			"objectClass": "System",
+																			"sid": 136918930119448
+																		},
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 789377121077027,
+																			"parameters": {
+																				"first-value": "ddT",
+																				"comparison": 3,
+																				"second-value": "dB"
+																			}
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "aSco",
+																			"sid": 821312137753158,
+																			"parameters": {
+																				"instance-variable": "cWY",
+																				"value": "cycFlag.Y - dT - 25"
+																			}
+																		},
+																		{
+																			"id": "set-position",
+																			"objectClass": "cycFlag",
+																			"sid": 431211951469320,
+																			"parameters": {
+																				"x": "aSco.cWX",
+																				"y": "aSco.cWY"
+																			}
+																		}
+																	],
+																	"sid": 529794075632333
+																},
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "else",
+																			"objectClass": "System",
+																			"sid": 388545066980117
+																		}
+																	],
+																	"actions": [
+																		{
+																			"id": "set-instvar-value",
+																			"objectClass": "aSco",
+																			"sid": 919296046318784,
+																			"parameters": {
+																				"instance-variable": "cWY",
+																				"value": "cycFlag.Y + dB + 25"
+																			}
+																		},
+																		{
+																			"id": "set-position",
+																			"objectClass": "cycFlag",
+																			"sid": 328043533865663,
+																			"parameters": {
+																				"x": "aSco.cWX",
+																				"y": "aSco.cWY"
+																			}
+																		}
+																	],
+																	"sid": 811074384423322
+																}
+															]
 														},
 														{
 															"eventType": "block",
@@ -9987,126 +10214,39 @@
 																{
 																	"id": "else",
 																	"objectClass": "System",
-																	"sid": 237427565901210
-																},
-																{
-																	"id": "compare-two-values",
-																	"objectClass": "System",
-																	"sid": 828355246581454,
-																	"parameters": {
-																		"first-value": "fxR",
-																		"comparison": 3,
-																		"second-value": "fxT"
-																	}
-																},
-																{
-																	"id": "compare-two-values",
-																	"objectClass": "System",
-																	"sid": 251007657741316,
-																	"parameters": {
-																		"first-value": "fxR",
-																		"comparison": 3,
-																		"second-value": "fxB"
-																	}
+																	"sid": 532921576344585
 																}
 															],
 															"actions": [
 																{
-																	"id": "set-instvar-value",
-																	"objectClass": "aSco",
-																	"sid": 670299652381743,
-																	"parameters": {
-																		"instance-variable": "cWX",
-																		"value": "cycFlag.X + fxR + 8"
-																	}
-																},
-																{
-																	"id": "set-position",
-																	"objectClass": "cycFlag",
-																	"sid": 751131136018549,
-																	"parameters": {
-																		"x": "aSco.cWX",
-																		"y": "aSco.cWY"
-																	}
-																}
-															],
-															"sid": 721583666919613
-														},
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "else",
+																	"id": "stop-loop",
 																	"objectClass": "System",
-																	"sid": 578202352407442
-																},
-																{
-																	"id": "compare-two-values",
-																	"objectClass": "System",
-																	"sid": 679123679709841,
-																	"parameters": {
-																		"first-value": "fxT",
-																		"comparison": 3,
-																		"second-value": "fxB"
-																	}
+																	"sid": 360137933756520
 																}
 															],
-															"actions": [
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "aSco",
-																	"sid": 516841877998768,
-																	"parameters": {
-																		"instance-variable": "cWY",
-																		"value": "cycFlag.Y - fxT - 8"
-																	}
-																},
-																{
-																	"id": "set-position",
-																	"objectClass": "cycFlag",
-																	"sid": 864413311135523,
-																	"parameters": {
-																		"x": "aSco.cWX",
-																		"y": "aSco.cWY"
-																	}
-																}
-															],
-															"sid": 470206484398813
-														},
-														{
-															"eventType": "block",
-															"conditions": [
-																{
-																	"id": "else",
-																	"objectClass": "System",
-																	"sid": 681716725238611
-																}
-															],
-															"actions": [
-																{
-																	"id": "set-instvar-value",
-																	"objectClass": "aSco",
-																	"sid": 541785172462135,
-																	"parameters": {
-																		"instance-variable": "cWY",
-																		"value": "cycFlag.Y + fxB + 8"
-																	}
-																},
-																{
-																	"id": "set-position",
-																	"objectClass": "cycFlag",
-																	"sid": 693384791525434,
-																	"parameters": {
-																		"x": "aSco.cWX",
-																		"y": "aSco.cWY"
-																	}
-																}
-															],
-															"sid": 104510692057252
+															"sid": 538141677450353
 														}
 													]
 												}
 											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 991718673846038
+												}
+											],
+											"actions": [
+												{
+													"id": "stop-loop",
+													"objectClass": "System",
+													"sid": 642930704517380
+												}
+											],
+											"sid": 297318180939165
 										}
 									]
 								}

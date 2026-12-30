@@ -12,6 +12,16 @@
 			]
 		},
 		{
+			"eventType": "comment",
+			"text": "\nБЕЛЫЕ СПИСКИ ХОЛДЕРОВ - разрешенные на локации снаряды и способности (задаются вручную в инспекторе инстанса nSet на макете локации, один макет = одна локация): nSet.ballsAllow / formsAllow / mushAllow / dubleAllow / scompiAllow. Пустое значение = разрешено всё. Тот же принцип у nSet.abilsOnStart (список способностей героя, см. _abils).\n",
+			"background-color": [
+				0.7411764705882353,
+				0.8509803921568627,
+				0.9176470588235294,
+				1
+			]
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
@@ -2208,8 +2218,19 @@
 													"id": "compare-instance-variable",
 													"objectClass": "items",
 													"sid": 421108286303244,
+													"disabled": true,
 													"parameters": {
 														"instance-variable": "ball",
+														"comparison": 4,
+														"value": "0"
+													}
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "items",
+													"sid": 257740233918673,
+													"parameters": {
+														"instance-variable": "iQuant",
 														"comparison": 4,
 														"value": "0"
 													}
@@ -3348,6 +3369,7 @@
 											],
 											"actions": [],
 											"sid": 309198464888181,
+											"disabled": true,
 											"children": [
 												{
 													"eventType": "block",
@@ -3375,6 +3397,7 @@
 													],
 													"actions": [],
 													"sid": 794600720826984,
+													"disabled": true,
 													"children": [
 														{
 															"eventType": "block",
@@ -3392,6 +3415,7 @@
 															],
 															"actions": [],
 															"sid": 162349160603468,
+															"disabled": true,
 															"children": [
 																{
 																	"eventType": "block",
@@ -3417,12 +3441,184 @@
 																			}
 																		}
 																	],
-																	"sid": 544351179214674
+																	"sid": 544351179214674,
+																	"disabled": true
 																}
 															]
 														}
 													],
 													"isOrBlock": true
+												}
+											]
+										},
+										{
+											"eventType": "comment",
+											"text": "ШАГ 1 (фильтр mush): dMush в mushy по белому списку nSet.mushAllow (пусто = разрешено всё). Раньше был OR-блок: при пустом списке ключи не проходили и холдер оставался пустым.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 235838233928023,
+													"parameters": {
+														"instance-variable": "mushAllow",
+														"comparison": 0,
+														"value": "\"\""
+													}
+												}
+											],
+											"actions": [],
+											"sid": 110211804793489,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each-key",
+															"objectClass": "dMush",
+															"sid": 744341213733039
+														}
+													],
+													"actions": [],
+													"sid": 938036720411746,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "has-key",
+																	"objectClass": "mushy",
+																	"sid": 389361379511828,
+																	"parameters": {
+																		"key": "dMush.CurrentKey"
+																	},
+																	"isInverted": true
+																}
+															],
+															"actions": [
+																{
+																	"id": "add-key",
+																	"objectClass": "mushy",
+																	"sid": 425591023422571,
+																	"parameters": {
+																		"key": "dMush.CurrentKey",
+																		"value": "dMush.CurrentValue"
+																	}
+																}
+															],
+															"sid": 161798756465730
+														}
+													]
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 464651539237019
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 377745142661183,
+													"parameters": {
+														"instance-variable": "mushAllow",
+														"comparison": 1,
+														"value": "\"\""
+													}
+												}
+											],
+											"actions": [],
+											"sid": 202011504674155,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each-key",
+															"objectClass": "dMush",
+															"sid": 631905039849914
+														}
+													],
+													"actions": [],
+													"sid": 703977595310511,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 529814171942319,
+																	"parameters": {
+																		"name": "\"f\"",
+																		"start-index": "0",
+																		"end-index": "tokencount(nSet.mushAllow, \";\")-1"
+																	}
+																}
+															],
+															"actions": [],
+															"sid": 922941857953180,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 182807201182173,
+																			"parameters": {
+																				"first-value": "dMush.CurrentKey",
+																				"comparison": 0,
+																				"second-value": "tokenat(nSet.mushAllow, loopindex(\"f\"), \";\")"
+																			}
+																		}
+																	],
+																	"actions": [],
+																	"sid": 321851707295443,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "has-key",
+																					"objectClass": "mushy",
+																					"sid": 721360600401006,
+																					"parameters": {
+																						"key": "dMush.CurrentKey"
+																					},
+																					"isInverted": true
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "add-key",
+																					"objectClass": "mushy",
+																					"sid": 813063707979711,
+																					"parameters": {
+																						"key": "dMush.CurrentKey",
+																						"value": "dMush.CurrentValue"
+																					}
+																				}
+																			],
+																			"sid": 962506669133868
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										},
@@ -3724,6 +3920,7 @@
 											],
 											"actions": [],
 											"sid": 534504549261684,
+											"disabled": true,
 											"children": [
 												{
 													"eventType": "block",
@@ -3751,6 +3948,7 @@
 													],
 													"actions": [],
 													"sid": 443797936840457,
+													"disabled": true,
 													"children": [
 														{
 															"eventType": "block",
@@ -3768,6 +3966,7 @@
 															],
 															"actions": [],
 															"sid": 602119238484199,
+															"disabled": true,
 															"children": [
 																{
 																	"eventType": "block",
@@ -3793,12 +3992,184 @@
 																			}
 																		}
 																	],
-																	"sid": 336132292590536
+																	"sid": 336132292590536,
+																	"disabled": true
 																}
 															]
 														}
 													],
 													"isOrBlock": true
+												}
+											]
+										},
+										{
+											"eventType": "comment",
+											"text": "ШАГ 1 (фильтр duble): dDuble в duble по белому списку nSet.dubleAllow (пусто = разрешено всё). Раньше был OR-блок.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 636200216230934,
+													"parameters": {
+														"instance-variable": "dubleAllow",
+														"comparison": 0,
+														"value": "\"\""
+													}
+												}
+											],
+											"actions": [],
+											"sid": 326474907732425,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each-key",
+															"objectClass": "dDuble",
+															"sid": 727652550706435
+														}
+													],
+													"actions": [],
+													"sid": 747107716289762,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "has-key",
+																	"objectClass": "duble",
+																	"sid": 966759445700695,
+																	"parameters": {
+																		"key": "dDuble.CurrentKey"
+																	},
+																	"isInverted": true
+																}
+															],
+															"actions": [
+																{
+																	"id": "add-key",
+																	"objectClass": "duble",
+																	"sid": 820445397426907,
+																	"parameters": {
+																		"key": "dDuble.CurrentKey",
+																		"value": "dDuble.CurrentValue"
+																	}
+																}
+															],
+															"sid": 886830484981625
+														}
+													]
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 757605445800632
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 121404858818657,
+													"parameters": {
+														"instance-variable": "dubleAllow",
+														"comparison": 1,
+														"value": "\"\""
+													}
+												}
+											],
+											"actions": [],
+											"sid": 455817015176808,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each-key",
+															"objectClass": "dDuble",
+															"sid": 781463366324866
+														}
+													],
+													"actions": [],
+													"sid": 425611769269942,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 157248451589779,
+																	"parameters": {
+																		"name": "\"f\"",
+																		"start-index": "0",
+																		"end-index": "tokencount(nSet.dubleAllow, \";\")-1"
+																	}
+																}
+															],
+															"actions": [],
+															"sid": 836543190265379,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 876284867920912,
+																			"parameters": {
+																				"first-value": "dDuble.CurrentKey",
+																				"comparison": 0,
+																				"second-value": "tokenat(nSet.dubleAllow, loopindex(\"f\"), \";\")"
+																			}
+																		}
+																	],
+																	"actions": [],
+																	"sid": 959335142238483,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "has-key",
+																					"objectClass": "duble",
+																					"sid": 597465949595357,
+																					"parameters": {
+																						"key": "dDuble.CurrentKey"
+																					},
+																					"isInverted": true
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "add-key",
+																					"objectClass": "duble",
+																					"sid": 130984395882771,
+																					"parameters": {
+																						"key": "dDuble.CurrentKey",
+																						"value": "dDuble.CurrentValue"
+																					}
+																				}
+																			],
+																			"sid": 810746099046539
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										},
@@ -4100,6 +4471,7 @@
 											],
 											"actions": [],
 											"sid": 120810253592951,
+											"disabled": true,
 											"children": [
 												{
 													"eventType": "block",
@@ -4127,6 +4499,7 @@
 													],
 													"actions": [],
 													"sid": 532867981146886,
+													"disabled": true,
 													"children": [
 														{
 															"eventType": "block",
@@ -4144,6 +4517,7 @@
 															],
 															"actions": [],
 															"sid": 933767388113424,
+															"disabled": true,
 															"children": [
 																{
 																	"eventType": "block",
@@ -4169,12 +4543,184 @@
 																			}
 																		}
 																	],
-																	"sid": 125165050976258
+																	"sid": 125165050976258,
+																	"disabled": true
 																}
 															]
 														}
 													],
 													"isOrBlock": true
+												}
+											]
+										},
+										{
+											"eventType": "comment",
+											"text": "ШАГ 1 (фильтр scompi): dScompi в scompiAbils по белому списку nSet.scompiAllow (пусто = разрешено всё). Раньше был OR-блок.",
+											"background-color": [
+												0.49,
+												0.7,
+												0.38,
+												1
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 888542878466935,
+													"parameters": {
+														"instance-variable": "scompiAllow",
+														"comparison": 0,
+														"value": "\"\""
+													}
+												}
+											],
+											"actions": [],
+											"sid": 525185303107911,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each-key",
+															"objectClass": "dScompi",
+															"sid": 789589832386100
+														}
+													],
+													"actions": [],
+													"sid": 253818921511038,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "has-key",
+																	"objectClass": "scompiAbils",
+																	"sid": 719992320168911,
+																	"parameters": {
+																		"key": "dScompi.CurrentKey"
+																	},
+																	"isInverted": true
+																}
+															],
+															"actions": [
+																{
+																	"id": "add-key",
+																	"objectClass": "scompiAbils",
+																	"sid": 947226245986752,
+																	"parameters": {
+																		"key": "dScompi.CurrentKey",
+																		"value": "dScompi.CurrentValue"
+																	}
+																}
+															],
+															"sid": 621400026531145
+														}
+													]
+												}
+											]
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "else",
+													"objectClass": "System",
+													"sid": 337244262340304
+												},
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "nSet",
+													"sid": 997892011993416,
+													"parameters": {
+														"instance-variable": "scompiAllow",
+														"comparison": 1,
+														"value": "\"\""
+													}
+												}
+											],
+											"actions": [],
+											"sid": 368165159764021,
+											"children": [
+												{
+													"eventType": "block",
+													"conditions": [
+														{
+															"id": "for-each-key",
+															"objectClass": "dScompi",
+															"sid": 171397446674124
+														}
+													],
+													"actions": [],
+													"sid": 590159589104448,
+													"children": [
+														{
+															"eventType": "block",
+															"conditions": [
+																{
+																	"id": "for",
+																	"objectClass": "System",
+																	"sid": 465502524756640,
+																	"parameters": {
+																		"name": "\"f\"",
+																		"start-index": "0",
+																		"end-index": "tokencount(nSet.scompiAllow, \";\")-1"
+																	}
+																}
+															],
+															"actions": [],
+															"sid": 285277359928906,
+															"children": [
+																{
+																	"eventType": "block",
+																	"conditions": [
+																		{
+																			"id": "compare-two-values",
+																			"objectClass": "System",
+																			"sid": 852834675773058,
+																			"parameters": {
+																				"first-value": "dScompi.CurrentKey",
+																				"comparison": 0,
+																				"second-value": "tokenat(nSet.scompiAllow, loopindex(\"f\"), \";\")"
+																			}
+																		}
+																	],
+																	"actions": [],
+																	"sid": 859284194642202,
+																	"children": [
+																		{
+																			"eventType": "block",
+																			"conditions": [
+																				{
+																					"id": "has-key",
+																					"objectClass": "scompiAbils",
+																					"sid": 457254602155275,
+																					"parameters": {
+																						"key": "dScompi.CurrentKey"
+																					},
+																					"isInverted": true
+																				}
+																			],
+																			"actions": [
+																				{
+																					"id": "add-key",
+																					"objectClass": "scompiAbils",
+																					"sid": 311249343764652,
+																					"parameters": {
+																						"key": "dScompi.CurrentKey",
+																						"value": "dScompi.CurrentValue"
+																					}
+																				}
+																			],
+																			"sid": 815604139538774
+																		}
+																	]
+																}
+															]
+														}
+													]
 												}
 											]
 										},
@@ -4381,6 +4927,39 @@
 											]
 										}
 									]
+								},
+								{
+									"eventType": "comment",
+									"text": "ДИАГНОСТИКА ХОЛДЕРОВ (временный блок, удалить после отладки): дамп nSet, инвентаря и слотов холдера",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"type": "script",
+											"language": "javascript",
+											"script": [
+												"const ui = runtime.objects.aUI.getFirstInstance();",
+												"const ns = runtime.objects.nSet.getFirstInstance();",
+												"const tl = runtime.objects.aTools.getFirstInstance();",
+												"const its = runtime.objects.item.getAllInstances();",
+												"console.log(\"HOLDER head\", JSON.stringify({holder: ui ? ui.instVars.holder : \"noUI\", holderOn: ui ? ui.instVars.holderOn : 0, nSetN: ns ? ns.instVars.n : \"noNS\", toolsN: tl ? tl.instVars.n : \"noTL\", ballsAllow: ns ? ns.instVars.ballsAllow : \"noNS\", formsAllow: ns ? ns.instVars.formsAllow : \"noNS\"}));",
+												"console.log(\"HOLDER items \" + its.length + \" :: \" + its.map(i => i.instVars.iSign + \"|q\" + i.instVars.iQuant + \"|b\" + i.instVars.ball + \"|inv\" + i.instVars.inv).join(\" , \"));",
+												"const mx = \"cageBall;windBall;crystBall4;crystBall3;crystBall2;crystBall1;energoBall;superBall\";",
+												"console.log(\"HOLDER match :: \" + mx.split(\";\").map(t => { const f = its.filter(i => i.instVars.iSign === t); return t + \"=>\" + (f.length ? f.map(i => i.instVars.iQuant + \"/b\" + i.instVars.ball).join(\"+\") : \"NONE\"); }).join(\" ; \"));",
+												"const sl = runtime.objects.holdAbil.getAllInstances().filter(h => h.y > 0);",
+												"console.log(\"HOLDER slots \" + sl.length + \" :: \" + sl.map(h => h.instVars.hSign + \"@\" + Math.round(h.x) + \",\" + Math.round(h.y)).join(\" , \"));"
+											]
+										}
+									],
+									"sid": 334482218317269
 								},
 								{
 									"eventType": "block",
