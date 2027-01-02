@@ -1127,75 +1127,6 @@
 							"sid": 471516310571673
 						},
 						{
-							"eventType": "block",
-							"conditions": [],
-							"actions": [
-								{
-									"type": "comment",
-									"text": "восстановление способностей героя на старте каждой локации (словари уже загружены)",
-									"background-color": [
-										0.49,
-										0.7,
-										0.38,
-										1
-									]
-								},
-								{
-									"id": "set-eventvar-value",
-									"objectClass": "System",
-									"sid": 480229650811066,
-									"parameters": {
-										"variable": "hero",
-										"value": "aBook.hero"
-									}
-								},
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 771708922778951,
-									"parameters": {
-										"group-name": "\"addAbils\"",
-										"state": "activated"
-									}
-								},
-								{
-									"callFunction": "abilToHero",
-									"sid": 895735211432717,
-									"parameters": [
-										"\"active\""
-									]
-								},
-								{
-									"id": "set-group-active",
-									"objectClass": "System",
-									"sid": 558142111265698,
-									"parameters": {
-										"group-name": "\"abils\"",
-										"state": "activated"
-									}
-								},
-								{
-									"callFunction": "abilMap",
-									"sid": 409908129681275,
-									"parameters": [
-										"\"active\"",
-										"\"zero\"",
-										true
-									]
-								},
-								{
-									"id": "signal",
-									"objectClass": "System",
-									"sid": 717654606949470,
-									"parameters": {
-										"tag": "\"dictLoad\""
-									}
-								}
-							],
-							"sid": 421367884216452,
-							"disabled": true
-						},
-						{
 							"eventType": "comment",
 							"text": "деактивация групп перехода и загрузки",
 							"background-color": [
@@ -1373,194 +1304,14 @@
 								{
 									"id": "signal",
 									"objectClass": "System",
-									"sid": 128377536240757,
+									"sid": 951371090858796,
 									"parameters": {
 										"tag": "\"dictLoad\""
 									}
-								}
-							],
-							"sid": 218564896835228
-						}
-					]
-				},
-				{
-					"eventType": "comment",
-					"text": "ПЕРЕПРИМЕНЕНИЕ ПАНЕЛИ СПОСОБНОСТЕЙ после прихода abils.json. Вставить СРАЗУ ПОД блоком AJAX -> On completed \"abils\" (внутри группы starter в _relocation). Вариант без остановки таймеров: если панель уже открыта/доигрывает анимацию, перерисовка пройдёт без повторного проигрывания \"up\".",
-					"background-color": [
-						0.49,
-						0.7,
-						0.38,
-						1
-					]
-				},
-				{
-					"eventType": "block",
-					"conditions": [
-						{
-							"id": "on-completed",
-							"objectClass": "AJAX",
-							"sid": 313872263300372,
-							"parameters": {
-								"tag": "\"abils\""
-							}
-						},
-						{
-							"id": "is-boolean-instance-variable-set",
-							"objectClass": "aTools",
-							"sid": 761664219371078,
-							"parameters": {
-								"instance-variable": "ajaxAbils"
-							}
-						},
-						{
-							"id": "compare-two-values",
-							"objectClass": "System",
-							"sid": 511704349285027,
-							"parameters": {
-								"first-value": "(aUIN.abilState=\"openBott\"|aUIN.abilState=\"openTop\")?1:0",
-								"comparison": 0,
-								"second-value": "1"
-							}
-						}
-					],
-					"actions": [
-						{
-							"id": "set-group-active",
-							"objectClass": "System",
-							"sid": 999772181034823,
-							"parameters": {
-								"group-name": "\"abils\"",
-								"state": "activated"
-							}
-						},
-						{
-							"type": "comment",
-							"text": "страховка: если abilToHero вышел по гарду и не дошёл до конца, группа addAbils не остаётся включённой",
-							"background-color": [
-								0.67,
-								0.98,
-								0.79,
-								1
-							]
-						},
-						{
-							"id": "set-group-active",
-							"objectClass": "System",
-							"sid": 800142544991482,
-							"parameters": {
-								"group-name": "\"addAbils\"",
-								"state": "deactivated"
-							}
-						},
-						{
-							"id": "stop-timer",
-							"objectClass": "aIns",
-							"sid": 191780275265329,
-							"disabled": true,
-							"behaviorType": "Timer",
-							"parameters": {
-								"tag": "\"abilUp\""
-							}
-						},
-						{
-							"id": "stop-timer",
-							"objectClass": "aIns",
-							"sid": 191666725157597,
-							"disabled": true,
-							"behaviorType": "Timer",
-							"parameters": {
-								"tag": "\"abilOut\""
-							}
-						}
-					],
-					"sid": 944541298192806,
-					"children": [
-						{
-							"eventType": "comment",
-							"text": "панель внизу (boolean — выпадающий список, поэтому If/Else)",
-							"background-color": [
-								0.67,
-								0.98,
-								0.79,
-								1
-							]
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "compare-instance-variable",
-									"objectClass": "aUIN",
-									"sid": 634622467084606,
-									"parameters": {
-										"instance-variable": "abilState",
-										"comparison": 0,
-										"value": "\"openBott\""
-									}
-								}
-							],
-							"actions": [
-								{
-									"id": "set-boolean-instvar",
-									"objectClass": "aUIN",
-									"sid": 701213863244366,
-									"parameters": {
-										"instance-variable": "abilsBottom",
-										"value": "true"
-									}
-								}
-							],
-							"sid": 868477626573339
-						},
-						{
-							"eventType": "comment",
-							"text": "панель вверху",
-							"background-color": [
-								0.67,
-								0.98,
-								0.79,
-								1
-							]
-						},
-						{
-							"eventType": "block",
-							"conditions": [
-								{
-									"id": "else",
-									"objectClass": "System",
-									"sid": 657452512937552
-								}
-							],
-							"actions": [
-								{
-									"id": "set-boolean-instvar",
-									"objectClass": "aUIN",
-									"sid": 189564591939885,
-									"parameters": {
-										"instance-variable": "abilsBottom",
-										"value": "false"
-									}
-								}
-							],
-							"sid": 204985626364042
-						},
-						{
-							"eventType": "comment",
-							"text": "пересборка панели по свежим heros.abils/abilsMatrix. Таймеры abilUp/abilOut НЕ трогаем: если анимация открытия идёт — ветка анимации пропускается, кнопки просто переставляются; если ещё не начиналась — abilMap сам её запустит.",
-							"background-color": [
-								0.67,
-								0.98,
-								0.79,
-								1
-							]
-						},
-						{
-							"eventType": "block",
-							"conditions": [],
-							"actions": [
+								},
 								{
 									"callFunction": "abilMap",
-									"sid": 318297010664593,
+									"sid": 466294618902334,
 									"parameters": [
 										"\"active\"",
 										"\"zero\"",
@@ -1568,7 +1319,7 @@
 									]
 								}
 							],
-							"sid": 885798164838690
+							"sid": 218564896835228
 						}
 					]
 				},
