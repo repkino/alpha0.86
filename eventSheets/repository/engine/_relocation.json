@@ -637,6 +637,76 @@
 					"text": "\n\nвозможно, для каждой способности лучше иметь переменную в aGGG. Численную 0 - не открыта, 1 - off, 2 - target, 3 - auto, 10,20,30 - заблокирована и т.п.\n\n"
 				},
 				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 269841744317639
+						}
+					],
+					"actions": [],
+					"sid": 335621166665880,
+					"children": [
+						{
+							"eventType": "group",
+							"disabled": false,
+							"title": "Group1",
+							"description": "",
+							"isActiveOnStart": true,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "aTools",
+											"sid": 273473994959355,
+											"parameters": {
+												"instance-variable": "n",
+												"comparison": 0,
+												"value": "frame.n"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 639540390834032,
+											"parameters": {
+												"first-value": "LayoutName",
+												"comparison": 1,
+												"second-value": "\"start\""
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-group-active",
+											"objectClass": "System",
+											"sid": 708749836419300,
+											"disabled": true,
+											"parameters": {
+												"group-name": "\"Group1\"",
+												"state": "deactivated"
+											}
+										},
+										{
+											"id": "append-text",
+											"objectClass": "help",
+											"sid": 521148812901028,
+											"parameters": {
+												"text": "LayoutName"
+											}
+										}
+									],
+									"sid": 929176896568411
+								}
+							],
+							"sid": 872941016707747
+						}
+					]
+				},
+				{
 					"eventType": "comment",
 					"text": "_1_  первое событие старта игры или перехода на другой макет (нулевое и второе в листе _relocation)",
 					"text-color": [
@@ -863,6 +933,84 @@
 							"actions": [
 								{
 									"type": "comment",
+									"text": "восстановление способностей героя на старте каждой локации (словари уже загружены)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 560342754318158,
+									"parameters": {
+										"variable": "hero",
+										"value": "aBook.hero"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 411694501437233,
+									"parameters": {
+										"group-name": "\"addAbils\"",
+										"state": "activated"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 750019878922607,
+									"parameters": {
+										"group-name": "\"abils\"",
+										"state": "activated"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 294333595257991,
+									"parameters": {
+										"seconds": "0",
+										"use-timescale": false
+									}
+								},
+								{
+									"callFunction": "abilToHero",
+									"sid": 368909408074852,
+									"parameters": [
+										"\"active\""
+									]
+								},
+								{
+									"callFunction": "abilMap",
+									"sid": 116626538155669,
+									"parameters": [
+										"\"active\"",
+										"\"zero\"",
+										true
+									]
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 265985849587334,
+									"disabled": true,
+									"parameters": {
+										"tag": "\"dictLoad\""
+									}
+								}
+							],
+							"sid": 190679721567361
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"type": "comment",
 									"text": "Булева блокирующая управление героем во время переходов"
 								},
 								{
@@ -979,6 +1127,75 @@
 							"sid": 471516310571673
 						},
 						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"type": "comment",
+									"text": "восстановление способностей героя на старте каждой локации (словари уже загружены)",
+									"background-color": [
+										0.49,
+										0.7,
+										0.38,
+										1
+									]
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 480229650811066,
+									"parameters": {
+										"variable": "hero",
+										"value": "aBook.hero"
+									}
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 771708922778951,
+									"parameters": {
+										"group-name": "\"addAbils\"",
+										"state": "activated"
+									}
+								},
+								{
+									"callFunction": "abilToHero",
+									"sid": 895735211432717,
+									"parameters": [
+										"\"active\""
+									]
+								},
+								{
+									"id": "set-group-active",
+									"objectClass": "System",
+									"sid": 558142111265698,
+									"parameters": {
+										"group-name": "\"abils\"",
+										"state": "activated"
+									}
+								},
+								{
+									"callFunction": "abilMap",
+									"sid": 409908129681275,
+									"parameters": [
+										"\"active\"",
+										"\"zero\"",
+										true
+									]
+								},
+								{
+									"id": "signal",
+									"objectClass": "System",
+									"sid": 717654606949470,
+									"parameters": {
+										"tag": "\"dictLoad\""
+									}
+								}
+							],
+							"sid": 421367884216452,
+							"disabled": true
+						},
+						{
 							"eventType": "comment",
 							"text": "деактивация групп перехода и загрузки",
 							"background-color": [
@@ -1050,21 +1267,8 @@
 							}
 						},
 						{
-							"id": "set-boolean-instvar",
-							"objectClass": "formsVal",
-							"sid": 222142380107983,
-							"parameters": {
-								"instance-variable": "load",
-								"value": "true"
-							}
-						},
-						{
-							"id": "signal",
-							"objectClass": "System",
-							"sid": 437813588934787,
-							"parameters": {
-								"tag": "\"formVal\""
-							}
+							"callFunction": "dictCheck",
+							"sid": 907950295969590
 						}
 					],
 					"sid": 217483934560288
@@ -1083,106 +1287,99 @@
 							"parameters": {
 								"tag": "\"abils\""
 							}
-						},
-						{
-							"id": "is-boolean-instance-variable-set",
-							"objectClass": "aTools",
-							"sid": 191712005638160,
-							"parameters": {
-								"instance-variable": "ajaxAbils"
-							},
-							"isInverted": true
 						}
 					],
 					"actions": [
 						{
-							"id": "set-boolean-instvar",
-							"objectClass": "aTools",
-							"sid": 882258244793673,
-							"parameters": {
-								"instance-variable": "ajaxAbils",
-								"value": "true"
-							}
-						},
-						{
 							"id": "load",
 							"objectClass": "abils",
-							"sid": 509320933928682,
+							"sid": 794326709473788,
 							"parameters": {
 								"json": "AJAX.LastData"
 							}
 						},
 						{
-							"id": "set-group-active",
-							"objectClass": "System",
-							"sid": 920277682722850,
-							"parameters": {
-								"group-name": "\"addAbils\"",
-								"state": "activated"
-							}
-						},
-						{
-							"callFunction": "abilToHero",
-							"sid": 180419227095530,
-							"parameters": [
-								"\"active\""
-							]
+							"callFunction": "dictCheck",
+							"sid": 861927455164326
 						}
 					],
-					"sid": 467943392820093,
+					"sid": 467943392820093
+				},
+				{
+					"eventType": "comment",
+					"text": "гейт загрузки словарей: сигнал dictLoad только когда все словари-источники не пусты. Появился новый словарь — дописать одно условие сюда",
+					"background-color": [
+						0.49,
+						0.7,
+						0.38,
+						1
+					]
+				},
+				{
+					"functionName": "dictCheck",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 649427193536738,
 					"children": [
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "is-boolean-instance-variable-set",
+									"id": "is-empty",
 									"objectClass": "formsVal",
-									"sid": 601379823067474,
-									"parameters": {
-										"instance-variable": "load"
-									}
+									"sid": 117723049276680,
+									"isInverted": true
+								},
+								{
+									"id": "is-empty",
+									"objectClass": "abils",
+									"sid": 101240527761680,
+									"isInverted": true
 								}
 							],
 							"actions": [
 								{
-									"id": "signal",
-									"objectClass": "System",
-									"sid": 742774523789365,
+									"id": "set-boolean-instvar",
+									"objectClass": "aTools",
+									"sid": 870082914478627,
 									"parameters": {
-										"tag": "\"dictLoad\""
+										"instance-variable": "ajaxAbils",
+										"value": "true"
 									}
-								}
-							],
-							"sid": 587161404035634
-						},
-						{
-							"eventType": "block",
-							"conditions": [
+								},
 								{
-									"id": "else",
+									"id": "set-group-active",
 									"objectClass": "System",
-									"sid": 357116736964591
-								}
-							],
-							"actions": [
-								{
-									"id": "wait-for-signal",
-									"objectClass": "System",
-									"sid": 877618813221676,
+									"sid": 224887617219853,
 									"parameters": {
-										"tag": "\"formVal\""
+										"group-name": "\"addAbils\"",
+										"state": "activated"
 									}
+								},
+								{
+									"callFunction": "abilToHero",
+									"sid": 502546460597644,
+									"parameters": [
+										"\"active\""
+									]
 								},
 								{
 									"id": "signal",
 									"objectClass": "System",
-									"sid": 316810336477118,
+									"sid": 128377536240757,
 									"parameters": {
 										"tag": "\"dictLoad\""
 									}
 								}
 							],
-							"sid": 940539605249270
+							"sid": 218564896835228
 						}
 					]
 				},
